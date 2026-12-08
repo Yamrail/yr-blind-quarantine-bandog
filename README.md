@@ -2,6 +2,13 @@
 
 Non-executing, strictly blind-logging, 4-box atomic file quarantine daemon with an idle-aware local SLM (`BanDog Stage 2`) backed by `llama.cpp` Vulkan iGPU offloading and safe CPU fallback.
 
+### Dual-Track Adoption Policy (Clean-Room & AGPL-3.0)
+
+1. **Clean-Room Implementation Friendly (Regulated / Air-Gapped Environments)**:
+   Even in organizations or air-gapped terminals where importing external OSS libraries or prebuilt binaries is prohibited by policy, engineers can independently implement an equivalent system from scratch using only the algorithms, state machines, mathematical formulas, and calibrated threshold tables published in our preprint ([`paper/PREPRINT_BANDOG_BLIND_QUARANTINE.md`](paper/PREPRINT_BANDOG_BLIND_QUARANTINE.md), [`paper/main.tex`](paper/main.tex)) and specifications (`specs/`).
+2. **GNU AGPLv3 Reference Implementation (Open-Use Environments)**:
+   Where external open-source software is permitted, this repository provides the complete Python 3.11+ standard-library reference implementation under the **GNU Affero General Public License v3.0** (`LICENSE`).
+
 - **Runtime dependency policy**: Python 3.11+ standard library + Win32 `ctypes` API only (`src/` has zero third-party imports).
 - **Non-execution invariant**: Untrusted files are never opened in Office/PDF/CAD viewers and no macros, scripts, DDE, or external network requests are executed.
 - **Blind-logging invariant**: Receipts, status JSON, and audit logs emit only fixed-vocabulary reason codes, SHA-256 hashes, opaque `job_id`s, and counts — never original filenames, raw document text, or code snippets.
@@ -86,4 +93,12 @@ python -B scripts\run_full_146_replay.py --skip-p1-audit
 - **Stage 1 default vs Stage 2 opt-in**: By default, `python -B -m yr_quarantine.daemon` operates in Stage 1 deterministic fail-closed mode (`Exit 11 -> 90_escalated/`). Pass `--enable-stage2` (or `-EnableStage2` in `install_user_background_task.ps1`) to enable idle-gated BanDog Stage 2 inference.
 - **`receipts/` ACL requirement**: Override receipts (`yr.blind_quarantine.override.v1`) use an immutable SHA-256 chain (cryptographic HMAC/PKI signing is scheduled for v0.4). Deploy `receipts/` under an operator-only filesystem ACL.
 - **Known accepted Stage 1 gaps (v0.4 roadmap)**: Legacy BIFF8 Excel 4.0 XLM macro sheets inside binary `.xls` files (OOXML `xl/macrosheets/` is detected) and non-MZ script payloads inside OLE `embeddings/*` packages (embedded MZ/ELF/LNK executables, OLE VBA, and macro-OOXML are detected).
+
+---
+
+## License & Clean-Room Guide
+
+- **Reference implementation license**: Licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** — see [`LICENSE`](LICENSE). Any modification or network-service deployment of this codebase is governed by AGPL-3.0.
+- **Clean-room re-implementation**: The design specifications (`specs/`), preprint paper (`paper/PREPRINT_BANDOG_BLIND_QUARANTINE.md`, `paper/main.tex`), calibrated thresholds, and deterministic synthetic benchmark recipes (Appendix A) are documented with full algorithmic detail so regulated or air-gapped teams can build an independent clean-room implementation without importing this repository's source code.
+
 
