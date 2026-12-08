@@ -1,0 +1,83 @@
+{
+  "blind_leak_check": {
+    "canaries_tested": 7,
+    "leaks_found": 0,
+    "receipts_checked": 5
+  },
+  "document": "YR_PILOT_ACCEPTANCE_REPORT_v0.3.4_20261209",
+  "final_blind_status": {
+    "activity": {
+      "can_run_stage2": true,
+      "cpu_busy_pct": 10.0,
+      "idle_seconds": 15.0,
+      "is_quiet_hours": false,
+      "scheduler_reason": "ALLOW_USER_IDLE"
+    },
+    "backend": {
+      "binary_selection_mode": "IGPU_BINARY_DISCOVERED",
+      "detected_devices_count": 1,
+      "effective_backend": "igpu_vulkan",
+      "requested_profile": "auto_igpu_or_polite"
+    },
+    "boxes": {
+      "00_inbox": 0,
+      "10_quarantine": 0,
+      "10_quarantine/stage2_pending": 0,
+      "20_clean": 3,
+      "90_escalated": 2,
+      "receipts": 5
+    },
+    "schema_id": "yr.blind_quarantine.status.v0.3.4",
+    "timestamp_utc": "2026-12-08T20:02:22Z"
+  },
+  "initial_status_check": {
+    "binary_selection_mode": "IGPU_BINARY_DISCOVERED",
+    "detected_devices_count": 1,
+    "effective_backend": "igpu_vulkan"
+  },
+  "pilot_root_mode": "OUTSIDE_REPO_LOCAL_USER_DIR",
+  "scenario_A_immediate_pass": {
+    "destination_boxes": [
+      "20_clean",
+      "20_clean"
+    ],
+    "elapsed_ms": 33.4,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "files_processed": 2,
+    "pass": true
+  },
+  "scenario_B_deterministic_quarantine": {
+    "destination_boxes": [
+      "90_escalated",
+      "90_escalated"
+    ],
+    "elapsed_ms": 44.0,
+    "exit_codes": [
+      11,
+      13
+    ],
+    "files_processed": 2,
+    "pass": true,
+    "premature_clean_exposure": 0
+  },
+  "scenario_C_live_igpu_stage2_and_preemption": {
+    "defer_reason_when_active": "DEFER_USER_ACTIVE",
+    "pass": true,
+    "preempt_elapsed_ms": 2204.6,
+    "preempt_reason": "PREEMPT_USER_RETURNED",
+    "preempt_status": "PREEMPTED_REQUEUED",
+    "recovery_destination_box": "20_clean",
+    "recovery_effective_backend": "igpu_vulkan",
+    "recovery_elapsed_ms": 28879.0,
+    "recovery_final_label": "formatting_only",
+    "recovery_status": "COMPLETED",
+    "recovery_system_cpu_busy_pct": 26.3,
+    "watch_graceful_shutdown": true,
+    "zombies_after_preempt": 0,
+    "zombies_after_recovery": 0
+  },
+  "timestamp_utc": "2026-12-08T20:02:22Z"
+}

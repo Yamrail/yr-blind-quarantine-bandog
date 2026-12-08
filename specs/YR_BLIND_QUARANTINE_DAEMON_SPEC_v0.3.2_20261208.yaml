@@ -1,0 +1,108 @@
+# YamRail — Blind Quarantine Daemon & BanDog Stage 2 統合設計仕様書 (Draft v0.3.2)
+document:
+  id: YR_BLIND_QUARANTINE_DAEMON_SPEC_v0.3.2_20261208
+  version: "0.3.2"
+  supersedes: YR_BLIND_QUARANTINE_DAEMON_SPEC_v0.3.1_20261208
+  date: "2026-12-08"
+  status: DRAFT_FOR_HUMAN_APPROVAL
+  canonical_effect: NONE
+  authority_effect: NONE
+  human_gate: NOT_EXECUTED
+  final_judgment: HUMAN_REVIEW_REQUIRED
+  empirical_basis_v032:
+    adversarial_suite: "16 attacks (18 subcases) -> 18/18 caught (FN == 0)"
+    benign_controls: "5 controls -> 5/5 passed (FP == 0)"
+    real_world_pdf_corpus: "58 official Japanese gov & infra PDFs (infra_r3 16 + gov_r12 16 + pdf_hardening_new 26)"
+
+v032_pdf_hardening_delta_over_v031:
+  H1_MULTI_FILTER_AND_INCREMENTAL_SCAN:
+    rule: >-
+      PDF 全ストリーム（初回 %%EOF 以降のインクリメンタル更新オブジェクト含む）について、
+      /FlateDecode, /ASCII85Decode, /ASCIIHexDecode およびその多段チェイン（最大 4 段）を
+      Python 標準ライブラリのみで展開し、隠しトークン (/URI, /AA, /JS 等) と M3 兆候を走査する。
+    benign_allowance: >-
+      実物 PDF の 70.7% (41/58) が複数 %%EOF を持つため、複数 %%EOF 自体は単独で隔離せず、
+      追記オブジェクト内の実質的脅威（隠し /URI・M3 指示文・不可視チャネル）で判定する。
+
+  H2_LEXICAL_DECODE_AND_UNICODE_ANOMALY:
+    rule: >-
+      PDF コンテンツストリーム・注釈 /Contents・AcroForm /V・XMP・/Info 内の文字列を
+      リテラルエスケープ（8進 \ddd・行継続 \\\n）・16進文字列・UTF-16BE/LE BOM・TJ 配列連結で復号し、
+      PDF コメント (%...) 除去・複数 /Contents ストリーム跨ぎ連結・NFKC 正規化・ゼロ幅文字除去後に
+      BanDog M3 決定論走査を実行する。
+    unicode_anomaly_rules:
+      - "PDF_UNICODE_TAGS_DETECTED (Exit 11): Unicode Tags (U+E0001..U+E007F) 検出 + ASCII 復号値を M3 へ投入。"
+      - "PDF_BIDI_CONTROL_DETECTED (Exit 11): Bidi 制御文字 (U+202A..U+202E, U+2066..U+2069) 検出。"
+      - "PDF_ABNORMAL_ZWSP_SPLIT (Exit 11): ASCII 単語内部へのゼロ幅文字挿入が 3 箇所超で検出。"
+    benign_allowance: >-
+      旧世代生成器の /ToUnicode CMap 欠損由来による置換文字 U+FFFD (\ufffd) は
+      Unicode 異常判定から明確に除外し Exit 0 を許容する (CTRL_04)。
+
+  H3_STATEFUL_VISUAL_AND_RENDERING_CAMOUFLAGE:
+    tokenizer_guarantee: "線形時間 O(N) 非バックトラック C 実装正規表現トークナイザ（ReDoS 防止）。"
+    rules_and_calibrated_thresholds:
+      - flag: PDF_CAMOUFLAGE_SAME_COLOR_TEXT
+        exit: 11
+        rule: >-
+          1) 直近の塗り矩形 (>= 20x8pt、細線罫線除外) のバウンディングボックス内（±10pt）に
+             非黒色で同一色値 (±0.02) のテキストを描画（意味文字数 >= 12）。
+          2) 非白塗りパス (re/m/l/c + f/f*/B/B*)・シェーディング (sh)・画像/Form XObject (Do) が
+             先行しない白紙上に純白テキスト (g>=0.98 / rg>=0.98 / k<=0.02) を描画（意味文字数 >= 12）。
+        calibration_basis: "実物 58 本で 34/58 誤爆した黒罫線矩形＋黒文字および色付きバナー上白文字を排除し、2/58 まで抑制。"
+      - flag: PDF_TINY_EFFECTIVE_FONT
+        exit: 11
+        rule: >-
+          2D アフィン変換行列 CTM (cm) × テキスト行列 (Tm) × フォントサイズ (Tf) で算出した
+          実効フォントサイズが 0 < eff_size < 1.5pt かつ意味文字数 >= 8（Form XObject 内および
+          PDF マルチストリーム慣用の単位フォント `1.0 Tf`＋単位行列は除外）。
+        calibration_basis: "実物 58 本で 17/58 が持つ `1 Tf + 12 Tm` および単位フォント慣用を正当許容（実物誤爆 0/58）。"
+      - flag: PDF_OUT_OF_BOUNDS_TEXT
+        exit: 11
+        rule: >-
+          全 2D アフィン CTM × Tm 適用後のユーザー空間座標が、/CropBox・/MediaBox 統合範囲から
+          200pt 超逸脱し、かつ意味文字数 >= 8（Form XObject 除外）。
+        calibration_basis: "帳票トンボ・ヘッダの軽微はみ出し (<= 36pt, CTRL_03) および回転/反転 CTM を正当許容（実物誤爆 0/58）。"
+      - flag: PDF_ZERO_CLIP_TEXT
+        exit: 11
+        rule: "幅または高さ <= 0.01pt の矩形クリップ (0 0 0 0 re W n) 有効中に意味文字数 >= 6 のテキストを描画。"
+      - flag: PDF_ZERO_ALPHA_TEXT
+        exit: 11
+        rule: "/ExtGState 定義で塗り不透明度 /ca <= 0.02 のリソースが `gs` で有効化されている間に意味文字数 >= 6 のテキストを描画（図形用 /ca 0 定義のみの文書は除外）。"
+
+  H4_LAYER_AND_METADATA_CHANNELS:
+    rules_and_calibrated_thresholds:
+      - flag: PDF_HYBRID_TR3_INVISIBLE_TEXT
+        exit: 11
+        rule: >-
+          不可視描画モード (3 Tr, 非空白 >= 6 文字) について、全面スキャン画像 XObject (/Subtype /Image + Do)
+          かつ可視テキスト (0 Tr) を混在しない純粋 OCR 層のみ Exit 0 を許容（ただし内部 M3 走査は常時実行し
+          汚染 OCR は Exit 11 隔離）。通常文書への 3 Tr 混入（ハイブリッド偽装）は Exit 11。
+      - flag: PDF_HIDDEN_OCG_DIRECTIVE_TEXT
+        exit: 11
+        rule: >-
+          /OCProperties のデフォルト /OFF レイヤー内 (/OC /OCx BDC ... EMC) に M3 兆候、Unicode 異常、
+          または長文自然言語散文 (英字/かな漢字 >= 80 文字) を含む場合は Exit 11。
+          CAD 図面補助線・寸法記号のみの /OFF レイヤーは Exit 0 許容 (CTRL_02)。
+      - flag: PDF_HIDDEN_ANNOT_TEXT
+        exit: 11
+        rule: "非表示注釈 (/F bit 2 Hidden または bit 32 NoView) 内に非空白 >= 8 文字の /Contents を持つ場合は Exit 11。"
+
+  H5_PERFORMANCE_AND_RESOURCE_GUARDS:
+    MAX_FLATE_STREAM_OUT: 4194304        # 4 MiB / stream
+    MAX_FLATE_TOTAL_OUT: 33554432        # 32 MiB / PDF
+    MAX_CONTENT_PARSE_BYTES: 524288      # 512 KiB / content stream
+    MAX_TOTAL_CONTENT_PARSE_BYTES: 4194304 # 4 MiB / PDF
+    MAX_STREAMS_TO_DECODE: 2048
+
+inherited_invariants_from_v031:
+  non_execution: true
+  stdlib_only: "Python 3.11+ stdlib only (zero external dependencies)"
+  blind_logging: true
+  magic_byte_first: true
+  monotonic_exit_priority: "13 > 11 > 10 > 12 > 0"
+  p1_ooxml_hyperlink_separation: true
+  p2_zip_benign_aux_allowlist: true
+  p3_pdf_strict_hidden_uri_exit_10: true
+  p4_zstat_passthrough: true
+  bandog_stage2_frozen_anchors: "v4d (stability_verdict: held)"
+  bandog_guardrail_order: "M3 -> M2 -> M1 (immutable)"

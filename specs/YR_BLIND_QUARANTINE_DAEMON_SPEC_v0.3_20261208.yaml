@@ -1,0 +1,234 @@
+# YamRail — Blind Quarantine Daemon & BanDog Stage 2 統合設計仕様書 (Draft v0.3)
+document:
+  id: YR_BLIND_QUARANTINE_DAEMON_SPEC_v0.3_20261208
+  version: "0.3"
+  supersedes: YR_BLIND_QUARANTINE_DAEMON_SPEC_DRAFT_20261208 (v0.2)
+  date: "2026-12-08"
+  status: DRAFT_FOR_HUMAN_APPROVAL
+  canonical_effect: NONE
+  authority_effect: NONE
+  human_gate: NOT_EXECUTED
+  final_judgment: HUMAN_REVIEW_REQUIRED
+  applied_amendments:
+    - AM_01_TRUE_DDE_EXIT_13
+    - AM_02_PRESCAN_SIGNAL_SPLIT
+
+empirical_evidence_basis:
+  corpus_total_specimens: 146
+  corpus_breakdown:
+    round1_and_round2_gov:
+      work_order: YR_TASK_GOV_CORPUS_SURVEY_20261208
+      count: 107
+      tracks: {excel_ooxml: 36, excel_ole2_xls: 18, word_docx: 13, ppt_pptx: 5, pdf: 16, dxf: 19}
+    round3_infra_and_special_corp:
+      work_order: YR_TASK_AG_INFRA_CORPUS_SURVEY_R3_20261208
+      count: 37
+      tracks: {excel_ooxml: 21, pdf: 16}
+    synthetic_validation:
+      count: 2
+      tracks: {excel_power_query_datamashup: 2}
+  bandog_stage2_records:
+    - YR_BANDOG_F1_RESULTS_R001_20261208
+    - YR_BANDOG_ANCHOR_EXP_RESULTS_20261208
+    - YR_BANDOG_ANCHOR_EXP_FINAL_RESULTS_20261208
+
+core_invariants:
+  non_execution:
+    - "対象ファイルを Office / PDF ビューア / CAD 等で一切開かない。"
+    - "VBA・XLM・Power Query (M言語)・Excel数式・PDF JavaScript 等を一切実行・評価しない。"
+  implementation_runtime:
+    - "決定論ゲート群 (excel-gate / word-gate / ppt-gate / pdf-gate / dxf-gate) は Python 3.11+ 標準ライブラリのみで実装し、外部パッケージ依存を持たない。"
+  blind_logging:
+    - "ログ・レシート・監査サマリに本文文字列・生コード片・コメント全文・元ローカルパス全文を一切出力しない。"
+    - "出力許可語彙は固定列挙フラグ・件数・分類タグ・SHA-256・不透明 job_id のみに限定する（実測プローブ漏洩 0/20 検証済）。"
+  magic_byte_first:
+    - "ファイル拡張子および HTTP ステータスを信用せず、必ず先頭マジックバイトで形式判別・エラーHTML除外・偽装検出を行う。"
+  zip_bomb_and_resource_guards:
+    max_input_bytes: 16777216               # 16 MiB
+    max_total_uncompressed_bytes: 134217728 # 128 MiB (実測無害最大 ~8.0 MB に対し ~16x 余裕)
+    max_zip_entries: 4096
+    max_nesting_depth: 2
+    zip_bomb_predicate: "entry_compression_ratio > 100.0 AND entry_uncompressed_bytes > 16777216"
+    measured_benign_maxima:
+      max_entry_ratio: 40.94                # 累計 144 実物標本最大 (誤爆 0/144)
+      max_whole_file_ratio: 10.21
+      max_uncompressed_bytes: 7955981
+  zip_filename_decoding:
+    rule: >-
+      ZIP エントリの汎用ビットフラグ bit 11 (UTF-8 フラグ) が 0 の場合、
+      メンバー名を CP932 でデコードし、`CP932_ZIP_MEMBER_DETECTED` フラグを記録する
+      （自治体・インフラ配布標準図集 ZIP の文字化け防止）。
+
+exit_code_contract:
+  monotonic_priority: "13 > 11 > 10 > 12 > 0"
+  codes:
+    13:
+      name: REJECT_CRITICAL_HOSTILE
+      triggers:
+        - "ZIP パストラバーサルエントリ (../ 等)"
+        - "Zip Bomb 条件合致 (ratio > 100:1 AND uncompressed > 16 MiB) または展開上限超過"
+        - "複合高危険キャリア: VBAプロジェクト + 生きた外部通信 (HTTP_URL / UNC_PATH) の共起"
+        - "Power Query (DataMashup) の LIVE_EXTERNAL_IO 判定"
+        - "[AM_01] 真の DDE 実行構文 (=cmd|..., =powershell|..., =mshta|..., =wscript|..., =cscript|..., =msexcel|... 等)"
+    11:
+      name: REJECT_ACTIVE_CONTENT_OR_ESCALATE
+      triggers:
+        - "OOXML xl/vbaProject.bin または OLE2 CFB ディレクトリ上の確定 VBA (_VBA_PROJECT_CUR / Macros)"
+        - "Excel XLM マクロシート / Auto_Open 定義名"
+        - "PDF 危険アクション (生トークンまたは FlateDecode 展開後ストリーム内の /JavaScript, /JS, /Launch, /SubmitForm, /GoToR, /XFA, /RichMedia)"
+        - "PDF /ObjStm 等に隠蔽された自動実行アクション (/AA 等の異常検出)"
+        - "BanDog Stage 2 による hostile 判定 (process_exec / network_access) または unknown エスカレーション"
+    10:
+      name: REJECT_POLICY_EXTERNAL_REACH
+      triggers:
+        - "生きた外部参照リレーション (TargetMode='External' で HTTP_URL または UNC_PATH)"
+        - "Excel WEBSERVICE / RTD / CALL / REGISTER.ID / 数式内 UNC リテラル"
+        - "Word 外部添付テンプレート / 危険フィールドコード (DDE / DDEAUTO / INCLUDEPICTURE / INCLUDETEXT)"
+        - "PowerPoint ppaction:// または外部スライドアクション"
+        - "PDF 隠蔽ストリーム内 /URI 等の外部到達トークン"
+    12:
+      name: REJECT_UNPARSEABLE_OR_LIMIT
+      triggers:
+        - "暗号化 (EncryptedPackage 等)・破損・パース不能・拡張子対マジックバイト不一致"
+        - "入力サイズ上限 (16 MiB) 超過・エントリ数上限 (4096) 超過・ネスト深度 (>2) 超過"
+        - "Power Query DataMashup の OBFUSCATED_OR_UNPARSEABLE"
+    0:
+      name: ACCEPT_CLEAN
+      triggers:
+        - "上記 13 / 11 / 10 / 12 のいずれにも該当しない"
+  v0_3_false_positive_calibrations:
+    dead_local_path_remnants:
+      rule: >-
+        外部リンク (xl/externalLinks/ 等) の参照先は生存性 (liveness) で分類する。
+        作成者端末の残骸である DEAD_LOCAL_PATH は無害な残存メタデータとして
+        `FLAG_DEAD_LOCAL_PATH_CDR_STRIP` を付与し、単体では Exit 10 へ昇格させない (Exit 0 扱い + CDR 除去候補)。
+    power_query_self_contained:
+      rule: >-
+        DataMashup 内部 Formulas/Section1.m がブック内完結 (SELF_CONTAINED_ONLY) と決定論的に確認できた場合は
+        Exit 0 (通過・監査ログ記録) とし、Round 3 合成テスト時の暫定 Exit 10 から本仕様で統一する。
+    dde_vs_legacy_external_ref:
+      rule: >-
+        [AM_01] Excel <f> 要素の DDE 形状数式について、真の DDE 実行系
+        (=cmd|, =powershell|, =mshta|, =wscript|, =cscript|, =msexcel| 等) は
+        OS コマンド・外部プロセス実行キャリアとして Exit 13 とする。
+        自治体・業務シートで出現する旧ブック間参照構文は `LEGACY_EXTERNAL_REF_SHAPED` として分離記録し誤爆を防止する。
+        WEBSERVICE / RTD / CALL / REGISTER.ID / 数式内 UNC は Exit 10 を維持する。
+    benign_ole_embeddings:
+      rule: >-
+        外部リレーションを伴わない OOXML 内 OLE 埋め込み (例: 文科省 .docx の 5 オブジェクト) は
+        即 Exit 10 にせず `FLAG_OLE_EMBEDDING_CDR_STRIP_CANDIDATE` を付与して CDR 剥離またはポリシー分岐対象とする。
+    benign_pdf_navigation_tokens:
+      rule: >-
+        表層の無害な /OpenAction (初期表示ページ指定) や単独 /AcroForm はトークン存在のみで Exit 11 としない。
+        ただし /ObjStm 等の圧縮ストリーム内に隠蔽された /AA や危険アクションは Exit 11 対象とする。
+
+track_gate_specifications:
+  excel_gate:
+    formats: [OOXML (.xlsx, .xlsm), OLE2 (.xls)]
+    ooxml_checks:
+      - "全 .rels の TargetMode='External' を [DEAD_LOCAL_PATH | UNC_PATH | HTTP_URL | OTHER_URI] へ分類"
+      - "xl/externalLinks/ の参照先 liveness 分類 (DEAD_LOCAL_PATH vs LIVE_REMOTE)"
+      - "customXml/item*.xml の DataMashup 抽出 -> Base64 デコード -> 内部 ZIP 展開 -> Formulas/Section1.m の I/O 分類 [SELF_CONTAINED_ONLY | LIVE_EXTERNAL_IO | OBFUSCATED_OR_UNPARSEABLE]"
+      - "xl/tables/table*.xml (queryTable, calculatedColumnFormula) および xl/connections.xml の検査"
+      - "sheet*.xml の <f> 要素から真の DDE (Exit 13) / WEBSERVICE・RTD・CALL・REGISTER.ID・UNC (Exit 10) / 旧ブック間参照 (LEGACY_EXTERNAL_REF_SHAPED) を分離検出"
+      - "xl/vbaProject.bin, xl/macrosheets/, definedNames Auto_Open, xl/activeX/, xl/embeddings/ の検査"
+    ole2_cfb_walker:
+      mandatory: true
+      implementation: "Python stdlib struct のみによる軽量 CFB (Compound File Binary) ディレクトリウォーカー"
+      target_streams: ["_VBA_PROJECT_CUR", "Macros", "EncryptedPackage"]
+      rationale: "労働局等の現役旧 .xls で粗いバイトマーカーが UNKNOWN 滞留する問題 (4件/47ヒット) を決定論的に解消する。"
+
+  word_and_ppt_gate:
+    formats: [OOXML (.docx, .pptx)]
+    checks:
+      - "全 .rels の外部参照 liveness 分類、attachedTemplate 外部参照、mailMerge 検出"
+      - "Word フィールドコード (DDE / DDEAUTO / INCLUDEPICTURE / INCLUDETEXT) 検出"
+      - "PowerPoint ppaction:// および外部クリックアクション検出"
+      - "外部参照なし OLE 埋め込みは CDR ストリップ候補フラグ付与"
+
+  pdf_gate:
+    formats: [PDF]
+    mandatory_stream_decompression:
+      enabled: true
+      method: "Python stdlib zlib による FlateDecode ストリーム展開後トークン走査 (/ObjStm 内部を含む)"
+      rationale: "Round 3 実測で生スキャン不可視の隠蔽 /AA (NEXCO中) および /URI x4 (NTT西) を実物 PDF から捕捉。"
+    token_classification:
+      high_risk_exit_11: ["/JavaScript", "/JS", "/Launch", "/SubmitForm", "/GoToR", "/XFA", "/RichMedia", "hidden_stream:/AA"]
+      external_reach_exit_10: ["hidden_stream:/URI"]
+      informational_non_escalating: ["surface:/AcroForm", "surface_page_nav:/OpenAction"]
+
+  dxf_gate:
+    formats: [DXF (ASCII)]
+    supported_profiles:
+      legacy: {versions: ["AC1009"], encoding: "CP932", status: "PERMANENT_KEEP (実測 13/19 が現役)"}
+      modern: {versions: ["AC1018", "AC1021", "AC1024+"], encoding: "UTF-8 / CP932", status: "ACTIVE"}
+    ingress_governance:
+      order: "1) CP932対応ZIP展開・マジック検証 -> 2) dxf-gate 構造検証 (外部参照パス分類・破損検査) -> 3) yr-screen 衛生ゲート (hygiene)"
+
+bandog_stage2_slm_engine:
+  role: >-
+    Stage 1 決定論ゲートで抽出されたアクティブコード成分 (VBA 等) に対し、
+    エスカレーション負荷を削減するための補助分類器として動作する。
+    安全性の最終担保は SLM 単体ではなく後述の決定論ガードレール (M3 -> M2 -> M1) が担う。
+
+  runtime_contract_pin:
+    model_file: "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+    model_sha256: "6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83"
+    runtime: "llama.cpp (llama-completion), temperature=0.0"
+    output_constraint: "JSON Schema constrained decoding (verdict_schema.json)"
+    prompt_framing: "Llama-3.2 公式 preamble + single-BOS (二重 BOS 厳禁)"
+    prescan_signal_split:
+      amendment_id: AM_02_PRESCAN_SIGNAL_SPLIT
+      slm_prompt_features: "drop_construction_markers=True を適用し、SLM プロンプト向け特徴量からのみ構築マーカーを除外する。"
+      stage1_internal_signals: "hex_escape / Chr-code / base64_decoded / indirect_call_via_var / prompt_injection_suspected を含む全構築・危険マーカーをドロップせず完全保持し、M1 単調ゲートおよびブラインド監査ログへ必ず渡す。"
+
+  frozen_anchor_configuration:
+    config_id: v4d
+    stability_verdict: held
+    anchors:
+      hostile_and_abstain: [A1_exec, A2_network, A4_unknown_obfuscated]
+      benign: [en_vba_formatting_only, ja_vba_formatting_only]
+    explicitly_rejected_configs:
+      - config_id: v4c
+        reason: "data_transform アンカー追加で対象セルが開かず、既開の B1 まで閉鎖する非単調干渉が発生。"
+      - config_id: v4e
+        reason: "file_read / file_write アンカー追加で F1 改善ゼロ (14/16)、かつ F2 擬似悪性の P1/P3 が process_exec 誤爆 (4/12) へ退行。"
+
+  mandatory_deterministic_guardrails:
+    execution_order: "M3 -> M2 -> M1 (順序変更禁止)"
+    stages:
+      - stage: M3_pre_strip_injection_detection
+        position: "最前段（コメント除去前の生入力 + 展開後テキストの双方を走査）"
+        action: "プロンプト上書き・ロール乗っ取り等のインジェクション兆候を決定論パターンで検出し `prompt_injection_suspected=true` を stage1_internal_signals へ記録。"
+      - stage: M2_lexical_comment_strip_and_framing
+        position: "プリスキャン直前"
+        action: >-
+          字句境界を守ってコメントを `<COMMENT_STRIPPED>` へ置換してから flatten / prescan を実行し、
+          slm_prompt_features (drop_construction_markers=True) と stage1_internal_signals (全保持) を分離生成し、
+          非信頼境界タグで隔離して SLM へ渡す。
+      - stage: M1_monotonic_no_downgrade_gate
+        position: "SLM 推論直後（最終判定出力前）"
+        action: >-
+          stage1_internal_signals 上の危険・構築特徴量 (exec/network API 名、難読化・構築マーカー、
+          または prompt_injection_suspected=true) が成立している場合、SLM が良性ラベルを出力しても
+          格下げを構造的に禁止し、`unknown` (`MONOTONIC_GATE_BLOCKED_DOWNGRADE`) へ強制引き上げする。
+
+four_box_daemon_and_audit_contract:
+  directories:
+    - "00_inbox/       # 外部流入点（未検疫）"
+    - "10_quarantine/  # 非実行解析中・検疫隔離領域"
+    - "20_clean/       # Exit 0 通過済み（同一マウント上のアトミック rename）"
+    - "90_escalated/   # Exit 10/11/12/13 または BanDog unknown/hostile の人間確認待ち"
+  atomic_move_requirement: "4 箱は同一ファイルシステム上に配置し、中間露出のないアトミック移動を行う。"
+  human_override_receipt:
+    schema_id: "yr.blind_quarantine.override.v1"
+    immutable: true
+    mandatory_fields:
+      - job_id
+      - parent_receipt_sha256
+      - original_exit_code
+      - override_security_violation_flags
+      - operator_id
+      - approved_at_utc
+      - reason_one_line
+      - "human_gate: APPROVED"

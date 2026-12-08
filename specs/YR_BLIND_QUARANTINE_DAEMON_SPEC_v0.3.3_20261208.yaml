@@ -1,0 +1,74 @@
+# YamRail — Blind Quarantine Daemon & BanDog Stage 2 統合設計仕様書 (Draft v0.3.3)
+document:
+  id: YR_BLIND_QUARANTINE_DAEMON_SPEC_v0.3.3_20261208
+  version: "0.3.3"
+  supersedes: YR_BLIND_QUARANTINE_DAEMON_SPEC_v0.3.2_20261208
+  date: "2026-12-08"
+  status: DRAFT_FOR_HUMAN_APPROVAL
+  canonical_effect: NONE
+  authority_effect: NONE
+  human_gate: NOT_EXECUTED
+  final_judgment: HUMAN_REVIEW_REQUIRED
+
+v033_igpu_and_idle_daemon_delta_over_v032:
+  B1_BACKEND_PROFILE_AND_AUTO_FALLBACK:
+    environment_finding_local_host:
+      windows_opencl_icd: "Intel(R) OpenCL HD Graphics — Intel(R) UHD Graphics 620 (GPU, OpenCL.dll loaded)"
+      local_llama_binary: "llama-b13045-bin-win-cpu-x64 (LOCAL_BINARY_CPU_ONLY; no ggml-opencl/vulkan DLL bundled)"
+    recommended_default_profile: "auto_igpu_or_polite"
+    profiles:
+      auto_igpu_or_polite: >-
+        ローカルバイナリに OpenCL (ggml-opencl.dll) または Vulkan (ggml-vulkan.dll) バックエンドと
+        対応デバイスが存在すれば iGPU オフロード (IDLE_PRIORITY_CLASS + -ngl 99) を自動選択し、
+        CPU 専用バイナリ環境 (LOCAL_BINARY_CPU_ONLY) では安全に cpu_polite へ自動フォールバックする。
+        ブラインドメタデータへ requested_profile / effective_backend / fallback_applied / fallback_reason を記録。
+      cpu_polite: "IDLE_PRIORITY_CLASS (0x40) | CREATE_NO_WINDOW (0x08000000), threads <= 2, -ngl 0"
+      cpu_full: "CREATE_NO_WINDOW, threads=8, -ngl 0 (ベンチマーク基準)"
+      igpu_opencl: "IDLE_PRIORITY_CLASS | CREATE_NO_WINDOW, threads <= 4, -ngl 99 (未同梱時は cpu_polite へ安全フォールバック)"
+      igpu_vulkan: "IDLE_PRIORITY_CLASS | CREATE_NO_WINDOW, threads <= 4, -ngl 99 (未同梱時は cpu_polite へ安全フォールバック)"
+    empirical_benchmark_basis:
+      CPU_FULL_BASELINE: "median=10482.5ms, max=10929.0ms, cpu_mean=86.51%, cpu_peak=100.0%, silent_passes=0"
+      CPU_POLITE_THROTTLED: "median=19741.0ms, max=22649.0ms, cpu_mean=55.69% (-30.82pt), cpu_peak=94.53%, silent_passes=0"
+      v4d_equivalence: "CPU_POLITE_THROTTLED matches CPU_FULL_BASELINE 6/6 (100.0%), silent_passes=0"
+
+  B2_IDLE_AWARE_SCHEDULER_STDLIB_CTYPES:
+    module: "src/yr_quarantine/scheduler.py"
+    os_api: "Python 3.11+ stdlib ctypes のみ (user32.GetLastInputInfo, kernel32.GetTickCount64, kernel32.GetSystemTimes)"
+    default_policy:
+      min_idle_seconds: 180.0
+      max_cpu_busy_pct: 35.0
+      quiet_hours: null  # 任意設定例: [20, 7] (20:00〜07:00)
+      poll_interval_sec: 2.0
+      preempt_on_user_active: true
+      preempt_idle_threshold_sec: 5.0
+      stage2_cooldown_sec: 2.0
+    blind_reason_codes:
+      - ALLOW_USER_IDLE
+      - ALLOW_QUIET_HOURS
+      - DEFER_USER_ACTIVE
+      - DEFER_HIGH_CPU_BUSY
+      - PREEMPT_USER_RETURNED
+      - PREEMPT_USER_RETURNED_QUIET_HOURS
+
+  B3_TWO_LANE_DAEMON_AND_COOPERATIVE_PREEMPTION:
+    module: "src/yr_quarantine/daemon.py & src/yr_bandog/engine.py"
+    lane_1_immediate_stage1: >-
+      人間のアクティブ作業状態に関係なく Stage 1 決定論ゲートを即時完走させ、
+      Exit 0 -> 20_clean/、Exit 10/12/13 -> 90_escalated/ をノンブロッキングで確定する。
+    lane_2_idle_stage2_queue: >-
+      enable_stage2_queue=True 時、Exit 11 かつ BanDog 対象コード抽出ありのファイルは
+      10_quarantine/stage2_pending/ へブラインドメタデータ付きで保持する（20_clean/ 露出ゼロ）。
+      drain_stage2_queue_once() は can_run_stage2() 成立時のみ 1 件ずつ取り出して
+      M3 -> M2 -> SLM (v4d) -> M1 を実行し、最終確定後に 20_clean/ または 90_escalated/ へアトミック移動する。
+    cooperative_preemption: >-
+      SLM 推論中に should_preempt() が True を返した場合、子プロセスを即時 terminate/kill + wait
+      してゾンビ残存ゼロを保証し、BandogPreemptedError を送出。デーモンは進行中バイナリを
+      10_quarantine/stage2_pending/ へアトミック原状復帰し、次回アイドル時に再実行する。
+
+inherited_invariants_from_v032:
+  non_execution: true
+  stdlib_only: "Python 3.11+ stdlib only (zero external dependencies)"
+  blind_logging: true
+  four_box_atomic_contract: "00_inbox / 10_quarantine / 20_clean / 90_escalated (same mount, zero premature 20_clean exposure)"
+  runtime_contract_pin: "Llama-3.2-1B-Instruct-Q4_K_M.gguf (sha256=6f85a640...), v4d frozen anchors, single-BOS, temp=0.0, M3->M2->M1"
+  pdf_v032_hardening_16_attacks_fn_zero: true

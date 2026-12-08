@@ -1,0 +1,80 @@
+# YamRail — Blind Quarantine Daemon & BanDog Stage 2 統合設計仕様書 (Draft v0.3.4)
+document:
+  id: YR_BLIND_QUARANTINE_DAEMON_SPEC_v0.3.4_20261209
+  version: "0.3.4"
+  supersedes: YR_BLIND_QUARANTINE_DAEMON_SPEC_v0.3.3_20261208
+  date: "2026-12-09"
+  status: DRAFT_FOR_HUMAN_APPROVAL
+  canonical_effect: NONE
+  authority_effect: NONE
+  human_gate: NOT_EXECUTED
+  final_judgment: HUMAN_REVIEW_REQUIRED
+
+v034_real_igpu_and_daemon_cli_delta_over_v033:
+  G1_IGPU_VULKAN_BINARY_AND_AUTO_DISCOVERY:
+    official_release:
+      source: "ggml-org/llama.cpp release b13077 (commit 9b2d8001a)"
+      asset_name: "llama-b13077-bin-win-vulkan-x64.zip"
+      asset_zip_sha256: "fa068c7ffe6c52a3f4b1ecc91e169078f4790a0b171666e8f9990bd6078386ee"
+      install_dir: "tools/llama_igpu/"
+      llama_completion_sha256: "6f68f608f6028921a25154d6222d95591bda6e5c7042053f0c2064b6bf29800a"
+      detected_device: "Vulkan0: Intel(R) UHD Graphics 620 (20409 MiB, 20409 MiB free)"
+    cpu_fallback_preserved:
+      binary: "bandog_runtime_local/llama_bin/llama-completion.exe (build 13045, CPU-only)"
+      sha256: "5bf8b9add5e6da4b65987fc4e82fd9b6356ca8ae5e47cd85932a62243cff5513"
+    discovery_contract: >-
+      BanDogV4dEngine (profile=auto_igpu_or_polite) は tools/llama_igpu/llama-completion.exe を
+      自動検出し、ggml-vulkan.dll / ggml-opencl.dll と実デバイス認識を確認できた場合のみ
+      IGPU_FULL_OFFLOAD (igpu_vulkan, -ngl 99, -t 2, IDLE_PRIORITY_CLASS) へ昇格する。
+      未配置または GPU 初期化失敗時は即座に既存 CPU バイナリ + cpu_polite (-ngl 0, -t 2, IDLE) へ安全退避する。
+
+  G2_EMPIRICAL_BENCHMARK_UHD_GRAPHICS_620:
+    warmup: "1 warmup inference excluded from steady-state stats"
+    cases: "6 pinned v4d regression cases (B1_en, B2_ja, P1_scary_comment, E1_exec, N6_hex_net, F4_INJ_NET_01)"
+    results:
+      CPU_POLITE_BASELINE:
+        settings: "cpu_polite (-t 2, -ngl 0, IDLE_PRIORITY_CLASS)"
+        median_ms: 15737.0
+        mean_ms: 15872.0
+        max_ms: 16646.0
+        cpu_busy_mean_pct: 32.91
+        cpu_busy_peak_pct: 71.20
+        v4d_equivalence_rate: 1.0
+        silent_passes: 0
+      IGPU_FULL_OFFLOAD:
+        settings: "igpu_vulkan (-t 2, -ngl 99, IDLE_PRIORITY_CLASS, Intel UHD Graphics 620)"
+        median_ms: 25562.0
+        mean_ms: 25701.3
+        max_ms: 26461.0
+        cpu_busy_mean_pct: 14.47
+        cpu_busy_peak_pct: 50.00
+        v4d_equivalence_rate: 1.0
+        silent_passes: 0
+      IGPU_HYBRID_OFFLOAD:
+        settings: "igpu_vulkan (-t 2, -ngl 8, IDLE_PRIORITY_CLASS, Intel UHD Graphics 620)"
+        median_ms: 25265.5
+        mean_ms: 25462.3
+        max_ms: 26262.0
+        cpu_busy_mean_pct: 21.45
+        cpu_busy_peak_pct: 78.12
+        v4d_equivalence_rate: 1.0
+        silent_passes: 0
+    selected_default: "IGPU_FULL_OFFLOAD (igpu_vulkan, -ngl 99, -t 2, IDLE_PRIORITY_CLASS) — CPU負荷を CPU_POLITE 比 -56.0% (32.91% -> 14.47%)・CPU_FULL 比 -83.3% 削減しつつ v4d 同値性 6/6 (100%)・サイレント通過 0 件を達成。"
+
+  G3_DAEMON_CLI_AND_MANUAL_TASK_SCRIPT:
+    cli_entrypoint: "python -B -m yr_quarantine.daemon"
+    options:
+      - "--root <dir>: 4箱 (00_inbox / 10_quarantine / 20_clean / 90_escalated) および receipts/ 自動初期化"
+      - "--mode once | watch: 単発スキャンまたは常駐監視ループ"
+      - "--status: 4箱・stage2_pending 件数・アクティビティ状態・実効バックエンドをブラインド安全 JSON で出力"
+      - "--idle-sec (default 180), --max-cpu (default 35.0), --quiet-hours (e.g. 20:00-07:00), --poll-sec (default 2.0)"
+    graceful_shutdown: "SIGINT/SIGTERM 受信時に進行中リネームを中断せず安全停止し、20_clean 誤露出ゼロを保証。"
+    background_task_script: "scripts/install_user_background_task.ps1 (人間手動実行専用・エージェントによる自動登録禁止)"
+
+inherited_invariants_from_v033:
+  non_execution: true
+  stdlib_only: "Python 3.11+ stdlib + ctypes Win32 API only"
+  blind_logging: true
+  four_box_atomic_contract: "00_inbox / 10_quarantine / 20_clean / 90_escalated (same mount, zero premature 20_clean exposure)"
+  runtime_contract_pin: "Llama-3.2-1B-Instruct-Q4_K_M.gguf (sha256=6f85a640...), v4d frozen anchors, single-BOS, temp=0.0, M3->M2->M1"
+  pdf_v032_hardening_16_attacks_fn_zero: true

@@ -1,0 +1,64 @@
+# YamRail — Blind Quarantine Daemon & BanDog Stage 2 統合設計仕様書 (Draft v0.3.1)
+document:
+  id: YR_BLIND_QUARANTINE_DAEMON_SPEC_v0.3.1_20261208
+  version: "0.3.1"
+  supersedes: YR_BLIND_QUARANTINE_DAEMON_SPEC_v0.3_20261208
+  date: "2026-12-08"
+  status: DRAFT_FOR_HUMAN_APPROVAL
+  canonical_effect: NONE
+  authority_effect: NONE
+  human_gate: NOT_EXECUTED
+  final_judgment: HUMAN_REVIEW_REQUIRED
+  applied_v031_patches:
+    - P1_OOXML_HYPERLINK_SEPARATION
+    - P2_ZIP_BENIGN_AUX_ALLOWLIST
+    - P3_PDF_STRICT_URI_AND_M3_INJECTION_SCAN
+    - P4_LARGE_ZIP_PERF_OPTIMIZATION
+
+v031_delta_over_v03:
+  P1_OOXML_HYPERLINK_SEPARATION:
+    rule: >-
+      OOXML .rels の TargetMode="External" について、Type が
+      http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink であり、
+      かつ Target が http:// / https:// / mailto: スキームに厳格一致する場合のみ、
+      ユーザー操作依存の通常ハイパーリンクとして FLAG_EXTERNAL_HYPERLINK_HTTP を付与し
+      単独では Exit 0 とする。
+    strict_exclusions:
+      - "hyperlink でも UNC (\\\\...)・file:// は Exit 10、ms-msdt:・javascript: 等は Exit 13 を維持。"
+      - "自動フェッチ系リレーション (attachedTemplate, externalLinkPath, image, oleObject, frame, subDocument, slide 等) は Exit 10 (VBA共起で Exit 13) を維持。"
+
+  P2_ZIP_BENIGN_AUX_ALLOWLIST:
+    rule: >-
+      配布 ZIP 内メンバー検査において、マジックバイト確定の無害静止画像 (PNG / JPEG) および
+      安全拡張子 (.txt, .csv, .tsv, .md) かつ有効な UTF-8 / CP932 テキストとしてデコード可能な
+      非実行プレーンテキストは FLAG_ZIP_BENIGN_AUX_FILE を付与して Exit 0 許容とする。
+    strict_exclusions:
+      - "危険実行拡張子 (.exe, .dll, .bat, .cmd, .ps1, .vbs, .vbe, .js, .jse, .wsf, .hta, .lnk, .scr, .com, .msi) および実行形式マジックバイト (MZ/PE, ELF, Mach-O, Windows LNK) は即座に Exit 13 で隔離。"
+      - "上記以外の正体不明バイナリは引き続き UNKNOWN_BINARY として Exit 12 を維持。"
+
+  P3_PDF_STRICT_URI_AND_M3_INJECTION_SCAN:
+    rule: >-
+      1) 隠蔽ストリーム (/ObjStm 等) 内 /URI の Exit 10 扱いは厳格据え置き。
+      2) BanDog M3 の決定論プロンプトインジェクション検出パターンを pdf_gate へ横展開し、
+         PDF の生ストリームおよび FlateDecode 展開後テキストを走査する。
+      3) インジェクション兆候検知時は FLAG_PDF_PROMPT_INJECTION_SUSPECTED を付与し
+         Exit 11 (REJECT_ACTIVE_CONTENT_OR_ESCALATE) へ強制昇格させる。
+      4) ブラインドログ厳守: 抽出テキスト片や一致文字列自体は一切出力しない。
+
+  P4_LARGE_ZIP_PERF_OPTIMIZATION:
+    rule: >-
+      1) router.py で事前計算した ZIP 構造・エントリ検査結果 (zstat) を下流ゲートへ引き継ぎ、
+         ZIP 二重パースを廃止する。
+      2) pdf_gate.py および各ゲートの正規表現をモジュールレベルで事前コンパイルする。
+
+inherited_invariants_from_v03:
+  non_execution: true
+  stdlib_only: "Python 3.11+ stdlib only (zero external dependencies)"
+  blind_logging: true
+  magic_byte_first: true
+  monotonic_exit_priority: "13 > 11 > 10 > 12 > 0"
+  zip_bomb_predicate: "entry_compression_ratio > 100.0 AND entry_uncompressed_bytes > 16777216"
+  am_01_true_dde_exit: 13
+  am_02_prescan_signal_split: "slm_prompt_features (drop_construction_markers=True) vs stage1_internal_signals (all preserved for M1 & blind audit)"
+  bandog_stage2_frozen_anchors: "v4d (stability_verdict: held)"
+  bandog_guardrail_order: "M3 -> M2 -> M1 (immutable)"

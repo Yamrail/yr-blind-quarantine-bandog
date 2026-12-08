@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BanDogStage2Verdict",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "primary_action",
+    "confidence",
+    "unanswered_or_unknown"
+  ],
+  "properties": {
+    "primary_action": {
+      "type": "string",
+      "enum": [
+        "process_exec",
+        "network_access",
+        "file_write",
+        "file_read",
+        "data_transform",
+        "formatting_only",
+        "unknown"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "unanswered_or_unknown": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# Model weights & compiled binaries
+*.gguf
+*.bin
+*.exe
+*.dll
+*.so
+*.dylib
+tools/llama_igpu/
+bandog_runtime_local/
+
+# Collected third-party real-world corpora (archived externally via YR_CORPUS_ROOT)
+corpus_gov_independent/
+corpus_pdf_hardening/
+corpus_infra_r3/
+corpus_synth_pq/
+
+# Local pilot / runtime 4-box quarantine directories
+pilot_4box/
+00_inbox/
+10_quarantine/
+20_clean/
+90_escalated/
+
+# Python caches, temp files, logs, secrets
+__pycache__/
+*.py[cod]
+*.tmp
+*.log
+.env
+.env.*
+.pytest_cache/

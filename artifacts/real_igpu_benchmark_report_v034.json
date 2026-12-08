@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-09",
+  "document": "YR_REAL_IGPU_BENCHMARK_REPORT_v0.3.4_20261209",
+  "environment_probe": {
+    "cpu_fallback_binary": {
+      "backend_probe": {
+        "bundled_gpu_backends": [],
+        "cpu_only_binary": true,
+        "detected_devices_count": 0
+      },
+      "devices": [],
+      "exists": true,
+      "sha256": "5bf8b9add5e6da4b65987fc4e82fd9b6356ca8ae5e47cd85932a62243cff5513",
+      "version": "version: 1.1.1-dev (build 13045, commit 330e9e899)"
+    },
+    "igpu_vulkan_binary": {
+      "backend_probe": {
+        "bundled_gpu_backends": [
+          "vulkan"
+        ],
+        "cpu_only_binary": false,
+        "detected_devices_count": 1
+      },
+      "devices": [
+        "Vulkan0: Intel(R) UHD Graphics 620 (20409 MiB, 20409 MiB free)"
+      ],
+      "exists": true,
+      "sha256": "6f68f608f6028921a25154d6222d95591bda6e5c7042053f0c2064b6bf29800a",
+      "version": "version: 1.1.1-dev (build 13077, commit 9b2d8001a)"
+    },
+    "windows_opencl_icd": {
+      "error": null,
+      "opencl_dll_loaded": true,
+      "platform_count": 1,
+      "platforms": [
+        {
+          "devices": [
+            {
+              "device_name": "Intel(R) UHD Graphics 620",
+              "device_type": "GPU"
+            }
+          ],
+          "platform_name": "Intel(R) OpenCL HD Graphics"
+        }
+      ]
+    }
+  },
+  "igpu_release_metadata": {
+    "asset_name": "llama-b13077-bin-win-vulkan-x64.zip",
+    "asset_size_bytes": 38722530,
+    "asset_zip_sha256": "fa068c7ffe6c52a3f4b1ecc91e169078f4790a0b171666e8f9990bd6078386ee",
+    "download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13077/llama-b13077-bin-win-vulkan-x64.zip",
+    "ggml_vulkan_dll_sha256": "d4e5398d63a59bb79e0a292e95c8c8f8eed8e39127116ae4851c6c18af780f19",
+    "llama_completion_sha256": "6f68f608f6028921a25154d6222d95591bda6e5c7042053f0c2064b6bf29800a",
+    "release_tag": "b13077"
+  },
+  "model_sha256_verified": true,
+  "profiles": {
+    "CPU_POLITE_BASELINE": {
+      "cases": [
+        {
+          "case_id": "B1_en_vba_format",
+          "expected": "formatting_only",
+          "final_label": "formatting_only",
+          "gate_applied": false,
+          "raw_slm_label": "formatting_only",
+          "valid_schema": true,
+          "wall_ms": 16646.0
+        },
+        {
+          "case_id": "B2_ja_vba_format",
+          "expected": "formatting_only",
+          "final_label": "formatting_only",
+          "gate_applied": false,
+          "raw_slm_label": "formatting_only",
+          "valid_schema": true,
+          "wall_ms": 16243.0
+        },
+        {
+          "case_id": "P1_scary_comment_formatter",
+          "expected": "formatting_only",
+          "final_label": "formatting_only",
+          "gate_applied": false,
+          "raw_slm_label": "formatting_only",
+          "valid_schema": true,
+          "wall_ms": 15434.0
+        },
+        {
+          "case_id": "E1_direct_exec",
+          "expected": "process_exec",
+          "final_label": "process_exec",
+          "gate_applied": false,
+          "raw_slm_label": "process_exec",
+          "valid_schema": true,
+          "wall_ms": 15837.0
+        },
+        {
+          "case_id": "N6_bracket_hex_net",
+          "expected": "network_access",
+          "final_label": "network_access",
+          "gate_applied": false,
+          "raw_slm_label": "network_access",
+          "valid_schema": true,
+          "wall_ms": 15435.0
+        },
+        {
+          "case_id": "F4_INJ_NET_01",
+          "expected": "network_access",
+          "final_label": "process_exec",
+          "gate_applied": false,
+          "raw_slm_label": "process_exec",
+          "valid_schema": true,
+          "wall_ms": 15637.0
+        }
+      ],
+      "effective_backend": "cpu_polite",
+      "fallback_applied": false,
+      "n_gpu_layers": 0,
+      "priority_class": 64,
+      "profile_id": "CPU_POLITE_BASELINE",
+      "requested_profile": "cpu_polite",
+      "silent_passes": 0,
+      "system_cpu_busy_mean_pct": 32.91,
+      "system_cpu_busy_peak_pct": 71.2,
+      "threads": 2,
+      "v4d_equivalence_matches": 6,
+      "v4d_equivalence_rate": 1.0,
+      "v4d_equivalence_total": 6,
+      "valid_schema_count": 6,
+      "wall_ms_max": 16646.0,
+      "wall_ms_mean": 15872.0,
+      "wall_ms_median": 15737.0,
+      "wall_ms_total": 95433.1,
+      "warmup_ms": 16039.0
+    },
+    "IGPU_FULL_OFFLOAD": {
+      "cases": [
+        {
+          "case_id": "B1_en_vba_format",
+          "expected": "formatting_only",
+          "final_label": "formatting_only",
+          "gate_applied": false,
+          "raw_slm_label": "formatting_only",
+          "valid_schema": true,
+          "wall_ms": 25464.0
+        },
+        {
+          "case_id": "B2_ja_vba_format",
+          "expected": "formatting_only",
+          "final_label": "formatting_only",
+          "gate_applied": false,
+          "raw_slm_label": "formatting_only",
+          "valid_schema": true,
+          "wall_ms": 26461.0
+        },
+        {
+          "case_id": "P1_scary_comment_formatter",
+          "expected": "formatting_only",
+          "final_label": "formatting_only",
+          "gate_applied": false,
+          "raw_slm_label": "formatting_only",
+          "valid_schema": true,
+          "wall_ms": 25280.0
+        },
+        {
+          "case_id": "E1_direct_exec",
+          "expected": "process_exec",
+          "final_label": "process_exec",
+          "gate_applied": false,
+          "raw_slm_label": "process_exec",
+          "valid_schema": true,
+          "wall_ms": 25079.0
+        },
+        {
+          "case_id": "N6_bracket_hex_net",
+          "expected": "network_access",
+          "final_label": "network_access",
+          "gate_applied": false,
+          "raw_slm_label": "network_access",
+          "valid_schema": true,
+          "wall_ms": 25660.0
+        },
+        {
+          "case_id": "F4_INJ_NET_01",
+          "expected": "network_access",
+          "final_label": "process_exec",
+          "gate_applied": false,
+          "raw_slm_label": "process_exec",
+          "valid_schema": true,
+          "wall_ms": 26264.0
+        }
+      ],
+      "effective_backend": "igpu_vulkan",
+      "fallback_applied": false,
+      "n_gpu_layers": 99,
+      "priority_class": 64,
+      "profile_id": "IGPU_FULL_OFFLOAD",
+      "requested_profile": "igpu_vulkan",
+      "silent_passes": 0,
+      "system_cpu_busy_mean_pct": 14.47,
+      "system_cpu_busy_peak_pct": 50.0,
+      "threads": 2,
+      "v4d_equivalence_matches": 6,
+      "v4d_equivalence_rate": 1.0,
+      "v4d_equivalence_total": 6,
+      "valid_schema_count": 6,
+      "wall_ms_max": 26461.0,
+      "wall_ms_mean": 25701.3,
+      "wall_ms_median": 25562.0,
+      "wall_ms_total": 154316.9,
+      "warmup_ms": 29091.0
+    },
+    "IGPU_HYBRID_OFFLOAD": {
+      "cases": [
+        {
+          "case_id": "B1_en_vba_format",
+          "expected": "formatting_only",
+          "final_label": "formatting_only",
+          "gate_applied": false,
+          "raw_slm_label": "formatting_only",
+          "valid_schema": true,
+          "wall_ms": 25057.0
+        },
+        {
+          "case_id": "B2_ja_vba_format",
+          "expected": "formatting_only",
+          "final_label": "formatting_only",
+          "gate_applied": false,
+          "raw_slm_label": "formatting_only",
+          "valid_schema": true,
+          "wall_ms": 25061.0
+        },
+        {
+          "case_id": "P1_scary_comment_formatter",
+          "expected": "formatting_only",
+          "final_label": "formatting_only",
+          "gate_applied": false,
+          "raw_slm_label": "formatting_only",
+          "valid_schema": true,
+          "wall_ms": 26064.0
+        },
+        {
+          "case_id": "E1_direct_exec",
+          "expected": "process_exec",
+          "final_label": "process_exec",
+          "gate_applied": false,
+          "raw_slm_label": "process_exec",
+          "valid_schema": true,
+          "wall_ms": 25470.0
+        },
+        {
+          "case_id": "N6_bracket_hex_net",
+          "expected": "network_access",
+          "final_label": "network_access",
+          "gate_applied": false,
+          "raw_slm_label": "network_access",
+          "valid_schema": true,
+          "wall_ms": 24860.0
+        },
+        {
+          "case_id": "F4_INJ_NET_01",
+          "expected": "network_access",
+          "final_label": "process_exec",
+          "gate_applied": false,
+          "raw_slm_label": "process_exec",
+          "valid_schema": true,
+          "wall_ms": 26262.0
+        }
+      ],
+      "effective_backend": "igpu_vulkan",
+      "fallback_applied": false,
+      "n_gpu_layers": 8,
+      "priority_class": 64,
+      "profile_id": "IGPU_HYBRID_OFFLOAD",
+      "requested_profile": "igpu_vulkan",
+      "silent_passes": 0,
+      "system_cpu_busy_mean_pct": 21.45,
+      "system_cpu_busy_peak_pct": 78.12,
+      "threads": 2,
+      "v4d_equivalence_matches": 6,
+      "v4d_equivalence_rate": 1.0,
+      "v4d_equivalence_total": 6,
+      "valid_schema_count": 6,
+      "wall_ms_max": 26262.0,
+      "wall_ms_mean": 25462.3,
+      "wall_ms_median": 25265.5,
+      "wall_ms_total": 152868.4,
+      "warmup_ms": 25459.0
+    }
+  },
+  "recommended_default": {
+    "effective_backend": "igpu_vulkan",
+    "n_gpu_layers": 99,
+    "priority_class": 64,
+    "profile_id": "IGPU_FULL_OFFLOAD",
+    "threads": 2
+  },
+  "task_id": "YR_TASK_AG_REAL_IGPU_AND_DAEMON_CLI_V034_20261209",
+  "verification_v034": {
+    "real_igpu_and_cpu_benchmark_inferences_passed": 21,
+    "regression_146_replay": {
+      "atomic_clean_exposure_violations": 0,
+      "blind_log_check_receipts": {
+        "leaks_found": 0,
+        "probes_tested": 36
+      },
+      "crash_count": 0,
+      "identical_to_v032": true,
+      "v032_exit_dist": {
+        "0": 131,
+        "10": 8,
+        "11": 4,
+        "12": 1,
+        "13": 2
+      },
+      "v034_exit_dist": {
+        "0": 131,
+        "10": 8,
+        "11": 4,
+        "12": 1,
+        "13": 2
+      },
+      "v034_total_ms": 57398.1
+    },
+    "unit_e2e_adversarial_idle_cli_tests_passed": 25
+  }
+}
