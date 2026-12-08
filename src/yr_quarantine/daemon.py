@@ -29,6 +29,30 @@ from .router import route_bytes
 from .scheduler import IdlePolicy, SystemActivityMonitor
 
 BENIGN_STAGE2_LABELS = frozenset({"formatting_only", "data_transform"})
+TRANSIENT_INBOX_SUFFIXES = frozenset({".crdownload", ".part", ".tmp"})
+MAX_STAGE2_CODE_CHARS = 65536
+
+
+def _is_transient_inbox_entry(p: Path) -> bool:
+    """SIEVE_INT_01 / SIEVE_EDGE_01: skip browser partial downloads & Office lock files."""
+    name = p.name
+    if name.startswith("~$"):
+        return True
+    if p.suffix.lower() in TRANSIENT_INBOX_SUFFIXES:
+        return True
+    return False
+
+
+def _unique_dest_path(box_dir: Path, job_id: str) -> Path:
+    """SIEVE_INT_05: never overwrite an existing file on destination collision."""
+    cand = box_dir / f"{job_id}.bin"
+    if not cand.exists():
+        return cand
+    for _ in range(16):
+        alt = box_dir / f"{job_id}_{secrets.token_hex(3)}.bin"
+        if not alt.exists():
+            return alt
+    return box_dir / f"{job_id}_{secrets.token_hex(6)}.bin"
 
 
 def _write_receipt_atomic(receipt_path: Path, text: str) -> None:
@@ -53,6 +77,8 @@ class FourBoxBlindDaemon:
         activity_monitor: Optional[SystemActivityMonitor] = None,
         stage2_classifier: Optional[Callable[[str, Callable[[], Tuple[bool, str]]], Dict[str, Any]]] = None,
         code_extractor: Optional[Callable[[bytes, Dict[str, Any]], Optional[str]]] = None,
+        max_preempt_retries: int = 5,
+        stability_wait_sec: float = 0.0,
     ) -> None:
         self.root_dir = root_dir.resolve()
         self.inbox_dir = self.root_dir / "00_inbox"
@@ -66,6 +92,10 @@ class FourBoxBlindDaemon:
         self.activity_monitor = activity_monitor or SystemActivityMonitor()
         self.stage2_classifier = stage2_classifier
         self.code_extractor = code_extractor
+        self.max_preempt_retries = max(1, int(max_preempt_retries))
+        self.stability_wait_sec = max(0.0, float(stability_wait_sec))
+        self._last_stage2_completed_mono: Optional[float] = None
+        self._inbox_stability_snapshots: Dict[str, Tuple[int, int]] = {}
 
         base_dirs = [
             self.inbox_dir,
@@ -217,10 +247,10 @@ class FourBoxBlindDaemon:
 
         if exit_code == 0:
             dest_box = "20_clean"
-            dest_path = self.clean_dir / f"{job_id}.bin"
+            dest_path = _unique_dest_path(self.clean_dir, job_id)
         else:
             dest_box = "90_escalated"
-            dest_path = self.escalated_dir / f"{job_id}.bin"
+            dest_path = _unique_dest_path(self.escalated_dir, job_id)
 
         # M2 fix: emit strictly blind receipt atomically BEFORE releasing to 20_clean/
         receipt: Dict[str, Any] = {
@@ -270,6 +300,19 @@ class FourBoxBlindDaemon:
         if not pending_metas:
             return {"status": "EMPTY", "reason_code": "QUEUE_EMPTY", "pending_count": 0}
 
+        # SIEVE_INT_05: enforce stage2_cooldown_sec between consecutive Stage 2 jobs
+        cooldown = float(getattr(self.activity_monitor.policy, "stage2_cooldown_sec", 0.0))
+        if (
+            cooldown > 0.0
+            and self._last_stage2_completed_mono is not None
+            and (time.monotonic() - self._last_stage2_completed_mono) < cooldown
+        ):
+            return {
+                "status": "DEFERRED",
+                "reason_code": "DEFER_STAGE2_COOLDOWN",
+                "pending_count": len(pending_metas),
+            }
+
         allowed, reason_code = self.activity_monitor.can_run_stage2()
         if not allowed:
             return {
@@ -285,15 +328,35 @@ class FourBoxBlindDaemon:
                 "pending_count": len(pending_metas),
             }
 
-        meta_path = pending_metas[0]
-        meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        job_id = str(meta["job_id"])
+        # SIEVE_INT_02 & SIEVE_INT_04: parse all sidecars safely, quarantine corrupt ones,
+        # and sort by (preempt_count, enqueued_at_utc, job_id) to prevent HOL blocking.
+        valid_candidates: List[Tuple[int, str, str, Path, Dict[str, Any]]] = []
+        for mp in pending_metas:
+            try:
+                mobj = json.loads(mp.read_text(encoding="utf-8"))
+                jid = str(mobj["job_id"])
+                pc = int(mobj.get("preempt_count", 0))
+                enq_ts = str(mobj.get("enqueued_at_utc", ""))
+                valid_candidates.append((pc, enq_ts, jid, mp, mobj))
+            except Exception:
+                # Corrupt sidecar JSON -> fail-closed quarantine companion binary
+                jid_guess = mp.name.replace(".pending.json", "")
+                pbin = self.stage2_pending_dir / f"{jid_guess}.quarantine"
+                if pbin.is_file():
+                    os.replace(pbin, _unique_dest_path(self.escalated_dir, jid_guess))
+                mp.unlink(missing_ok=True)
+
+        if not valid_candidates:
+            return {"status": "EMPTY", "reason_code": "CORRUPT_SIDECARS_CLEANED", "pending_count": 0}
+
+        valid_candidates.sort(key=lambda t: (t[0], t[1], t[2]))
+        preempt_cnt, _, job_id, meta_path, meta = valid_candidates[0]
         pending_bin = self.stage2_pending_dir / f"{job_id}.quarantine"
         inflight_bin = self.quarantine_dir / f"{job_id}.inflight"
 
         if not pending_bin.is_file():
             meta_path.unlink(missing_ok=True)
-            return {"status": "SKIPPED_MISSING_BIN", "job_id": job_id, "pending_count": len(pending_metas) - 1}
+            return {"status": "SKIPPED_MISSING_BIN", "job_id": job_id, "pending_count": len(valid_candidates) - 1}
 
         # Atomic claim: stage2_pending -> 10_quarantine/<job_id>.inflight
         os.replace(pending_bin, inflight_bin)
@@ -301,7 +364,7 @@ class FourBoxBlindDaemon:
 
         def _fail_closed_stage2(reason_flag: str) -> Dict[str, Any]:
             dest_box = "90_escalated"
-            dest_path = self.escalated_dir / f"{job_id}.bin"
+            dest_path = _unique_dest_path(self.escalated_dir, job_id)
             now_fc = datetime.now(timezone.utc)
             fc_receipt: Dict[str, Any] = {
                 "schema_id": "yr.blind_quarantine.receipt.v0.3.4",
@@ -316,6 +379,7 @@ class FourBoxBlindDaemon:
                 "exit_name": "REJECT_ACTIVE_CONTENT_OR_ESCALATE",
                 "flags": list(meta.get("stage1_flags", [])) + [reason_flag],
                 "counts": dict(meta.get("stage1_counts", {})),
+                "stage2_preempt_count": int(meta.get("preempt_count", 0)),
                 "destination_box": dest_box,
             }
             r_txt = emit_blind_json(fc_receipt)
@@ -334,12 +398,23 @@ class FourBoxBlindDaemon:
                 "receipt": fc_receipt,
             }
 
+        # SIEVE_INT_02: bound consecutive preemptions -> fail-closed escalation instead of infinite starvation
+        if preempt_cnt >= self.max_preempt_retries:
+            return _fail_closed_stage2("STAGE2_MAX_PREEMPT_RETRIES_EXCEEDED")
+
         try:
             raw_bytes = inflight_bin.read_bytes()
             extracted_code = self.code_extractor(raw_bytes, meta)
             if extracted_code is None:
                 return _fail_closed_stage2("EXTRACTION_EMPTY_FAIL_CLOSED")
-            s2_res = self.stage2_classifier(extracted_code, self.activity_monitor.should_preempt)
+            # SIEVE_INT_03: reject empty, whitespace-only, control/surrogate-only, or oversized code snippets
+            if len(extracted_code) > MAX_STAGE2_CODE_CHARS:
+                return _fail_closed_stage2("STAGE2_CODE_SIZE_CAP_EXCEEDED")
+            if not any(ch.isprintable() and not ch.isspace() and not (0xD800 <= ord(ch) <= 0xDFFF) for ch in extracted_code):
+                return _fail_closed_stage2("EXTRACTION_EMPTY_OR_CONTROL_ONLY")
+            # Strip lone surrogates safely before passing to UTF-8 prompt serializer
+            safe_code = extracted_code.encode("utf-8", errors="ignore").decode("utf-8", errors="ignore")
+            s2_res = self.stage2_classifier(safe_code, self.activity_monitor.should_preempt)
         except BandogPreemptedError as exc:
             # Atomic requeue: restore to stage2_pending/ without touching 20_clean/
             os.replace(inflight_bin, pending_bin)
@@ -371,12 +446,12 @@ class FourBoxBlindDaemon:
         )
         if is_benign_verified:
             dest_box = "20_clean"
-            dest_path = self.clean_dir / f"{job_id}.bin"
+            dest_path = _unique_dest_path(self.clean_dir, job_id)
             final_exit_code = 0
             final_exit_name = "ACCEPT_CLEAN"
         else:
             dest_box = "90_escalated"
-            dest_path = self.escalated_dir / f"{job_id}.bin"
+            dest_path = _unique_dest_path(self.escalated_dir, job_id)
             final_exit_code = 11
             final_exit_name = "REJECT_ACTIVE_CONTENT_OR_ESCALATE"
 
@@ -418,6 +493,7 @@ class FourBoxBlindDaemon:
 
         os.replace(inflight_bin, dest_path)
         meta_path.unlink(missing_ok=True)
+        self._last_stage2_completed_mono = time.monotonic()
 
         return {
             "status": "COMPLETED",
@@ -456,7 +532,7 @@ class FourBoxBlindDaemon:
         }
 
     def recover_stale_quarantine(self) -> int:
-        """H1/H3 fix: recover any stranded .inflight or .quarantine files on startup."""
+        """H1/H3/SIEVE_INT_04: recover stranded .inflight/.quarantine files, corrupt/orphan sidecars, and temp receipts."""
         recovered = 0
         for p in sorted(self.quarantine_dir.iterdir()):
             if not p.is_file():
@@ -467,18 +543,70 @@ class FourBoxBlindDaemon:
                 if self.enable_stage2_queue and meta_path.is_file():
                     os.replace(p, self.stage2_pending_dir / f"{job_id}.quarantine")
                 else:
-                    os.replace(p, self.escalated_dir / f"{job_id}.bin")
+                    os.replace(p, _unique_dest_path(self.escalated_dir, job_id))
                 recovered += 1
             elif p.suffix == ".quarantine":
                 job_id = p.stem
-                os.replace(p, self.escalated_dir / f"{job_id}.bin")
+                os.replace(p, _unique_dest_path(self.escalated_dir, job_id))
                 recovered += 1
+
+        if self.stage2_pending_dir.exists():
+            # Clean corrupt or orphaned .pending.json sidecars
+            valid_jids = set()
+            for mp in sorted(self.stage2_pending_dir.glob("*.pending.json")):
+                jid_guess = mp.name.replace(".pending.json", "")
+                pbin = self.stage2_pending_dir / f"{jid_guess}.quarantine"
+                try:
+                    mobj = json.loads(mp.read_text(encoding="utf-8"))
+                    if not isinstance(mobj, dict) or "job_id" not in mobj:
+                        raise ValueError("INVALID_SIDECAR")
+                    if not pbin.is_file():
+                        mp.unlink(missing_ok=True)
+                        recovered += 1
+                    else:
+                        valid_jids.add(jid_guess)
+                except Exception:
+                    if pbin.is_file():
+                        os.replace(pbin, _unique_dest_path(self.escalated_dir, jid_guess))
+                    mp.unlink(missing_ok=True)
+                    recovered += 1
+
+            # Quarantine orphan .quarantine binaries lacking a valid sidecar
+            for qb in sorted(self.stage2_pending_dir.glob("*.quarantine")):
+                if qb.stem not in valid_jids:
+                    os.replace(qb, _unique_dest_path(self.escalated_dir, qb.stem))
+                    recovered += 1
+
+        # Clean stale temporary receipt files
+        for tmp_r in sorted(self.receipts_dir.glob("*.receipt.tmp")):
+            tmp_r.unlink(missing_ok=True)
+            recovered += 1
         return recovered
+
+    def _is_entry_stable(self, entry: Path) -> bool:
+        """SIEVE_INT_01: verify file size/mtime is not actively changing before grabbing from inbox."""
+        if self.stability_wait_sec <= 0.0:
+            return True
+        try:
+            st1 = os.lstat(entry)
+            if stat.S_ISLNK(st1.st_mode):
+                return True
+            sig1 = (st1.st_size, st1.st_mtime_ns)
+            time.sleep(self.stability_wait_sec)
+            st2 = os.lstat(entry)
+            sig2 = (st2.st_size, st2.st_mtime_ns)
+            return sig1 == sig2
+        except OSError:
+            return False
 
     def drain_inbox(self) -> List[Dict[str, Any]]:
         results: List[Dict[str, Any]] = []
         for entry in sorted(self.inbox_dir.iterdir()):
             if entry.is_dir() and not entry.is_symlink():
+                continue
+            if _is_transient_inbox_entry(entry):
+                continue
+            if not self._is_entry_stable(entry):
                 continue
             try:
                 results.append(self.process_one(entry))

@@ -1,0 +1,57 @@
+{
+  "document": "YR_SIEVE_EDGE_AUDIT_REPORT_20261209",
+  "task_id": "YR_TASK_AG_SIEVE_EDGE_INJECTION_PREPRINT_AND_AGPL_PUBLIC_PREP_20261209",
+  "date": "2026-12-09",
+  "summary": {
+    "matrix_a_interactions_tested": 5,
+    "matrix_b_edge_suites_tested": 4,
+    "total_sieve_scenarios": 9,
+    "real_gaps_exposed_and_fixed": 6,
+    "sieve_tests_passed": 9,
+    "total_suite_tests_passed": 45
+  },
+  "exposed_and_fixed_gaps": [
+    {
+      "id": "SIEVE_INT_01",
+      "gap": "drain_inbox grabbed partially-written files and browser/Office temp files (.crdownload/.part/.tmp/~$*) immediately, risking premature Exit 12 fail-closed quarantine",
+      "fix": "Added _is_transient_inbox_entry() skip and _is_entry_stable() size/mtime stability wait in src/yr_quarantine/daemon.py",
+      "regression_test": "test_sieve_int_01_partial_write_stability_and_transient_files"
+    },
+    {
+      "id": "SIEVE_INT_02",
+      "gap": "drain_stage2_queue_once always selected pending_metas[0], allowing infinite preemption starvation and Head-of-Line blocking of subsequent jobs",
+      "fix": "Sorted pending queue by (preempt_count, enqueued_at_utc, job_id) for HOL rotation and bounded retries via max_preempt_retries=5 -> fail-closed 90_escalated (STAGE2_MAX_PREEMPT_RETRIES_EXCEEDED)",
+      "regression_test": "test_sieve_int_02_preempt_starvation_bound_and_hol_rotation"
+    },
+    {
+      "id": "SIEVE_INT_03",
+      "gap": "Empty, whitespace-only, control/lone-surrogate-only, or oversized Stage 2 code snippets passed past None-check into SLM/UTF-8 prompt serialization",
+      "fix": "Added printable-char validation, lone-surrogate sanitization, and MAX_STAGE2_CODE_CHARS=65536 fail-closed escalation with blind receipt",
+      "regression_test": "test_sieve_int_03_empty_control_surrogate_and_oversized_stage2_code"
+    },
+    {
+      "id": "SIEVE_INT_04",
+      "gap": "recover_stale_quarantine did not audit stage2_pending/ for corrupt JSON sidecars, orphan binaries, orphan sidecars, or stale .receipt.tmp files",
+      "fix": "Extended recover_stale_quarantine() and drain_stage2_queue_once() to safely quarantine corrupt/orphan artifacts and purge stale temp files without crashing",
+      "regression_test": "test_sieve_int_04_crash_recovery_corrupt_and_orphan_sidecars"
+    },
+    {
+      "id": "SIEVE_INT_05",
+      "gap": "stage2_cooldown_sec was not enforced between consecutive Stage 2 jobs and destination .bin paths lacked collision-safe suffixing",
+      "fix": "Enforced DEFER_STAGE2_COOLDOWN via _last_stage2_completed_mono and added _unique_dest_path() collision avoidance",
+      "regression_test": "test_sieve_int_05_cooldown_and_dest_collision_safety"
+    },
+    {
+      "id": "SIEVE_EDGE_02",
+      "gap": "Win32 32-bit DWORD wraparound calculation lacked explicit ambiguity guard (>24 days backward jump)",
+      "fix": "Factored compute_win32_idle_elapsed_sec() in src/yr_quarantine/scheduler.py with unsigned 32-bit wraparound and fail-closed >0x7FFFFFFF guard",
+      "regression_test": "test_sieve_edge_02_win32_dword_wrap_quiet_hours_and_clock_rollback"
+    }
+  ],
+  "edge_suites_verified_pass": [
+    "SIEVE_EDGE_01_FS_WEIRD_FILES (0B, 1B, truncated magic, Unicode NFD/emoji/ZWSP/RLO filenames, readonly, subdirs, blind leaks=0)",
+    "SIEVE_EDGE_02_TIME_AND_WIN32_BOUNDARIES (DWORD wraparound, quiet_hours midnight wrap, clock rollback)",
+    "SIEVE_EDGE_03_MALFORMED_FORMATS_AND_DOS (fake %PDF-1.7, 150-deep dict, 265KiB single line, broken zlib, truncated ZIP, huge invalid-UTF8 DXF)",
+    "SIEVE_EDGE_04_SLM_RUNTIME_FAULTS (invalid schema, non-zero rc, empty stdout -> fail-closed unknown, 0 silent passes)"
+  ]
+}

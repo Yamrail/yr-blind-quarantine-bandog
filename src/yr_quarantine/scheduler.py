@@ -32,6 +32,16 @@ def _filetime_to_int(ft: Any) -> int:  # type: ignore[name-defined]
     return (int(ft.dwHighDateTime) << 32) | int(ft.dwLowDateTime)
 
 
+def compute_win32_idle_elapsed_sec(tick64: int, last_input_dwtime: int) -> float:
+    """Compute elapsed idle seconds handling 32-bit DWORD GetLastInputInfo wraparound (~49.7 days)."""
+    tick32 = int(tick64) & 0xFFFFFFFF
+    elapsed_ms = (tick32 - (int(last_input_dwtime) & 0xFFFFFFFF)) & 0xFFFFFFFF
+    # Guard against clock/tick anomalies (> 24 days wraparound ambiguity -> fail closed 0.0)
+    if elapsed_ms > 0x7FFFFFFF:
+        return 0.0
+    return elapsed_ms / 1000.0
+
+
 def read_win32_idle_seconds() -> float:
     """Return seconds elapsed since last mouse/keyboard input via user32.GetLastInputInfo."""
     if sys.platform != "win32":
@@ -41,9 +51,7 @@ def read_win32_idle_seconds() -> float:
     if not _user32.GetLastInputInfo(ctypes.byref(lii)):
         return 0.0
     tick64 = _kernel32.GetTickCount64()
-    tick32 = tick64 & 0xFFFFFFFF
-    elapsed_ms = (tick32 - int(lii.dwTime)) & 0xFFFFFFFF
-    return elapsed_ms / 1000.0
+    return compute_win32_idle_elapsed_sec(int(tick64), int(lii.dwTime))
 
 
 def read_win32_system_times() -> Tuple[int, int, int]:

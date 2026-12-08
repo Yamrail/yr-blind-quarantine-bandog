@@ -81,7 +81,7 @@ class TestIdleDaemonAndPreemptionV033(unittest.TestCase):
     def test_two_lane_separation_active_vs_idle_and_quiet_hours(self) -> None:
         state = {"idle": 5.0, "cpu": 15.0, "hour": 14}
         mon = SystemActivityMonitor(
-            IdlePolicy(min_idle_seconds=180.0, max_cpu_busy_pct=35.0, quiet_hours=(20, 7)),
+            IdlePolicy(min_idle_seconds=180.0, max_cpu_busy_pct=35.0, quiet_hours=(20, 7), stage2_cooldown_sec=0.0),
             idle_provider=lambda: state["idle"],
             cpu_provider=lambda: state["cpu"],
             clock_provider=lambda: datetime(2026, 12, 8, state["hour"], 0, 0),

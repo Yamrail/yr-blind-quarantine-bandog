@@ -79,7 +79,7 @@ Optional user-level Windows Task Scheduler registration (manual execution only; 
 ## Running Tests & Regression Replay
 
 ```powershell
-python -B -m unittest tests.test_gates_v03 tests.test_gates_v031 tests.test_bandog_guardrails tests.test_daemon_and_e2e tests.test_pdf_hardening_adversarial tests.test_idle_daemon_and_preemption tests.test_daemon_cli_and_igpu_discovery -v
+python -B -m unittest tests.test_gates_v03 tests.test_gates_v031 tests.test_bandog_guardrails tests.test_daemon_and_e2e tests.test_pdf_hardening_adversarial tests.test_idle_daemon_and_preemption tests.test_daemon_cli_and_igpu_discovery tests.test_sonnet_audit_fixes tests.test_sieve_interactions_and_edges -v
 
 # Full 146-specimen regression replay against external corpus archive
 $env:YR_CORPUS_ROOT = "<path-to-BanDog_Corpus_Archive>"

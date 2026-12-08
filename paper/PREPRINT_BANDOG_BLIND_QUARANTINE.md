@@ -202,7 +202,8 @@ Full-layer iGPU offloading reduces mean system CPU load by **-83.3%** vs `CPU_FU
 
 ### 5.5 Live Local Pilot & Independent Adversarial Audit (Claude Sonnet CLI)
 - **Local Pilot (`BanDog_Pilot`)**: Active immediate pass **33.4 ms** (Scenario A), deterministic quarantine **44.0 ms** (Scenario B), live UHD 620 Stage 2 preempted at **2.20 s** (**0 zombies**, **0 `20_clean` exposure**), recovered on next idle in **28.88 s** at **26.3%** system CPU, **0/7** canary leaks.
-- **Independent Sonnet CLI Audit (2 Rounds)**: Round 1 surfaced **24 findings** (9 High, 9 Medium, 6 Low). Triage produced **17 `ACCEPT_AND_FIX`** patches (with 11 new PoC regression tests, **36/36 tests PASS**), **7 `REBUT_WITH_EVIDENCE`** responses, and **2 `DEFER_TO_ROADMAP`** items (legacy BIFF8 XLM parser; PKI/HMAC override signing). Round 2 closure confirmed **Critical: 0, High: 0, Verdict: `GO`**.
+- **Independent Sonnet CLI Audit (2 Rounds)**: Round 1 surfaced **24 findings** (9 High, 9 Medium, 6 Low). Triage produced **17 `ACCEPT_AND_FIX`** patches (with 11 new PoC regression tests), **7 `REBUT_WITH_EVIDENCE`** responses, and **2 `DEFER_TO_ROADMAP`** items (legacy BIFF8 XLM parser; PKI/HMAC override signing). Round 2 closure confirmed **Critical: 0, High: 0, Verdict: `GO`**.
+- **SIEVE Emergent Interaction & Edge-Case Hardening**: Systematic injection of 5 emergent cross-component interaction bugs (`SIEVE_INT_01..05`) and 4 OS/format/runtime edge suites (`SIEVE_EDGE_01..04`) exposed and fixed **6 real edge gaps** (partial-write/transient-file stability wait, HOL-blocking rotation & `max_preempt_retries=5` starvation bound, empty/control/surrogate/64 KiB Stage 2 snippet fail-closed guard, corrupt/orphan sidecar crash recovery, `stage2_cooldown_sec` & collision-safe `_unique_dest_path`, and Win32 32-bit `DWORD` 49.7-day wraparound guard), locked into permanent regression tests (**45 / 45 tests PASS**).
 
 ---
 
