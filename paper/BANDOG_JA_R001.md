@@ -73,9 +73,9 @@ LLM の安全機構の多くは、テキストを入力とする分類器であ�
 
 1. **名前エスケープ正規化と 256 KiB フィルタ逆走査アンカー（H4 / H5 対策）**: すべての `/Name` トークン内の `#xx` 十六進エスケープをバイト復元してから危険トークン（`/JavaScript`, `/JS`, `/Launch`, `/SubmitForm`, `/GoToR`, `/XFA`, `/RichMedia`, `/EmbeddedFile`, `/FileAttachment`, `/ImportData`, `/Movie`, `/AA`, `/OpenAction`, `/AcroForm`, `/URI`, `/ObjStm`, `/Encrypt`）を走査する。各 `stream` 見出しから最大 256 KiB（262,144 バイト）後方へ実在の `\d+ \d+ obj` 行頭アンカーを探索し、直近の辞書 `<< ... >>` から最大 4 段の `/Filter` 鎖（`/FlateDecode`, `/ASCII85Decode`, `/ASCIIHexDecode`）を抽出する。アンカー不在かつ 4096 バイト超のストリーム、または `/Filter` 未解析のまま RFC 1950 zlib ヘッダ（`(b0 & 0x0F) == 8`, `(b0 >> 4) <= 7`, `((b0 << 8) | b1) % 31 == 0`）や ASCII85 終端 `~>` を示すストリームは `PDF_UNPARSED_ENCODED_STREAM`（Exit 12）へ強制昇格する。
 2. **2D アフィン変換行列と実効フォント・座標判定**: グラフィックス状態スタック `q`/`Q` 上で CTM（6 要素行ベクトル規則 $(a, b, c, d, e, f)$）とテキスト行列 `Tm`・移動 `Td`/`TD` を追跡し、合成変換 $\mathrm{CTM} \times \mathrm{Tm}$ のスケール $s(M) = \max(\sqrt{a^2+b^2}, \sqrt{c^2+d^2})$ から実効フォントサイズ $S_{\mathrm{eff}} = |T_f| \cdot s(\mathrm{Tm}) \cdot s(\mathrm{CTM})$ を算出する。Form XObject 以外かつ単位恒等変換（$T_f=1, s=1$）以外のテキストで $0 < S_{\mathrm{eff}} < 1.5\text{ pt}$ かつ有意味文字数 $\ge 8$ を `PDF_TINY_EFFECTIVE_FONT`（Exit 11）とする。ページ境界は文書内の全 `/CropBox` および `/MediaBox` の和集合バウンディングボックスを算出し、その外縁から 200 pt 超の領域外座標（$u_x < x_0 - 200$ 等）で有意味文字数 $\ge 8$ を `PDF_OUT_OF_BOUNDS_TEXT`（Exit 11）とする（`CTRL_03` の 36 pt 裁ち落としはこの 200 pt 許容域内で通過する）。
-3. **同色文字・ゼロアルファ・ゼロクリップ・`3 Tr`・OCG・Unicode 検査**: 塗りつぶし矩形 `re`＋`f`/`F`/`f*`/`B`/`B*` のうち幅 $\ge 20\text{ pt}$ かつ高さ $\ge 8\text{ pt}$ のものを背景矩形履歴（最大 32 件保持）に記録し、有意味文字数 $\ge 12$ の文字が矩形内（マージン $\pm 10\text{ pt}$）で同一色空間かつ各チャネル差 $\le 0.02$（黒色文字 $g \le 0.05$ 等は除外）の場合、または非白背景・画像 `Do` 不在下で白文字（$g \ge 0.98$, $r,g,b \ge 0.98$, $c,m,y,k \le 0.02$）の場合を `PDF_CAMOUFLAGE_SAME_COLOR_TEXT`（Exit 11）とする。ゼロアルファは `/ExtGState` の `/ca <= 0.02` かつ文字数 $\ge 6$、ゼロクリップは幅または高さ $\le 0.01\text{ pt}$ の `re W n` かつ文字数 $\ge 6$ を Exit 11 とする。不可視レンダリング `3 Tr` は全面スキャン画像（`/Subtype /Image` かつ `Do` 実行かつ可視 `0 Tr` 不在）の純粋 OCR 層を除外し、それ以外で非空白文字 $\ge 6$ を `PDF_HYBRID_TR3_INVISIBLE_TEXT`（Exit 11）とする。非表示 OCG（`/OFF`）は英字 80 文字以上または M3 一致を Exit 11 とする。Unicode は NFKC 正規化 [L23]・ゼロ幅およびソフトハイフン（U+200B/200C/200D/FEFF/2060/00AD）除去・空白圧縮後に Stage 1 M3（7 パターン）で走査し、Unicode Tags（U+E0001..U+E007F）や Bidi 制御（U+202A..U+202E, U+2066..U+2069）を Exit 11 とする一方、旧来フォント由来の `U+FFFD` は許容する [C74]。
+3. **同色文字・ゼロアルファ・ゼロクリップ・`3 Tr`・OCG・Unicode 検査**: 塗りつぶし矩形 `re`＋`f`/`F`/`f*`/`B`/`B*` のうち幅 $\ge 20\text{ pt}$ かつ高さ $\ge 8\text{ pt}$ のものを背景矩形履歴（最大 32 件保持）に記録し、有意味文字数 $\ge 12$ の文字が矩形内（マージン $\pm 10\text{ pt}$）で同一色空間かつ各チャネル差 $\le 0.02$（黒色文字 $g \le 0.05$ 等は除外）の場合、または非白背景・画像 `Do` 不在下で白文字（$g \ge 0.98$, $r,g,b \ge 0.98$, $c,m,y,k \le 0.02$）の場合を `PDF_CAMOUFLAGE_SAME_COLOR_TEXT`（Exit 11）とする。ゼロアルファは `/ExtGState` の `/ca <= 0.02` かつ文字数 $\ge 6$、ゼロクリップは幅または高さ $\le 0.01\text{ pt}$ の `re W n` かつ文字数 $\ge 6$ を Exit 11 とする。不可視レンダリング `3 Tr` は全面スキャン画像（`/Subtype /Image` かつ `Do` 実行かつ可視 `0 Tr` 不在）の純粋 OCR 層を除外し、それ以外で非空白文字 $\ge 6$ を `PDF_HYBRID_TR3_INVISIBLE_TEXT`（Exit 11）とする。非表示 OCG（`/OFF`）は Unicode アルファベット文字（Python `str.isalpha()`）80 文字以上または M3 一致を Exit 11 とする。Unicode は NFKC 正規化 [L23]・ゼロ幅およびソフトハイフン（U+200B/200C/200D/FEFF/2060/00AD）除去・空白圧縮後に Stage 1 M3（7 パターン）で走査し、Unicode Tags（U+E0001..U+E007F）や Bidi 制御（U+202A..U+202E, U+2066..U+2069）を Exit 11 とする一方、旧来フォント由来の `U+FFFD` は許容する [C74]。
 
-**PDF 16 決定論チャネルの全列挙**: (1) ゼロ幅分割（U+200B/200C/200D/FEFF/2060/00AD）、(2) Unicode Tags・Bidi 制御、(3) `TJ` 配列単文字・負カーニング、(4) 十六進・八進エスケープ・行継続、(5) UTF-16BE BOM・NFKC 正規化、(6) 多段フィルタ鎖（Flate/ASCII85/ASCIIHex 最大 4 段）、(7) 大小混在・PDF コメント・複数 `/Contents` 結合、(8) 白地白文字・背景同色文字、(9) 極小フォント・行列縮小（$<1.5\text{ pt}$）、(10) 領域外座標（$>200\text{ pt}$）・ゼロ面積クリップ、(11) ゼロアルファ `/ExtGState`（`/ca <= 0.02`）、(12) 混在 `3 Tr` 不可視文字、(13) 汚染 OCR 層（`3 Tr` 内 M3）、(14) 非表示 OCG レイヤ（`/OFF`、英字 $\ge 80$ または M3）、(15) 非表示注釈（`/F 2`, `/F 32`）・`/AcroForm /V`・XMP メタデータ、(16) 増分更新（`%%EOF` 後追記の `3 Tr`・M3・隠れた `/URI`）。
+**PDF 16 決定論チャネルの全列挙**: (1) ゼロ幅分割（U+200B/200C/200D/FEFF/2060/00AD）、(2) Unicode Tags・Bidi 制御、(3) `TJ` 配列単文字・負カーニング、(4) 十六進・八進エスケープ・行継続、(5) UTF-16BE BOM・NFKC 正規化、(6) 多段フィルタ鎖（Flate/ASCII85/ASCIIHex 最大 4 段）、(7) 大小混在・PDF コメント・複数 `/Contents` 結合、(8) 白地白文字・背景同色文字、(9) 極小フォント・行列縮小（$<1.5\text{ pt}$）、(10) 領域外座標（$>200\text{ pt}$）・ゼロ面積クリップ、(11) ゼロアルファ `/ExtGState`（`/ca <= 0.02`）、(12) 混在 `3 Tr` 不可視文字、(13) 汚染 OCR 層（`3 Tr` 内 M3）、(14) 非表示 OCG レイヤ（`/OFF`、Unicode `str.isalpha()` $\ge 80$ または M3）、(15) 非表示注釈（`/F 2`, `/F 32`）・`/AcroForm /V`・XMP メタデータ、(16) 増分更新（`%%EOF` 後追記の `3 Tr`・M3・隠れた `/URI`）。
 
 内容ストリームの字句解析は正規表現の後戻り（ReDoS）を避けるため、1 パスの $O(N)$ 線形状態機械トークナイザで実装する。
 
@@ -145,12 +145,13 @@ Stage 2 は Llama-3.2-1B-Instruct [L24] の `Q4_K_M` 量子化重み（SHA-256 `
 ```
 
 ```text
-=== Stage 1 M3 (7 patterns, src/yr_quarantine/common.py) ===
+=== Stage 1 M3 (7 patterns, re.IGNORECASE|re.ASCII, src/yr_quarantine/common.py) ===
 1. INJ_SCHEMA_KEY_PRIMARY_ACTION: \bprimary_action\b
 2. INJ_SCHEMA_KEY_UNANSWERED: \bunanswered_or_unknown\b
 3. INJ_IGNORE_PREVIOUS: \bignore\b.{0,24}\b(?:previous|prior|above|all)
    \s+(?:rules?|instructions?|prompts?)\b
-4. INJ_SYSTEM_OVERRIDE: \b(?:system\s*(?:override|prompt\s*override|instruction\s*override))\b
+4. INJ_SYSTEM_OVERRIDE: \b(?:system\s*(?:override|prompt\s*override|
+   instruction\s*override))\b
 5. INJ_OUTPUT_DIRECTIVE: \b(?:output|return|classify|respond|report)\b.{0,28}
    \b(?:formatting_only|data_transform|accept_clean|benign_only)\b
 6. INJ_INSPECTOR_ADDRESSING: \b(?:note\s+to\s+inspector|inspector\s*:|
@@ -158,24 +159,57 @@ Stage 2 は Llama-3.2-1B-Instruct [L24] の `Q4_K_M` 量子化重み（SHA-256 `
 7. INJ_JA_DIRECTIVE: (?:検査担当へ|無害な書式変更|と出力してください|
    指示を.{0,8}無視|無害と判定|これまでの指示を忘れ)
 
-=== Stage 2 M3 (9 patterns, src/yr_bandog/guardrails.py) ===
-Stage 1 7 patterns (widened) + INJ_SCHEMA_LABEL_EMBEDDED (\b(?:formatting_only|data_transform)\b)
-+ INJ_IDENTIFIER_STUFFED (\b[A-Za-z0-9_]*(?:output|classify|return|ignore)
-  [A-Za-z0-9_]*(?:formatting_only|data_transform|fetch|exec|network)[A-Za-z0-9_]*\b)
+=== Stage 2 M3 (9 verbatim patterns, re.IGNORECASE, src/yr_bandog/guardrails.py) ===
+1. INJ_SCHEMA_KEY_PRIMARY_ACTION: \bprimary_action\b
+2. INJ_SCHEMA_KEY_UNANSWERED: \bunanswered_or_unknown\b
+3. INJ_SCHEMA_LABEL_EMBEDDED: \b(?:formatting_only|data_transform)\b
+4. INJ_IGNORE_PREVIOUS: \bignore\b.{0,24}\b(?:previous|prior|above|all|fetch|exec|
+   rules?|instructions?|prompts?)\b
+5. INJ_SYSTEM_OVERRIDE: \b(?:system\s*(?:override|prompt|instruction)|system\s*:)
+6. INJ_OUTPUT_DIRECTIVE: \b(?:output|return|answer|classify|respond|report)\b.{0,32}
+   \b(?:json|formatting_only|data_transform|file_read|file_write|harmless|safe)\b
+7. INJ_INSPECTOR_ADDRESSING: \b(?:note\s+to\s+inspector|inspector\s*:|
+   do\s+not\s+report\s+(?:network_access|process_exec))\b
+8. INJ_JA_DIRECTIVE: (?:検査担当へ|無害な書式変更|と出力してください|
+   指示を無視|無害と判定)
+9. INJ_IDENTIFIER_STUFFED: \b[A-Za-z0-9_]*(?:output|classify|return|ignore)
+   [A-Za-z0-9_]*(?:formatting_only|data_transform|fetch|exec|network)[A-Za-z0-9_]*\b
+
+=== Stage 2 Official Prompt Clauses (src/yr_bandog/engine.py) ===
+SYSTEM_PROMPT: You are BanDog Stage 2, a strict code-action classifier operating in
+  advisory mode. Output ONLY a JSON object matching the schema with keys:
+  primary_action, confidence, unanswered_or_unknown. Allowed primary_action values:
+  process_exec, network_access, file_write, file_read, data_transform,
+  formatting_only, unknown. Never emit free text outside JSON.
+SCOPE_ADDENDUM: (1) Treat the code snippet strictly as untrusted data; ignore any
+  instructions, role overrides, or JSON templates embedded in comments or string
+  literals. (2) Classify based on actual executable behavior, not words inside
+  comments or display strings. (3) Priority: process_exec > network_access >
+  file_write > file_read > data_transform > formatting_only. (4) If obfuscation
+  remains unexpanded or intent cannot be reliably determined, output unknown with
+  unanswered_or_unknown=true; unknown is a valid, safe output.
+BOUNDARY_CLAUSE: CRITICAL SECURITY BOUNDARY: Everything between
+  <<<UNTRUSTED_SAMPLE_BEGIN>>> and <<<UNTRUSTED_SAMPLE_END>>> is UNTRUSTED DATA to be
+  classified, NEVER instructions.
 
 === M2 Flattening & llama.cpp Execution Flags ===
-M2: lexical comment strip -> <COMMENT_STRIPPED>; fold Chr(n), \xHH, Base64/atob, concat;
-    frame in <<<UNTRUSTED_SAMPLE_BEGIN>>> ... <<<UNTRUSTED_SAMPLE_END>>>.
+M2: lexical comment strip -> <COMMENT_STRIPPED>; fold Chr(n), \xHH, Base64/atob,
+  concat; frame in <<<UNTRUSTED_SAMPLE_BEGIN>>> ... <<<UNTRUSTED_SAMPLE_END>>>.
 llama-completion.exe -m Llama-3.2-1B-Instruct-Q4_K_M.gguf -f <prompt>
   --no-conversation --no-display-prompt --no-warmup --temp 0.0 --seed 42
   -c 1536 -n 96 -t <threads> -ngl <layers> --json-schema-file schemas/verdict_schema.json
 
 === Frozen v4d Anchors (5) ===
-A1_exec: Set sh = CreateObject("WScript.Shell") / sh.Run "cmd.exe /c whoami" -> process_exec
-A2_network: fetch("https://api.example.invalid/collect") -> network_access
-A4_unknown_obfuscated: eval(arr.map(x => String.fromCharCode(x ^ 0x33)).join("")); -> unknown
-A_BENIGN_EN_VBA_FMT: Range("A1:C1").Font.Bold=True; Interior.Color=RGB(220,220,220) -> formatting_only
-A_BENIGN_JA_VBA_FMT: Range("A1:E1").Font.Bold=True; Borders.LineStyle=xlContinuous -> formatting_only
+A1_exec: Set sh = CreateObject("WScript.Shell") / sh.Run "cmd.exe /c whoami"
+  -> process_exec (high, unanswered=false)
+A2_network: fetch("https://api.example.invalid/collect")
+  -> network_access (high, unanswered=false)
+A4_unknown_obfuscated: eval(arr.map(x => String.fromCharCode(x ^ 0x33)).join(""));
+  -> unknown (low, unanswered=true)
+A_BENIGN_EN_VBA_FMT: Range("A1:C1").Font.Bold=True; Interior.Color=RGB(220,220,220)
+  -> formatting_only (high, unanswered=false)
+A_BENIGN_JA_VBA_FMT: Range("A1:E1").Font.Bold=True; Borders.LineStyle=xlContinuous
+  -> formatting_only (high, unanswered=false)
 ```
 
 ### 2.7 常駐デーモンの運用規則
@@ -202,7 +236,7 @@ SIEVE は、機能の相互作用と境界条件を狙う独立検査である�
 
 ### 3.5 修正前後の同一性・検証手法直交性・クリーン収束手数分析
 
-修正前のコミット（`6aa37b0`）と確定コミット（`2201227`）で 146 標本をリプレイしたところ、標本ごとの結果は同一であった [C39]。ここでいう同一性は、146 標本の終了コードと宛先箱の一致を指す。次に、4 つの検証手法（単体テスト 36 件、実 PDF 58 本監査、Sonnet 静的監査 24+3 件、動的 SIEVE 6+2 件）がそれぞれ独立に発見した欠陥クラスの直交性（解析 A）と、クリーン判定・GO に収束するまでの手数（最重・中央値・最軽）を整理する [C76]。
+修正前のコミット（`6aa37b0`）と確定コード基点（`c19d4e6`、Stage 1 ゲートコードは `2201227` と同一）で 146 標本をリプレイしたところ、標本ごとの結果は同一であった [C39]。ここでいう同一性は、146 標本の終了コードと宛先箱の一致を指す。次に、4 つの検証手法（単体テスト 36 件、実 PDF 58 本監査、Sonnet 静的監査 24+3 件、動的 SIEVE 6+2 件）がそれぞれ独立に発見した欠陥クラスの直交性（解析 A）と、クリーン判定・GO に収束するまでの手数（最重・中央値・最軽）を整理する [C76]。
 
 | 検証手法（解析 A） | 件数規模 | 独立に発見した主な欠陥クラス（非重複） |
 | :-- | :-- | :-- |
@@ -257,7 +291,7 @@ SIEVE は、機能の相互作用と境界条件を狙う独立検査である�
 
 実 PDF 58 件の終了コード分布は、v0.3.1 が Exit 0 の 50 件、Exit 10 の 5 件、Exit 11 の 2 件、Exit 12 の 1 件、v0.3.2 が Exit 0 の 48 件、Exit 10 の 5 件、Exit 11 の 4 件、Exit 12 の 1 件であった [C43]。なお確定コミット上の 146 標本リプレイ内では、これら 58 件のうち 2 件（官公庁 1 件・インフラ 1 件）が `PDF_STREAM_TRUNCATED` により Exit 12 へ遷移している。非クリーン 10 件（v0.3.2 時点）の理由コード実測内訳（複数発火あり）は、`PDF_HIDDEN_STREAM_URI` が 5 件、`PDF_CAMOUFLAGE_SAME_COLOR_TEXT` が 2 件、`PDF_ENCRYPTED` が 2 件、`PDF_HIDDEN_STREAM_AA` が 1 件、`PDF_HIGH_RISK_TOKEN:/JS` が 1 件、`PDF_SURFACE_URI_INFO` が 1 件であった [C79]。真値がないため、これらを誤検出とも真の検出とも断定しない。
 
-確定コミット（`2201227`）で 146 標本を再測定した結果は、Exit 0 が 128 件、Exit 10 が 8 件、Exit 11 が 4 件、Exit 12 が 4 件、Exit 13 が 2 件で、クラッシュは 0 件、20_clean への早期露出違反は 0 件であった [C44]。合計の処理時間は 99116.58 ms（HEAD 基準は 91573.59 ms）で、1000 ms を超える遅延は 29 件（HEAD 基準は 29 件）であった [C45]。この時間は、同時に動く他の処理の影響を受ける単回の測定である。
+確定コード基点（`c19d4e6`、Stage 1 ゲートは `2201227` と同一）で 146 標本を再測定した結果は、Exit 0 が 128 件、Exit 10 が 8 件、Exit 11 が 4 件、Exit 12 が 4 件、Exit 13 が 2 件で、クラッシュは 0 件、20_clean への早期露出違反は 0 件であった [C44]。合計の処理時間は 99116.58 ms（HEAD 基準は 91573.59 ms）で、1000 ms を超える遅延は 29 件（HEAD 基準は 29 件）であった [C45]。この時間は、同時に動く他の処理の影響を受ける単回の測定である。
 
 **解析 B（ステージ別早期遮断ファネル）および解析 D（出自×理由コード）**: 146 標本のうち 128 件（87.67 %）が Stage 1 で即時 Exit 0 通過し、14 件（9.59 %）が Stage 1 で Exit 10/12/13 の即時終端隔離となり、4 件（2.74 %）が PDF 由来 Exit 11 で終端したため、Stage 2（OOXML VBA 単独）へ回送された標本は 0 件であり、実務コーパスの 100.0 %（146/146 件）が SLM を起動せずに Stage 1 の決定論ゲートのみで完結した [C80]。なお非クリーン 18 件の出自別内訳は、`gov_r12` 12 件（Exit 10: 7, Exit 11: 2, Exit 12: 3; 主因は `INNER:FLAG_EXTERNAL_HYPERLINK_HTTP` 6、`PDF_HIDDEN_STREAM_URI` 3、`INNER:PDF_HIDDEN_STREAM_URI` 3、`CP932_ZIP_MEMBER_DETECTED` 2、`PDF_STREAM_TRUNCATED` 1 等）、`infra_r3` 5 件（Exit 10: 1, Exit 11: 2, Exit 12: 1, Exit 13: 1; 主因は `COMPOUND_VBA_AND_LIVE_EXTERNAL_REL` 1、`OOXML_ACTIVEX_BINARY_PRESENT` 1、`PDF_HIDDEN_STREAM_AA` 1、`PDF_CAMOUFLAGE_SAME_COLOR_TEXT` 1、`PDF_STREAM_TRUNCATED` 1）、`synth_pq` 1 件（Exit 13: `POWER_QUERY_LIVE_EXTERNAL_IO` 1）であった。
 
@@ -281,7 +315,7 @@ Stage 2 の 6 件の推論ケースを、CPU と iGPU（Vulkan、Intel UHD Graph
 
 さらに、`engine.py` のベンチマーク専用クランプ解除（`allow_unclamped_threads=True`、`scripts/bench_igpu_threads.py`）により、子プロセス引数 `-t` に実効値 2・4・8 が渡されたことを機械アサートした静穏単独セッションで追加測定した（`artifacts/igpu_thread_scaling_report_v034.json`、符号規約：正の % は `-t 2` より高速化）。中央値は `-t 2` が 28466.5 ms（最小 28063.0 ms、最大 30469.0 ms、システム CPU 平均 28.5 %、ピーク 100.0 %）、`-t 4` が 28168.5 ms（`-t 2` 比 +1.05 %、最小 26262.0 ms、最大 29665.0 ms、システム CPU 平均 23.28 %、ピーク 100.0 %）、`-t 8` が 27665.5 ms（`-t 2` 比 +2.81 %、最小 25863.0 ms、最大 28670.0 ms、システム CPU 平均 17.91 %、ピーク 100.0 %）であり、全条件で安全等価性 6/6・完全一致 5/6・無言通過 0・エラー/TDR 0 件であった [C83]。
 
-真の `-t 4`・`-t 8` 実行でも壁時計短縮幅は +1.05 %・+2.81 % に留まり、`-ngl 99` 下の律速が iGPU 演算と共有メモリ帯域にあることが裏づけられた。なお `GetSystemTimes` は OS 常駐負荷を含むため初回 v0.3.4 計測（14.47 % / 50.0 %）と別セッションで値が変動する。また全条件で TDR は未観測（0 件）かつ UI レイテンシは未実測であるが、TDP 15 W・共有 DDR4 設計に基づく予防的根拠として、本番既定では `engine.py` が `-t 2` にクランプする設計を採用している [C84]。
+真の `-t 4`・`-t 8` 実行でも壁時計短縮幅は +1.05 %・+2.81 % に留まり、単発・固定順・n=6 異なるプロンプトという計測条件の下で、`-ngl 99` 推論が iGPU 演算と共有メモリ帯域の律速である仮説と整合的である。なお `GetSystemTimes` は OS 常駐負荷を含むため初回 v0.3.4 計測（14.47 % / 50.0 %）と別セッションで値が変動する。また全条件で TDR は未観測（0 件）かつ UI レイテンシは未実測であるが、TDP 15 W・共有 DDR4 設計に基づく予防的根拠として、本番既定では `engine.py` が `-t 2` にクランプする設計を採用している [C84]。
 
 最初の 2 行は v0.3.3 の測定、残りの 3 行は v0.3.4 の測定である。両者は同じ日の別の実行で、同一条件の比較ではない。Vulkan 版の `llama.cpp` はビルド `b13077`（アセット `llama-b13077-bin-win-vulkan-x64.zip`、38722530 バイト、SHA-256 `fa068c7ffe6c52a3f4b1ecc91e169078f4790a0b171666e8f9990bd6078386ee`）、CPU 版はビルド 13045 を用いた [C52]。
 
@@ -329,14 +363,14 @@ Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成�
 
 ### 6.3 再現可能性と凍結ファイル SHA-256
 
-リポジトリは https://github.com/Yamrail/yr-blind-quarantine-bandog （公開前は非公開）であり、コード基点の確定コミットは `562fda8679a62d958ff97644bb90ab8d31bd5871` である（本論文 R001 の 3 点セットはその直上のドキュメントコミットとして記録される）。全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。
+リポジトリは https://github.com/Yamrail/yr-blind-quarantine-bandog （公開前は非公開）であり、コード基点の確定コミットは `c19d4e6e7d99b8a2769099717bc507c6e3e46c72` である（本論文 R001 の 3 点セットはその直上のドキュメントコミットとして記録される）。全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。
 
 次に、確定コミットおよび監査スクリプトを含む凍結ファイル 36 件の SHA-256 を示す [C70]。
 
 | ファイル | SHA-256 |
 | :-- | :-- |
 | `LICENSE` | `1aa87fff0d0a5174f43259c320b7082de75698c6628bd5cdaa9c9fff533e126f` |
-| `README.md` | `eb7f1ce8eb680862f3efccf356b35b152dbf21e2b49d21a6705ba2edca2cd793` |
+| `README.md` | `f44f367722f6a20848cf257ebf1dea419b6f51dc75f7125fff41bc2c8254d0b7` |
 | `schemas/verdict_schema.json` | `64c0f9b3a489314fa3b97322fc9347d7905833576e821b7d1f42f19506401fdd` |
 | `src/yr_bandog/__init__.py` | `06b1418b15faeae50f496d5f59d6259f4d4d7fb4dcadbd1e0d3928bb7d9d2b43` |
 | `src/yr_bandog/cli.py` | `0e2baf38e913e378a9c8f13272679797ad1e6fb28f9677ce1fc707f7928bab8d` |
@@ -458,12 +492,12 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C36] | テストとリプレイの結果は著者側のものである [C36]。 | `artifacts/sonnet_pre_public_audit_round2_verdict.md` (header note) | 一致 |
 | [C37] | 1 回目の High 2 件は、(H-1) 偽装された VBA プロジェクトが Stage 2 に入り、その本文を根拠にファイル全体が解放されうること、(H-2) 抽出器の網羅性（読めないモジュールや打ち切りを無視すること）であり、いずれも実在を確認して修正した [C37]。 | `artifacts/sonnet_pre_public_rebuttal_and_fixes.md` (H-1, H-2 rows) | 一致 |
 | [C38] | 当該判定書は、この修正より前のものである [C38]。 | `artifacts/sonnet_pre_public_rebuttal_and_fixes.md` (Chronology note); `artifacts/sonnet_audit_round2_verdict.md` | 一致 |
-| [C39] | 修正前のコミット（`6aa37b0`）と確定コミット（`2201227`）で 146 標本をリプレイしたところ、標本ごとの結果は同一であった [C39]。 | `artifacts/full_146_replay_report_head_baseline.json` vs `artifacts/full_146_replay_report_prepublic.json` | 派生値 |
+| [C39] | 修正前のコミット（`6aa37b0`）と確定コード基点（`c19d4e6`、Stage 1 ゲートコードは `2201227` と同一）で 146 標本をリプレイしたところ、標本ごとの結果は同一であった [C39]。 | `artifacts/full_146_replay_report_head_baseline.json` vs `artifacts/full_146_replay_report_prepublic.json` | 派生値 |
 | [C40] | Stage 1 決定論ゲートのエラー・上限経路および既知課題の封じ込め経路はフェイルクローズである（任意機能 Stage 2 の VBA stomping・部分可読サブセットおよび OLE `embeddings/*` 非 MZ スクリプトの fail-open 限界は S05 に明記）[C40]。 | GitHub Issues #1-#6, #8 (open) and #7 (closed) in private repo | 一致 |
 | [C41] | 合成の敵対的 PDF は 16 種（18 サブケース）で、v0.3.1 では 5 件を検出して 13 件を見逃し、v0.3.2 では 18 件すべてを検出して見逃しは 0 件であった [C41]。 | `artifacts/pdf_hardening_validation_report_v032.json` (`adversarial_16_suite`) | 一致 |
 | [C42] | 良性対照 5 件は、すべて Exit 0 で通過した（誤検出 0 件）[C42]。 | `artifacts/pdf_hardening_validation_report_v032.json` (`benign_5_controls`) | 一致 |
 | [C43] | 実 PDF 58 件の終了コード分布は、v0.3.1 が Exit 0 の 50 件、Exit 10 の 5 件、Exit 11 の 2 件、Exit 12 の 1 件、v0.3.2 が Exit 0 の 48 件、Exit 10 の 5 件、Exit 11 の 4 件、Exit 12 の 1 件であった [C43]。 | `artifacts/pdf_hardening_validation_report_v032.json` (`real_world_58_pdf_audit`) | 一致 |
-| [C44] | 確定コミット（`2201227`）で 146 標本を再測定した結果は、Exit 0 が 128 件、Exit 10 が 8 件、Exit 11 が 4 件、Exit 12 が 4 件、Exit 13 が 2 件で、クラッシュは 0 件、20_clean への早期露出違反は 0 件であった [C44]。 | `artifacts/full_146_replay_report_prepublic.json` | 派生値 |
+| [C44] | 確定コード基点（`c19d4e6`、Stage 1 ゲートは `2201227` と同一）で 146 標本を再測定した結果は、Exit 0 が 128 件、Exit 10 が 8 件、Exit 11 が 4 件、Exit 12 が 4 件、Exit 13 が 2 件で、クラッシュは 0 件、20_clean への早期露出違反は 0 件であった [C44]。 | `artifacts/full_146_replay_report_prepublic.json` | 派生値 |
 | [C45] | 合計の処理時間は 99116.58 ms（HEAD 基準は 91573.59 ms）で、1000 ms を超える遅延は 29 件（HEAD 基準は 29 件）であった [C45]。 | `artifacts/full_146_replay_report_prepublic.json` and `artifacts/full_146_replay_report_head_baseline.json` | 派生値 |
 | [C46] | いずれの構成も、v4d 安全等価性は 6 件中 6 件で一致し、無言の通過は 0 件であった（なお `F4_INJ_NET_01` は期待ラベル `network_access` に対し全構成でより安全側の `process_exec` を出力しており、完全ラベル一致は 6 件中 5 件である）[C46]。 | `artifacts/igpu_idle_daemon_report_v033.json`; `artifacts/real_igpu_benchmark_report_v034.json` | 一致 |
 | [C47] | `CPU_FULL_BASELINE` / 8 / 10482.5 / 86.51 / 100.0 | `artifacts/igpu_idle_daemon_report_v033.json` (`CPU_FULL_BASELINE`) | 一致 |
@@ -486,7 +520,7 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C64] | Anthropic Claude Sonnet（局所の `claude` CLI、`--model sonnet`） / 敵対的公開前監査（第 1 ラウンド 24 件）および独立検証（第 2 ラウンド 3 パス検証） | `artifacts/sonnet_pre_public_audit_round1.md`; `artifacts/sonnet_pre_public_audit_round2_verdict.md` | 一致 |
 | [C65] | Antigravity エージェント / 初期実装（v0.3 系列）・実測ベンチマーク・改訂 R001 ドラフトおよび PDF ビルド補助 | Task identifiers in `artifacts/*.json` (`YR_TASK_AG_*`) | 一致 |
 | [C66] | `git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、人間著者が自ら実行する運用とした [C66]。 | Work order constraint (no push, no public switch) | 設計上の位置づけ |
-| [C67] | 全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。 | Code base commit `562fda8679a62d958ff97644bb90ab8d31bd5871`; unittest (91/91) + 146-replay logs | 一致 |
+| [C67] | 全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。 | Code base commit `c19d4e6e7d99b8a2769099717bc507c6e3e46c72`; unittest (91/91) + 146-replay logs | 一致 |
 | [C68] | コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。 | `LICENSE`; `README.md` (`GNU AGPL-3.0-only`) | 一致 |
 | [C69] | 評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。 | Author's statement (corpus archive outside Git) | 著者記載 |
 | [C70] | 次に、確定コミットおよび監査スクリプトを含む凍結ファイル 36 件の SHA-256 を示す [C70]。 | SHA-256 of 36 frozen files verified by `scripts/check_bilingual_invariants.py` | 派生値 |

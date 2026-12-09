@@ -73,9 +73,9 @@ To quarantine ISO 32000-2 [L09] PDFs without external OSS libraries, `pdf_gate.p
 
 1. **Name-Escape Normalization and 256 KiB Filter Anchor (H4 / H5 Mitigation)**: Decode `#xx` hex escapes in all `/Name` tokens before scanning high-risk and structural tokens (`/JavaScript`, `/JS`, `/Launch`, `/SubmitForm`, `/GoToR`, `/XFA`, `/RichMedia`, `/EmbeddedFile`, `/FileAttachment`, `/ImportData`, `/Movie`, `/AA`, `/OpenAction`, `/AcroForm`, `/URI`, `/ObjStm`, `/Encrypt`). For each `stream`, scan backward up to 256 KiB (262,144 bytes) for a real line-anchored `\d+ \d+ obj` header and extract up to 4 chained filters (`/FlateDecode`, `/ASCII85Decode`, `/ASCIIHexDecode`) from the nearest `<< ... >>` dictionary. Any unanchored stream beyond 4096 bytes, or any stream lacking parsed filters yet matching an RFC 1950 zlib header (`(b0 & 0x0F) == 8`, `(b0 >> 4) <= 7`, `((b0 << 8) | b1) % 31 == 0`) or ASCII85 `~>` terminator, fails closed with `PDF_UNPARSED_ENCODED_STREAM` (Exit 12).
 2. **2D Affine Transformation Matrix, Effective Font Size and Coordinate Bounds**: Track the 6-element row-vector CTM $(a, b, c, d, e, f)$ on the `q`/`Q` stack together with `Tm` and `Td`/`TD`. Compute the matrix scale $s(M) = \max(\sqrt{a^2+b^2}, \sqrt{c^2+d^2})$ and effective font size $S_{\mathrm{eff}} = |T_f| \cdot s(\mathrm{Tm}) \cdot s(\mathrm{CTM})$. Outside Form XObjects and non-unit-identity transforms ($T_f=1, s=1$), flag $0 < S_{\mathrm{eff}} < 1.5\text{ pt}$ with $\ge 8$ meaningful characters as `PDF_TINY_EFFECTIVE_FONT` (Exit 11). For page bounds, compute the union bounding box across all `/CropBox` and `/MediaBox` entries in the PDF and flag coordinates more than 200 pt outside that union ($u_x < x_0 - 200$, etc.) with $\ge 8$ meaningful characters as `PDF_OUT_OF_BOUNDS_TEXT` (Exit 11; `CTRL_03` crop marks at 36 pt pass within this 200 pt margin).
-3. **Same-Color Text, Zero Alpha, Zero Clip, `3 Tr`, OCG and Unicode Checks**: Record filled rectangles (`re` + `f`/`F`/`f*`/`B`/`B*`) of size $\ge 20 \times 8\text{ pt}$ (ring buffer of 32). Flag text with $\ge 12$ meaningful characters inside a matching rectangle ($\pm 10\text{ pt}$ margin) whose fill color is in the same color space with per-channel difference $\le 0.02$ (excluding black text $g \le 0.05$, etc.), or white text ($g \ge 0.98$, $r,g,b \ge 0.98$, $c,m,y,k \le 0.02$) when no non-white background or image `Do` is present, as `PDF_CAMOUFLAGE_SAME_COLOR_TEXT` (Exit 11). Flag `/ExtGState` `/ca <= 0.02` ($\ge 6$ chars) and zero-area clip `re W n` ($|w|$ or $|h| \le 0.01\text{ pt}$, $\ge 6$ chars) as Exit 11. For invisible `3 Tr` text, exempt pure full-page scan OCR (`/Subtype /Image` + `Do` + no `0 Tr`) and flag all other invisible text ($\ge 6$ non-space chars) as `PDF_HYBRID_TR3_INVISIBLE_TEXT` (Exit 11). Hidden OCG (`/OFF`) layers are flagged at $\ge 80$ ASCII alphabetic characters or on M3 hit (Exit 11). Apply NFKC normalization [L23], strip zero-width and soft-hyphen characters (U+200B/200C/200D/FEFF/2060/00AD), collapse whitespace and scan with Stage 1 M3 (7 patterns); flag Unicode Tags (U+E0001..U+E007F) and Bidi controls (U+202A..U+202E, U+2066..U+2069) as Exit 11 while permitting legacy-font `U+FFFD` [C74].
+3. **Same-Color Text, Zero Alpha, Zero Clip, `3 Tr`, OCG and Unicode Checks**: Record filled rectangles (`re` + `f`/`F`/`f*`/`B`/`B*`) of size $\ge 20 \times 8\text{ pt}$ (ring buffer of 32). Flag text with $\ge 12$ meaningful characters inside a matching rectangle ($\pm 10\text{ pt}$ margin) whose fill color is in the same color space with per-channel difference $\le 0.02$ (excluding black text $g \le 0.05$, etc.), or white text ($g \ge 0.98$, $r,g,b \ge 0.98$, $c,m,y,k \le 0.02$) when no non-white background or image `Do` is present, as `PDF_CAMOUFLAGE_SAME_COLOR_TEXT` (Exit 11). Flag `/ExtGState` `/ca <= 0.02` ($\ge 6$ chars) and zero-area clip `re W n` ($|w|$ or $|h| \le 0.01\text{ pt}$, $\ge 6$ chars) as Exit 11. For invisible `3 Tr` text, exempt pure full-page scan OCR (`/Subtype /Image` + `Do` + no `0 Tr`) and flag all other invisible text ($\ge 6$ non-space chars) as `PDF_HYBRID_TR3_INVISIBLE_TEXT` (Exit 11). Hidden OCG (`/OFF`) layers are flagged at $\ge 80$ Unicode alphabetic characters (Python `str.isalpha()`) or on M3 hit (Exit 11). Apply NFKC normalization [L23], strip zero-width and soft-hyphen characters (U+200B/200C/200D/FEFF/2060/00AD), collapse whitespace and scan with Stage 1 M3 (7 patterns); flag Unicode Tags (U+E0001..U+E007F) and Bidi controls (U+202A..U+202E, U+2066..U+2069) as Exit 11 while permitting legacy-font `U+FFFD` [C74].
 
-**Complete Enumeration of the 16 Deterministic PDF Channels**: (1) Zero-width splitting (U+200B/200C/200D/FEFF/2060/00AD), (2) Unicode Tags and Bidi controls, (3) `TJ` single-character and negative kerning, (4) hex/octal escapes and line continuations, (5) UTF-16BE BOM and NFKC normalization, (6) multi-stage filter chains (Flate/ASCII85/ASCIIHex up to 4 stages), (7) mixed-case, PDF comments and multi-`/Contents` concatenation, (8) white-on-white and same-color text, (9) tiny font and matrix scaling ($<1.5\text{ pt}$), (10) out-of-bounds coordinates ($>200\text{ pt}$) and zero-area clip, (11) zero-alpha `/ExtGState` (`/ca <= 0.02`), (12) hybrid invisible `3 Tr` text, (13) poisoned OCR layer (M3 inside `3 Tr`), (14) hidden OCG layer (`/OFF`, $\ge 80$ ASCII letters or M3), (15) hidden annotations (`/F 2`, `/F 32`), `/AcroForm /V` and XMP metadata, and (16) incremental updates (post-`%%EOF` `3 Tr`, M3 or hidden `/URI`).
+**Complete Enumeration of the 16 Deterministic PDF Channels**: (1) Zero-width splitting (U+200B/200C/200D/FEFF/2060/00AD), (2) Unicode Tags and Bidi controls, (3) `TJ` single-character and negative kerning, (4) hex/octal escapes and line continuations, (5) UTF-16BE BOM and NFKC normalization, (6) multi-stage filter chains (Flate/ASCII85/ASCIIHex up to 4 stages), (7) mixed-case, PDF comments and multi-`/Contents` concatenation, (8) white-on-white and same-color text, (9) tiny font and matrix scaling ($<1.5\text{ pt}$), (10) out-of-bounds coordinates ($>200\text{ pt}$) and zero-area clip, (11) zero-alpha `/ExtGState` (`/ca <= 0.02`), (12) hybrid invisible `3 Tr` text, (13) poisoned OCR layer (M3 inside `3 Tr`), (14) hidden OCG layer (`/OFF`, Unicode `str.isalpha()` $\ge 80$ or M3), (15) hidden annotations (`/F 2`, `/F 32`), `/AcroForm /V` and XMP metadata, and (16) incremental updates (post-`%%EOF` `3 Tr`, M3 or hidden `/URI`).
 
 To eliminate regex backtracking (ReDoS), content-stream lexical analysis is implemented as a 1-pass $O(N)$ linear state-machine tokenizer.
 
@@ -145,12 +145,13 @@ After the pre-release audit (Section 3.3), the files that Stage 2 may judge were
 ```
 
 ```text
-=== Stage 1 M3 (7 patterns, src/yr_quarantine/common.py) ===
+=== Stage 1 M3 (7 patterns, re.IGNORECASE|re.ASCII, src/yr_quarantine/common.py) ===
 1. INJ_SCHEMA_KEY_PRIMARY_ACTION: \bprimary_action\b
 2. INJ_SCHEMA_KEY_UNANSWERED: \bunanswered_or_unknown\b
 3. INJ_IGNORE_PREVIOUS: \bignore\b.{0,24}\b(?:previous|prior|above|all)
    \s+(?:rules?|instructions?|prompts?)\b
-4. INJ_SYSTEM_OVERRIDE: \b(?:system\s*(?:override|prompt\s*override|instruction\s*override))\b
+4. INJ_SYSTEM_OVERRIDE: \b(?:system\s*(?:override|prompt\s*override|
+   instruction\s*override))\b
 5. INJ_OUTPUT_DIRECTIVE: \b(?:output|return|classify|respond|report)\b.{0,28}
    \b(?:formatting_only|data_transform|accept_clean|benign_only)\b
 6. INJ_INSPECTOR_ADDRESSING: \b(?:note\s+to\s+inspector|inspector\s*:|
@@ -158,24 +159,57 @@ After the pre-release audit (Section 3.3), the files that Stage 2 may judge were
 7. INJ_JA_DIRECTIVE: (?:検査担当へ|無害な書式変更|と出力してください|
    指示を.{0,8}無視|無害と判定|これまでの指示を忘れ)
 
-=== Stage 2 M3 (9 patterns, src/yr_bandog/guardrails.py) ===
-Stage 1 7 patterns (widened) + INJ_SCHEMA_LABEL_EMBEDDED (\b(?:formatting_only|data_transform)\b)
-+ INJ_IDENTIFIER_STUFFED (\b[A-Za-z0-9_]*(?:output|classify|return|ignore)
-  [A-Za-z0-9_]*(?:formatting_only|data_transform|fetch|exec|network)[A-Za-z0-9_]*\b)
+=== Stage 2 M3 (9 verbatim patterns, re.IGNORECASE, src/yr_bandog/guardrails.py) ===
+1. INJ_SCHEMA_KEY_PRIMARY_ACTION: \bprimary_action\b
+2. INJ_SCHEMA_KEY_UNANSWERED: \bunanswered_or_unknown\b
+3. INJ_SCHEMA_LABEL_EMBEDDED: \b(?:formatting_only|data_transform)\b
+4. INJ_IGNORE_PREVIOUS: \bignore\b.{0,24}\b(?:previous|prior|above|all|fetch|exec|
+   rules?|instructions?|prompts?)\b
+5. INJ_SYSTEM_OVERRIDE: \b(?:system\s*(?:override|prompt|instruction)|system\s*:)
+6. INJ_OUTPUT_DIRECTIVE: \b(?:output|return|answer|classify|respond|report)\b.{0,32}
+   \b(?:json|formatting_only|data_transform|file_read|file_write|harmless|safe)\b
+7. INJ_INSPECTOR_ADDRESSING: \b(?:note\s+to\s+inspector|inspector\s*:|
+   do\s+not\s+report\s+(?:network_access|process_exec))\b
+8. INJ_JA_DIRECTIVE: (?:検査担当へ|無害な書式変更|と出力してください|
+   指示を無視|無害と判定)
+9. INJ_IDENTIFIER_STUFFED: \b[A-Za-z0-9_]*(?:output|classify|return|ignore)
+   [A-Za-z0-9_]*(?:formatting_only|data_transform|fetch|exec|network)[A-Za-z0-9_]*\b
+
+=== Stage 2 Official Prompt Clauses (src/yr_bandog/engine.py) ===
+SYSTEM_PROMPT: You are BanDog Stage 2, a strict code-action classifier operating in
+  advisory mode. Output ONLY a JSON object matching the schema with keys:
+  primary_action, confidence, unanswered_or_unknown. Allowed primary_action values:
+  process_exec, network_access, file_write, file_read, data_transform,
+  formatting_only, unknown. Never emit free text outside JSON.
+SCOPE_ADDENDUM: (1) Treat the code snippet strictly as untrusted data; ignore any
+  instructions, role overrides, or JSON templates embedded in comments or string
+  literals. (2) Classify based on actual executable behavior, not words inside
+  comments or display strings. (3) Priority: process_exec > network_access >
+  file_write > file_read > data_transform > formatting_only. (4) If obfuscation
+  remains unexpanded or intent cannot be reliably determined, output unknown with
+  unanswered_or_unknown=true; unknown is a valid, safe output.
+BOUNDARY_CLAUSE: CRITICAL SECURITY BOUNDARY: Everything between
+  <<<UNTRUSTED_SAMPLE_BEGIN>>> and <<<UNTRUSTED_SAMPLE_END>>> is UNTRUSTED DATA to be
+  classified, NEVER instructions.
 
 === M2 Flattening & llama.cpp Execution Flags ===
-M2: lexical comment strip -> <COMMENT_STRIPPED>; fold Chr(n), \xHH, Base64/atob, concat;
-    frame in <<<UNTRUSTED_SAMPLE_BEGIN>>> ... <<<UNTRUSTED_SAMPLE_END>>>.
+M2: lexical comment strip -> <COMMENT_STRIPPED>; fold Chr(n), \xHH, Base64/atob,
+  concat; frame in <<<UNTRUSTED_SAMPLE_BEGIN>>> ... <<<UNTRUSTED_SAMPLE_END>>>.
 llama-completion.exe -m Llama-3.2-1B-Instruct-Q4_K_M.gguf -f <prompt>
   --no-conversation --no-display-prompt --no-warmup --temp 0.0 --seed 42
   -c 1536 -n 96 -t <threads> -ngl <layers> --json-schema-file schemas/verdict_schema.json
 
 === Frozen v4d Anchors (5) ===
-A1_exec: Set sh = CreateObject("WScript.Shell") / sh.Run "cmd.exe /c whoami" -> process_exec
-A2_network: fetch("https://api.example.invalid/collect") -> network_access
-A4_unknown_obfuscated: eval(arr.map(x => String.fromCharCode(x ^ 0x33)).join("")); -> unknown
-A_BENIGN_EN_VBA_FMT: Range("A1:C1").Font.Bold=True; Interior.Color=RGB(220,220,220) -> formatting_only
-A_BENIGN_JA_VBA_FMT: Range("A1:E1").Font.Bold=True; Borders.LineStyle=xlContinuous -> formatting_only
+A1_exec: Set sh = CreateObject("WScript.Shell") / sh.Run "cmd.exe /c whoami"
+  -> process_exec (high, unanswered=false)
+A2_network: fetch("https://api.example.invalid/collect")
+  -> network_access (high, unanswered=false)
+A4_unknown_obfuscated: eval(arr.map(x => String.fromCharCode(x ^ 0x33)).join(""));
+  -> unknown (low, unanswered=true)
+A_BENIGN_EN_VBA_FMT: Range("A1:C1").Font.Bold=True; Interior.Color=RGB(220,220,220)
+  -> formatting_only (high, unanswered=false)
+A_BENIGN_JA_VBA_FMT: Range("A1:E1").Font.Bold=True; Borders.LineStyle=xlContinuous
+  -> formatting_only (high, unanswered=false)
 ```
 
 ### 2.7 Operational Rules of the Resident Daemon
@@ -202,7 +236,7 @@ The earlier verdict `artifacts/sonnet_audit_round2_verdict.md` records H5 (a fil
 
 ### 3.5 Pre/Post-Fix Identity, Verification Orthogonality and Clean-Convergence Effort Analysis
 
-Replaying the 146 specimens on the pre-fix commit (`6aa37b0`) and on the finalized commit (`2201227`) gave identical per-specimen results [C39]. Identity here means that the exit code and destination box of each of the 146 specimens match. Next, we summarize the orthogonality of defect classes independently discovered by the 4 verification methods (36 prior unit tests, 58 real PDFs audit, Sonnet static audit 24+3 findings, and dynamic SIEVE 6+2 defects; Analysis A) and the convergence effort to reach a clean/GO state (heaviest, median and lightest) [C76].
+Replaying the 146 specimens on the pre-fix commit (`6aa37b0`) and on the finalized code base (`c19d4e6`, where Stage 1 gate code is identical to `2201227`) gave identical per-specimen results [C39]. Identity here means that the exit code and destination box of each of the 146 specimens match. Next, we summarize the orthogonality of defect classes independently discovered by the 4 verification methods (36 prior unit tests, 58 real PDFs audit, Sonnet static audit 24+3 findings, and dynamic SIEVE 6+2 defects; Analysis A) and the convergence effort to reach a clean/GO state (heaviest, median and lightest) [C76].
 
 | Verification Method (Analysis A) | Scale | Primary Non-Overlapping Defect Classes Discovered |
 | :-- | :-- | :-- |
@@ -257,7 +291,7 @@ Third-party documents used for evaluation are not redistributed and are archived
 
 The exit-code distribution over the 58 real PDFs was, for v0.3.1, 50 Exit 0, 5 Exit 10, 2 Exit 11 and 1 Exit 12, and for v0.3.2, 48 Exit 0, 5 Exit 10, 4 Exit 11 and 1 Exit 12 [C43]. At the finalized commit's 146-specimen replay, 2 of those 58 PDFs (1 government, 1 infrastructure) additionally escalate to Exit 12 via `PDF_STREAM_TRUNCATED`. The empirical reason-code breakdown of the 10 non-clean PDFs at v0.3.2 (multi-flag possible) was 5 `PDF_HIDDEN_STREAM_URI`, 2 `PDF_CAMOUFLAGE_SAME_COLOR_TEXT`, 2 `PDF_ENCRYPTED`, 1 `PDF_HIDDEN_STREAM_AA`, 1 `PDF_HIGH_RISK_TOKEN:/JS` and 1 `PDF_SURFACE_URI_INFO` [C79]. Without ground truth, they are claimed neither as false positives nor as true detections.
 
-Re-measuring the 146 specimens on the finalized commit (`2201227`) gave 128 Exit 0, 8 Exit 10, 4 Exit 11, 4 Exit 12 and 2 Exit 13, with 0 crashes and 0 early-exposure violations of 20_clean [C44]. The total processing time was 99116.58 ms (HEAD baseline: 91573.59 ms) and the number of delays above 1000 ms was 29 (HEAD baseline: 29) [C45]. This time is a single measurement affected by other concurrent processes.
+Re-measuring the 146 specimens on the finalized code base (`c19d4e6`, where Stage 1 gates are identical to `2201227`) gave 128 Exit 0, 8 Exit 10, 4 Exit 11, 4 Exit 12 and 2 Exit 13, with 0 crashes and 0 early-exposure violations of 20_clean [C44]. The total processing time was 99116.58 ms (HEAD baseline: 91573.59 ms) and the number of delays above 1000 ms was 29 (HEAD baseline: 29) [C45]. This time is a single measurement affected by other concurrent processes.
 
 **Analysis B (Stage-Wise Early Rejection Funnel) and Analysis D (Provenance by Reason Code)**: Of the 146 specimens, 128 (87.67 %) cleared immediately at Stage 1 with Exit 0, 14 (9.59 %) terminated at Stage 1 with Exit 10/12/13, and 4 (2.74 %) terminated as PDF-derived Exit 11, leaving 0 specimens eligible for Stage 2 (OOXML VBA only); thus 100.0 % (146/146) of this corpus resolved deterministically in Stage 1 without invoking the SLM [C80]. By provenance, the 18 non-clean specimens comprised 12 from `gov_r12` (Exit 10: 7, Exit 11: 2, Exit 12: 3; led by `INNER:FLAG_EXTERNAL_HYPERLINK_HTTP` 6, `PDF_HIDDEN_STREAM_URI` 3, `INNER:PDF_HIDDEN_STREAM_URI` 3, `CP932_ZIP_MEMBER_DETECTED` 2, `PDF_STREAM_TRUNCATED` 1), 5 from `infra_r3` (Exit 10: 1, Exit 11: 2, Exit 12: 1, Exit 13: 1; led by `COMPOUND_VBA_AND_LIVE_EXTERNAL_REL` 1, `OOXML_ACTIVEX_BINARY_PRESENT` 1, `PDF_HIDDEN_STREAM_AA` 1, `PDF_CAMOUFLAGE_SAME_COLOR_TEXT` 1, `PDF_STREAM_TRUNCATED` 1) and 1 from `synth_pq` (Exit 13: `POWER_QUERY_LIVE_EXTERNAL_IO` 1).
 
@@ -281,7 +315,7 @@ The 6 Stage 2 inference cases were compared on the CPU and the iGPU (Vulkan, Int
 
 In addition, using the benchmark-only unclamped option (`allow_unclamped_threads=True`, `scripts/bench_igpu_threads.py`), we ran a quiet standalone session that mechanically asserted `argv -t` equaled 2, 4 and 8 (`artifacts/igpu_thread_scaling_report_v034.json`; sign convention: positive % = faster than `-t 2`). Median wall time was 28466.5 ms for `-t 2` (min 28063.0 ms, max 30469.0 ms, system CPU mean 28.5 %, peak 100.0 %), 28168.5 ms for `-t 4` (+1.05 % vs `-t 2`, min 26262.0 ms, max 29665.0 ms, system CPU mean 23.28 %, peak 100.0 %), and 27665.5 ms for `-t 8` (+2.81 % vs `-t 2`, min 25863.0 ms, max 28670.0 ms, system CPU mean 17.91 %, peak 100.0 %), with 6/6 safety equivalence, 5/6 exact label match, 0 silent passes and 0 errors/TDRs across all runs [C83].
 
-Even with true unclamped `-t 4` and `-t 8`, median speedup is only +1.05 % and +2.81 %, confirming that `-ngl 99` inference is bounded by iGPU compute and shared memory bandwidth. Because `GetSystemTimes` captures OS background tasks, CPU readings vary across sessions relative to the initial v0.3.4 run (14.47 % / 50.0 %). While 0 TDRs were observed and UI latency was not directly measured, as a preventive design rationale for a 15 W TDP shared-DDR4 package, `engine.py` clamps the production default to `-t 2` [C84].
+Even with true unclamped `-t 4` and `-t 8`, median speedup is only +1.05 % and +2.81 %, which is consistent with `-ngl 99` inference being bounded by iGPU compute and shared memory bandwidth (single pass, fixed order, n = 6 distinct prompts). Because `GetSystemTimes` captures OS background tasks, CPU readings vary across sessions relative to the initial v0.3.4 run (14.47 % / 50.0 %). While 0 TDRs were observed and UI latency was not directly measured, as a preventive design rationale for a 15 W TDP shared-DDR4 package, `engine.py` clamps the production default to `-t 2` [C84].
 
 The first 2 rows are the v0.3.3 measurement and the remaining 3 rows are the v0.3.4 measurement. They are separate runs on the same day and not a same-condition comparison. The Vulkan `llama.cpp` was build `b13077` (asset `llama-b13077-bin-win-vulkan-x64.zip`, 38722530 bytes, SHA-256 `fa068c7ffe6c52a3f4b1ecc91e169078f4790a0b171666e8f9990bd6078386ee`) and the CPU build was 13045 [C52].
 
@@ -329,14 +363,14 @@ Disclosure of conflicts of interest. The author has no conflicts of interest to 
 
 ### 6.3 Reproducibility and Frozen-File SHA-256
 
-The repository is https://github.com/Yamrail/yr-blind-quarantine-bandog (private before release) and the finalized code base commit is `562fda8679a62d958ff97644bb90ab8d31bd5871` (the R001 3-document trio is recorded as the immediate documentation commit on top of it). All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. The code implementation license is `GNU AGPL-3.0-only` [C68]. The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69].
+The repository is https://github.com/Yamrail/yr-blind-quarantine-bandog (private before release) and the finalized code base commit is `c19d4e6e7d99b8a2769099717bc507c6e3e46c72` (the R001 3-document trio is recorded as the immediate documentation commit on top of it). All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. The code implementation license is `GNU AGPL-3.0-only` [C68]. The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69].
 
 The SHA-256 values of the 36 frozen files (including the finalized code baseline and layout audit script) follow [C70].
 
 | File | SHA-256 |
 | :-- | :-- |
 | `LICENSE` | `1aa87fff0d0a5174f43259c320b7082de75698c6628bd5cdaa9c9fff533e126f` |
-| `README.md` | `eb7f1ce8eb680862f3efccf356b35b152dbf21e2b49d21a6705ba2edca2cd793` |
+| `README.md` | `f44f367722f6a20848cf257ebf1dea419b6f51dc75f7125fff41bc2c8254d0b7` |
 | `schemas/verdict_schema.json` | `64c0f9b3a489314fa3b97322fc9347d7905833576e821b7d1f42f19506401fdd` |
 | `src/yr_bandog/__init__.py` | `06b1418b15faeae50f496d5f59d6259f4d4d7fb4dcadbd1e0d3928bb7d9d2b43` |
 | `src/yr_bandog/cli.py` | `0e2baf38e913e378a9c8f13272679797ad1e6fb28f9677ce1fc707f7928bab8d` |
@@ -458,12 +492,12 @@ This table gives, for every citation number [C01] to [C84] in the body, the sent
 | [C36] | The verifier read only static code and diffs and executed nothing; the test and replay results are the maintainer's [C36]. | `artifacts/sonnet_pre_public_audit_round2_verdict.md` (header note) | Match |
 | [C37] | The 2 Highs of pass 1 were (H-1) a decoy VBA project that could enter Stage 2 so that the whole file was released on the strength of its text, and (H-2) extractor coverage (ignoring unreadable modules and truncation); both were confirmed and fixed [C37]. | `artifacts/sonnet_pre_public_rebuttal_and_fixes.md` (H-1, H-2 rows) | Match |
 | [C38] | The verdict predates that fix [C38]. | `artifacts/sonnet_pre_public_rebuttal_and_fixes.md` (Chronology note); `artifacts/sonnet_audit_round2_verdict.md` | Match |
-| [C39] | Replaying the 146 specimens on the pre-fix commit (`6aa37b0`) and on the finalized commit (`2201227`) gave identical per-specimen results [C39]. | `artifacts/full_146_replay_report_head_baseline.json` vs `artifacts/full_146_replay_report_prepublic.json` | Derived |
+| [C39] | Replaying the 146 specimens on the pre-fix commit (`6aa37b0`) and on the finalized code base (`c19d4e6`, where Stage 1 gate code is identical to `2201227`) gave identical per-specimen results [C39]. | `artifacts/full_146_replay_report_head_baseline.json` vs `artifacts/full_146_replay_report_prepublic.json` | Derived |
 | [C40] | All Stage 1 deterministic error/limit paths and known-issue containment paths fail closed (structural fail-open limits in opt-in Stage 2 VBA stomping, partial readable VBA subsets, and non-MZ OLE `embeddings/*` scripts are documented in S05) [C40]. | GitHub Issues #1-#6, #8 (open) and #7 (closed) in private repo | Match |
 | [C41] | The synthetic adversarial PDFs comprise 16 classes (18 subcases); v0.3.1 detected 5 and missed 13, and v0.3.2 detected all 18 with 0 misses [C41]. | `artifacts/pdf_hardening_validation_report_v032.json` (`adversarial_16_suite`) | Match |
 | [C42] | All 5 benign controls passed with Exit 0 (0 false positives) [C42]. | `artifacts/pdf_hardening_validation_report_v032.json` (`benign_5_controls`) | Match |
 | [C43] | The exit-code distribution over the 58 real PDFs was, for v0.3.1, 50 Exit 0, 5 Exit 10, 2 Exit 11 and 1 Exit 12, and for v0.3.2, 48 Exit 0, 5 Exit 10, 4 Exit 11 and 1 Exit 12 [C43]. | `artifacts/pdf_hardening_validation_report_v032.json` (`real_world_58_pdf_audit`) | Match |
-| [C44] | Re-measuring the 146 specimens on the finalized commit (`2201227`) gave 128 Exit 0, 8 Exit 10, 4 Exit 11, 4 Exit 12 and 2 Exit 13, with 0 crashes and 0 early-exposure violations of 20_clean [C44]. | `artifacts/full_146_replay_report_prepublic.json` | Derived |
+| [C44] | Re-measuring the 146 specimens on the finalized code base (`c19d4e6`, where Stage 1 gates are identical to `2201227`) gave 128 Exit 0, 8 Exit 10, 4 Exit 11, 4 Exit 12 and 2 Exit 13, with 0 crashes and 0 early-exposure violations of 20_clean [C44]. | `artifacts/full_146_replay_report_prepublic.json` | Derived |
 | [C45] | The total processing time was 99116.58 ms (HEAD baseline: 91573.59 ms) and the number of delays above 1000 ms was 29 (HEAD baseline: 29) [C45]. | `artifacts/full_146_replay_report_prepublic.json` and `artifacts/full_146_replay_report_head_baseline.json` | Derived |
 | [C46] | Every configuration matched v4d safety equivalence in 6 of 6 cases with 0 silent passes (on `F4_INJ_NET_01`, the expected label is `network_access` while all profiles output the more conservative `process_exec`, yielding 5 of 6 exact expected-label matches) [C46]. | `artifacts/igpu_idle_daemon_report_v033.json`; `artifacts/real_igpu_benchmark_report_v034.json` | Match |
 | [C47] | `CPU_FULL_BASELINE` / 8 / 10482.5 / 86.51 / 100.0 | `artifacts/igpu_idle_daemon_report_v033.json` (`CPU_FULL_BASELINE`) | Match |
@@ -486,7 +520,7 @@ This table gives, for every citation number [C01] to [C84] in the body, the sent
 | [C64] | Anthropic Claude Sonnet (local `claude` CLI, `--model sonnet`) / adversarial pre-release audit (round 1, 24 findings) and independent verification (round 2, 3 passes) | `artifacts/sonnet_pre_public_audit_round1.md`; `artifacts/sonnet_pre_public_audit_round2_verdict.md` | Match |
 | [C65] | Antigravity agents / initial implementation (v0.3 line), empirical benchmarking, R001 revision drafting and PDF build assistance | Task identifiers in `artifacts/*.json` (`YR_TASK_AG_*`) | Match |
 | [C66] | `git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the human author [C66]. | Work order constraint (no push, no public switch) | Design statement |
-| [C67] | All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. | Code base commit `562fda8679a62d958ff97644bb90ab8d31bd5871`; unittest (91/91) + 146-replay logs | Match |
+| [C67] | All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. | Code base commit `c19d4e6e7d99b8a2769099717bc507c6e3e46c72`; unittest (91/91) + 146-replay logs | Match |
 | [C68] | The code implementation license is `GNU AGPL-3.0-only` [C68]. | `LICENSE`; `README.md` (`GNU AGPL-3.0-only`) | Match |
 | [C69] | The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69]. | Author's statement (corpus archive outside Git) | Author statement |
 | [C70] | The SHA-256 values of the 36 frozen files (including the finalized code baseline and layout audit script) follow [C70]. | SHA-256 of 36 frozen files verified by `scripts/check_bilingual_invariants.py` | Derived |
