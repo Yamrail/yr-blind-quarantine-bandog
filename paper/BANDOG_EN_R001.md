@@ -351,15 +351,15 @@ The 7 items above correspond 1:1 to the 7 remaining open Issues (#1-#6 and #8) [
 
 ### 6.1 Scope of Generative-AI Use (Disclosure under Jxiv Terms Article 3 (2)d and (2)e)
 
-In accordance with the Jxiv submission terms (revised 2024-12-20) [L06], the scope of generative-AI use in preparing this paper is disclosed. The human author (Takehiro Otsu) defined the research problem and practical motivation, designed the threat model and 4-box 2-lane quarantine architecture, collected and archived the empirical corpus at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git), authored the directives for independent audit and SIEVE verification, conducted the local pilot evaluation, and bears sole responsibility for all text, claims, acceptance decisions and publication choices [C62]. There is only 1 human author; generative AI is not an author.
+In accordance with the Jxiv submission terms (revised 2024-12-20) [L06], the scope of generative-AI use in preparing this paper is disclosed. The author (Takehiro Otsu) defined the research problem and practical motivation, designed the threat model and 4-box 2-lane quarantine architecture, collected and archived the empirical corpus at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git), authored the directives for independent audit and SIEVE verification, conducted the local pilot evaluation, and bears sole responsibility for all text, claims, acceptance decisions and publication choices [C62]. There is only 1 author, Takehiro Otsu; generative AI is not an author.
 
-| Auxiliary AI Tool | Work performed under explicit written task orders (YAML) from the human author | Claim |
+| Auxiliary AI Tool | Work performed under explicit written task orders (YAML) from the author | Claim |
 | :-- | :-- | :-- |
 | Anthropic Claude Sonnet (local `claude` CLI, `--model sonnet`) | adversarial pre-release audit (round 1, 24 findings) and independent verification (round 2, 3 passes) | [C64] |
 | Claude Code (Anthropic Claude Sonnet) | verification of audit findings, fix implementation, regression test authoring, numerical aggregation and draft formatting assistance | [C63] |
 | Antigravity agents | initial implementation (v0.3 line), empirical benchmarking, R001 revision drafting and PDF build assistance | [C65] |
 
-`git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the human author [C66].
+`git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the author [C66].
 
 ### 6.2 Conflict of Interest
 
@@ -520,11 +520,11 @@ This table gives, for every citation number [C01] to [C86] in the body, the sent
 | [C59] | The evaluation corpora are third-party documents and are not redistributed; a third party must collect comparable documents and re-measure [C59]. | Author's statement; `artifacts/gov_corpus_independent_manifest.json` | Author statement |
 | [C60] | The v0.3.2 report and v0.3.4 benchmark report (`real_igpu_benchmark_report_v034.json`) record 131 Exit 0 and 1 Exit 12 among the 146 specimens, whereas this re-measurement gives 128 Exit 0 and 4 Exit 12, and the 3 additional cases all carry `PDF_STREAM_TRUNCATED` [C60]. | `artifacts/full_146_replay_report_prepublic.json` vs `artifacts/pdf_hardening_validation_report_v032.json` | Inference |
 | [C61] | The 7 items above correspond 1:1 to the 7 remaining open Issues (#1-#6 and #8) [C61]. | GitHub Issues #1-#6 and #8 (private repository) | Match |
-| [C62] | The human author (Takehiro Otsu) defined the research problem and practical motivation, designed the threat model and 4-box 2-lane quarantine architecture, collected and archived the empirical corpus at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git), authored the directives for independent audit and SIEVE verification, conducted the local pilot evaluation, and bears sole responsibility for all text, claims, acceptance decisions and publication choices [C62]. | Author's responsibility statement; [L06] | Author statement |
+| [C62] | The author (Takehiro Otsu) defined the research problem and practical motivation, designed the threat model and 4-box 2-lane quarantine architecture, collected and archived the empirical corpus at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git), authored the directives for independent audit and SIEVE verification, conducted the local pilot evaluation, and bears sole responsibility for all text, claims, acceptance decisions and publication choices [C62]. | Author's responsibility statement; [L06] | Author statement |
 | [C63] | Claude Code (Anthropic Claude Sonnet) / verification of audit findings, fix implementation, regression test authoring, numerical aggregation and draft formatting assistance | Author's disclosure record (Claude Code / Anthropic Claude Sonnet) | Author statement |
 | [C64] | Anthropic Claude Sonnet (local `claude` CLI, `--model sonnet`) / adversarial pre-release audit (round 1, 24 findings) and independent verification (round 2, 3 passes) | `artifacts/sonnet_pre_public_audit_round1.md`; `artifacts/sonnet_pre_public_audit_round2_verdict.md` | Match |
 | [C65] | Antigravity agents / initial implementation (v0.3 line), empirical benchmarking, R001 revision drafting and PDF build assistance | Task identifiers in `artifacts/*.json` (`YR_TASK_AG_*`) | Match |
-| [C66] | `git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the human author [C66]. | Work order constraint (no push, no public switch) | Design statement |
+| [C66] | `git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the author [C66]. | Work order constraint (no push, no public switch) | Design statement |
 | [C67] | All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. | Code base commit `8fa82466bc9152519a9b6078a0a390527e222e9e`; unittest (91/91) + 146-replay logs | Match |
 | [C68] | The code implementation license is `GNU AGPL-3.0-only` [C68]. | `LICENSE`; `README.md` (`GNU AGPL-3.0-only`) | Match |
 | [C69] | The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69]. | Author's statement (corpus archive outside Git) | Author statement |

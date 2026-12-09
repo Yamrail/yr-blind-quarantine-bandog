@@ -351,15 +351,15 @@ Stage 2 の 6 件の推論ケースを、CPU と iGPU（Vulkan、Intel UHD Graph
 
 ### 6.1 生成 AI の利用範囲（Jxiv 投稿規約第 3 条 (2)d・(2)e に基づく開示）
 
-Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成での生成 AI の利用範囲を開示する。人間の著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。著者は人間の 1 名のみであり、生成 AI は著者ではない。
+Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成での生成 AI の利用範囲を開示する。著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。著者は大津岳広 1 名のみであり、生成 AI は著者ではない。
 
-| 補助 AI ツール | 人間著者の明示的指示書（YAML）のもとで利用した作業 | 主張 |
+| 補助 AI ツール | 著者の明示的指示書（YAML）のもとで利用した作業 | 主張 |
 | :-- | :-- | :-- |
 | Anthropic Claude Sonnet（局所の `claude` CLI、`--model sonnet`） | 敵対的公開前監査（第 1 ラウンド 24 件）および独立検証（第 2 ラウンド 3 パス検証） | [C64] |
 | Claude Code（Anthropic Claude Sonnet） | 監査指摘の裏取り・修正コード実装・回帰テスト作成・数値集計・ドラフト整形補助 | [C63] |
 | Antigravity エージェント | 初期実装（v0.3 系列）・実測ベンチマーク・改訂 R001 ドラフトおよび PDF ビルド補助 | [C65] |
 
-`git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、人間著者が自ら実行する運用とした [C66]。
+`git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、著者が自ら実行する運用とした [C66]。
 
 ### 6.2 利益相反
 
@@ -520,11 +520,11 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C59] | 評価コーパスは第三者の文書であり再配布しないため、第三者は同種の文書を自分で集めて再測定する必要がある [C59]。 | Author's statement; `artifacts/gov_corpus_independent_manifest.json` | 著者記載 |
 | [C60] | なお v0.3.2 報告書および v0.3.4 ベンチマーク報告書（`real_igpu_benchmark_report_v034.json`）は 146 標本で Exit 0 を 131 件・Exit 12 を 1 件としているが、確定コミットの再測定では Exit 0 が 128 件・Exit 12 が 4 件であり、増えた 3 件はいずれも `PDF_STREAM_TRUNCATED` を含む [C60]。 | `artifacts/full_146_replay_report_prepublic.json` vs `artifacts/pdf_hardening_validation_report_v032.json` | 推論 |
 | [C61] | 上の 7 項目は、残る未解決の 7 件の Issue（#1～#6 および #8）と 1:1 に対応する [C61]。 | GitHub Issues #1-#6 and #8 (private repository) | 一致 |
-| [C62] | 人間の著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。 | Author's responsibility statement; [L06] | 著者記載 |
+| [C62] | 著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。 | Author's responsibility statement; [L06] | 著者記載 |
 | [C63] | Claude Code（Anthropic Claude Sonnet） / 監査指摘の裏取り・修正コード実装・回帰テスト作成・数値集計・ドラフト整形補助 | Author's disclosure record (Claude Code / Anthropic Claude Sonnet) | 著者記載 |
 | [C64] | Anthropic Claude Sonnet（局所の `claude` CLI、`--model sonnet`） / 敵対的公開前監査（第 1 ラウンド 24 件）および独立検証（第 2 ラウンド 3 パス検証） | `artifacts/sonnet_pre_public_audit_round1.md`; `artifacts/sonnet_pre_public_audit_round2_verdict.md` | 一致 |
 | [C65] | Antigravity エージェント / 初期実装（v0.3 系列）・実測ベンチマーク・改訂 R001 ドラフトおよび PDF ビルド補助 | Task identifiers in `artifacts/*.json` (`YR_TASK_AG_*`) | 一致 |
-| [C66] | `git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、人間著者が自ら実行する運用とした [C66]。 | Work order constraint (no push, no public switch) | 設計上の位置づけ |
+| [C66] | `git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、著者が自ら実行する運用とした [C66]。 | Work order constraint (no push, no public switch) | 設計上の位置づけ |
 | [C67] | 全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。 | Code base commit `8fa82466bc9152519a9b6078a0a390527e222e9e`; unittest (91/91) + 146-replay logs | 一致 |
 | [C68] | コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。 | `LICENSE`; `README.md` (`GNU AGPL-3.0-only`) | 一致 |
 | [C69] | 評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。 | Author's statement (corpus archive outside Git) | 著者記載 |
