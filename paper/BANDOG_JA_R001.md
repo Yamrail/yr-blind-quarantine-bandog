@@ -231,17 +231,21 @@ SIEVE は、機能の相互作用と境界条件を狙う独立検査である�
 % FIG2: Clean-Convergence Trajectory & 146-Specimen Latency Quantiles
 ```
 
-### 4.4 CPU と iGPU の推論ベンチマーク
+### 4.4 CPU と iGPU の推論ベンチマークおよび CPU 補助スレッド（-t）比較
 
-Stage 2 の 6 件の推論ケースを、CPU と iGPU（Vulkan、Intel UHD Graphics 620）で比べた。いずれの構成も、v4d の等価性は 6 件中 6 件で一致し、無言の通過は 0 件であった [C46]。
+Stage 2 の 6 件の推論ケースを、CPU と iGPU（Vulkan、Intel UHD Graphics 620、全層オフロード `-ngl 99`）で比べた。いずれの構成も、v4d の等価性は 6 件中 6 件で一致し、無言の通過は 0 件であった [C46]。
 
-| 構成 | スレッド | 壁時計の中央値 (ms) | システム CPU 使用率平均 (%) | 同ピーク (%) | 主張 |
+| 構成 | CPU補助スレッド (-t) | 壁時計の中央値 (ms) | システム CPU 使用率平均 (%) | 同ピーク (%) | 主張 |
 | :-- | --: | --: | --: | --: | :-- |
 | `CPU_FULL_BASELINE` | 8 | 10482.5 | 86.51 | 100.0 | [C47] |
 | `CPU_POLITE_THROTTLED` | 2 | 19741.0 | 55.69 | 94.53 | [C48] |
 | `CPU_POLITE_BASELINE` | 2 | 15737.0 | 32.91 | 71.2 | [C49] |
 | `IGPU_FULL_OFFLOAD` | 2 | 25562.0 | 14.47 | 50.0 | [C50] |
 | `IGPU_HYBRID_OFFLOAD` | 2 | 25265.5 | 21.45 | 78.12 | [C51] |
+
+さらに、iGPU フルオフロード（`-ngl 99`）状態で他作業を停止した静穏環境にて、CPU 補助スレッドを `-t 2`・`-t 4`・`-t 8`（論理コア全開）へ変えた同一セッション比較を実機（Intel Core i5-8250U / Intel UHD Graphics 620）で追加測定した（`artifacts/igpu_thread_scaling_report_v034.json`）。中央値は `-t 2` が 26679.5 ms（最小 25665.0 ms、最大 27873.0 ms、システム CPU 平均 36.92 %、ピーク 100.0 %）、`-t 4` が 27767.5 ms（`-t 2` 比 -4.08 %、最小 26061.0 ms、最大 29644.0 ms、システム CPU 平均 39.32 %、ピーク 100.0 %）、`-t 8` が 26180.0 ms（`-t 2` 比 +1.87 %、最小 25459.0 ms、最大 27269.0 ms、システム CPU 平均 19.99 %、ピーク 100.0 %）であり、全条件で v4d 等価性 6/6・無言通過 0・エラー/TDR 0 件であった [C83]。
+
+GPU 演算器自体は `-ngl 99` で全層オフロードされているため、`-t 8` へ引き上げても壁時計時間の短縮幅は 1.87 % に留まる（推論律速は GPU 演算と共有メモリ帯域にある）。なお `GetSystemTimes` は OS 常駐処理を含むシステム全体の使用率を測るため単発セッションの CPU 値は変動するが、TDP 15 W 枠内の電力競合と専用 VRAM を持たない DDR4 共有メモリ帯域競合の下で CPU 補助スレッドを全開にすると Windows DWM 画面描画への干渉（操作のカクつき）や高負荷時の GPU ドライバリセット（TDR）リスクが高まるため、バックグラウンド検疫としての安全性・低干渉性を優先し既定値を `-t 2`（Polite 基準）に抑えている [C84]。
 
 最初の 2 行は v0.3.3 の測定、残りの 3 行は v0.3.4 の測定である。両者は同じ日の別の実行で、同一条件の比較ではない。Vulkan 版の `llama.cpp` はビルド `b13077`（アセット `llama-b13077-bin-win-vulkan-x64.zip`、38722530 バイト、SHA-256 `fa068c7ffe6c52a3f4b1ecc91e169078f4790a0b171666e8f9990bd6078386ee`）、CPU 版はビルド 13045 を用いた [C52]。
 
@@ -253,7 +257,7 @@ Stage 2 の 6 件の推論ケースを、CPU と iGPU（Vulkan、Intel UHD Graph
 
 ## S05 考察と限界
 
-実 PDF 58 件の非クリーン 10 件に真値はなく、本稿はこれを検出率や誤検出率として扱わない [C57]。良性対照と敵対的ケースは、同じ著者が作った合成例である。iGPU は、この機器（Intel UHD Graphics 620）では壁時計時間の点で CPU に勝たなかった（中央値は iGPU 全オフロードが 25562.0 ms、CPU の穏当な設定が 15737.0 ms）が、システム CPU 使用率の平均は 14.47 % と 32.91 % で、iGPU のほうが低い [C58]。利点は利用者の作業への干渉の軽減にあり、速度ではない。
+実 PDF 58 件の非クリーン 10 件に真値はなく、本稿はこれを検出率や誤検出率として扱わない [C57]。良性対照と敵対的ケースは、同じ著者が作った合成例である。iGPU は、この機器（Intel UHD Graphics 620）では壁時計時間の点で CPU に勝たなかった（中央値は iGPU 全オフロードが 25562.0 ms、CPU の穏当な設定が 15737.0 ms）が、システム CPU 使用率の平均は 14.47 % と 32.91 % で、iGPU のほうが低い [C58]。また 4.4 節の追加実測が示すとおり、統合 GPU（TDP 15 W・DDR4 共有メモリ）では CPU 補助スレッドを `-t 8` に増やしても速度向上は 1.87 % に留まる一方、電力・共有メモリ帯域競合による DWM 描画干渉や TDR リスクが高まるため、利点は速度ではなく利用者の作業への低干渉性にある。
 
 評価は単一の Windows 機器に限られる。評価コーパスは第三者の文書であり、再配布しない。第三者は、同種の文書を自分で集めて再測定する必要がある [C59]。v0.3.2 の報告書は 146 標本で Exit 12 を 1 件としているが、今回の再測定は 4 件であり、増えた 3 件はいずれも `PDF_STREAM_TRUNCATED` を含む [C60]。これは v0.3.2 以降に加わったストリーム上限のフェイルクローズと整合するが、v0.3.2 のコードで再実行して確かめてはおらず、原因は断定しない。
 
@@ -291,7 +295,7 @@ Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成�
 
 リポジトリは https://github.com/Yamrail/yr-blind-quarantine-bandog （公開前は非公開）であり、コード基点の確定コミットは `220122769d549c835c1a22d141337514f9653103` である。全 90 回帰テストおよび 146 標本リプレイは、この確定コミット上で実行・検証した [C67]。コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。
 
-次に、確定コミット `220122769d549c835c1a22d141337514f9653103` 上の凍結ファイル 34 件の SHA-256 を示す [C70]。
+次に、確定コミットおよび監査スクリプトを含む凍結ファイル 35 件の SHA-256 を示す [C70]。
 
 | ファイル | SHA-256 |
 | :-- | :-- |
@@ -312,6 +316,7 @@ Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成�
 | `src/yr_quarantine/pdf_gate.py` | `795e6c6b9fb4a3140bde2146e52451d7cc06d7f8a269dc4e26ae07054c519260` |
 | `src/yr_quarantine/router.py` | `311217f32f6e635b50e6f1a99e0124f743465a411bcf4b18c39a63397c094602` |
 | `src/yr_quarantine/scheduler.py` | `11fd602035be032fdba59201c927258bb5d37fe7445933336adeb5d9f283f1bb` |
+| `scripts/audit_pdf_layout.py` | `9894459d689b5bc388b678d0aea80e4d2f000f490ed17f198ad9504fa06874fc` |
 | `scripts/bench_bandog_igpu_opencl.py` | `f548504e0182d2eb08904c9d238abcedda5680dbd7aaaac28324b16d96c9c8ad` |
 | `scripts/check_bilingual_invariants.py` | `ee78fc28ab41ea6d0b74e2965a4434ea3024ceef76e8793cd1a8d0140390c2e8` |
 | `scripts/harvest_gov_corpus_independent.py` | `d1389967ae7b5ed8f7aa815a6a5a13f1c790c3fe669e8935942c85aa2df68442` |
@@ -374,7 +379,7 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 
 ## 付録A 主張・証憑対応表（CLAIMS_EVIDENCE_MAP）
 
-本表は、本文の引用番号 [C01] ～ [C82] のすべてについて、本文の文、証憑、状態を示す。行数は 82、本文の引用番号は 82 種である（欠落 0、重複 0、余剰 0）。状態の語は、一致（原資料と照合）、派生値（原資料の個別値から再計算）、設計上の位置づけ、推論、外部文献（2026-12-09 確認済み一次文献）、著者記載、未計測である。
+本表は、本文の引用番号 [C01] ～ [C84] のすべてについて、本文の文、証憑、状態を示す。行数は 84、本文の引用番号は 84 種である（欠落 0、重複 0、余剰 0）。状態の語は、一致（原資料と照合）、派生値（原資料の個別値から再計算）、設計上の位置づけ、推論、外部文献（2026-12-09 確認済み一次文献）、著者記載、未計測である。
 
 | 主張 | 本文の文（主張） | 証憑 | 状態 |
 | :-- | :-- | :-- | :-- |
@@ -447,7 +452,7 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C67] | 全 90 回帰テストおよび 146 標本リプレイは、この確定コミット上で実行・検証した [C67]。 | `git rev-parse HEAD` (`220122769d549c835c1a22d141337514f9653103`); unittest + 146-replay logs | 一致 |
 | [C68] | コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。 | `LICENSE`; `README.md` (`GNU AGPL-3.0-only`) | 一致 |
 | [C69] | 評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。 | Author's statement (corpus archive outside Git) | 著者記載 |
-| [C70] | 次に、確定コミット `220122769d549c835c1a22d141337514f9653103` 上の凍結ファイル 34 件の SHA-256 を示す [C70]。 | SHA-256 of 34 frozen files verified by `scripts/check_bilingual_invariants.py` | 派生値 |
+| [C70] | 次に、確定コミットおよび監査スクリプトを含む凍結ファイル 35 件の SHA-256 を示す [C70]。 | SHA-256 of 35 frozen files verified by `scripts/check_bilingual_invariants.py` | 派生値 |
 | [C71] | さらに重要な現場の実態として、攻撃者（ハッカー）が到来する以前から、官公庁・インフラ事業者・取引先が日常的に公開・配布している資料そのものに、増分更新による多段 `%%EOF`、不可視の `3 Tr` テキスト層、非表示 OCG レイヤ、CP932 化け ZIP、埋め込みマクロ・外部リンク、圧縮ストリーム異常といった構造的汚染が混入している [C71]。 | `artifacts/preprint_r001_analytics_bundle.json` (`real_pdf_58_breakdown`, `replay_146_analysis`) | 著者記載 |
 | [C72] | 間接プロンプトインジェクションの評価では、BIPIA [L11]、InjecAgent [L12]、AgentDojo [L13]、CyberSecEval 2 [L14] といったベンチマークが整備されつつあり、主に攻撃成功率（ASR: Attack Success Rate）と正常タスク完遂率（Utility）または誤拒否率（FRR: False Refusal Rate）のトレードオフで性能が議論される [C72]。 | [L11], [L12], [L13], [L14] verified primary papers | 外部文献 |
 | [C73] | BIPIA / InjecAgent / AgentDojo / CyberSecEval 2 [L11][L12][L13][L14] / 間接プロンプトインジェクションおよびエージェント安全性の評価ベンチマーク / テキスト・ツール呼び出し層の ASR/Utility 評価。バイナリ文書前段検疫の実装仕様ではない | [L11], [L12], [L13], [L14] verified primary papers | 外部文献 |
@@ -460,6 +465,8 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C80] | **解析 B（ステージ別早期遮断ファネル）および解析 D（出自×理由コード）**: 146 標本のうち 128 件（87.67 %）が Stage 1 で即時 Exit 0 通過し、14 件（9.59 %）が Stage 1 で Exit 10/12/13 の即時終端隔離となり、4 件（2.74 %）が PDF 由来 Exit 11 で終端したため、Stage 2（OOXML VBA 単独）へ回送された標本は 0 件であり、実務コーパスの 100.0 %（146/146 件）が SLM を起動せずに Stage 1 の決定論ゲートのみで完結した [C80]。 | `artifacts/preprint_r001_analytics_bundle.json` (`analysis_b_early_rejection_funnel`, `replay_146_analysis`) | 派生値 |
 | [C81] | **解析 C（146 標本レイテンシ分位点と >1000 ms スパイク要因分解）**: 146 標本の処理時間分位点は Min 16.34 ms、p25 41.72 ms、p50（中央値）99.82 ms、p75 830.84 ms、p90 1574.6 ms、p95 2190.99 ms、p99 9124.75 ms、Max 14474.1 ms、平均 678.88 ms であった [C81]。 | `artifacts/preprint_r001_analytics_bundle.json` (`replay_146_analysis.latency_quantiles_ms`) | 派生値 |
 | [C82] | 本稿に関して開示すべき利益相反はない [C82]。 | Author's formal conflict-of-interest declaration | 著者記載 |
+| [C83] | 中央値は `-t 2` が 26679.5 ms（最小 25665.0 ms、最大 27873.0 ms、システム CPU 平均 36.92 %、ピーク 100.0 %）、`-t 4` が 27767.5 ms（`-t 2` 比 -4.08 %、最小 26061.0 ms、最大 29644.0 ms、システム CPU 平均 39.32 %、ピーク 100.0 %）、`-t 8` が 26180.0 ms（`-t 2` 比 +1.87 %、最小 25459.0 ms、最大 27269.0 ms、システム CPU 平均 19.99 %、ピーク 100.0 %）であり、全条件で v4d 等価性 6/6・無言通過 0・エラー/TDR 0 件であった [C83]。 | `artifacts/igpu_thread_scaling_report_v034.json` (`IGPU_FULL_OFFLOAD_T2/T4/T8`) | 一致 |
+| [C84] | なお `GetSystemTimes` は OS 常駐処理を含むシステム全体の使用率を測るため単発セッションの CPU 値は変動するが、TDP 15 W 枠内の電力競合と専用 VRAM を持たない DDR4 共有メモリ帯域競合の下で CPU 補助スレッドを全開にすると Windows DWM 画面描画への干渉（操作のカクつき）や高負荷時の GPU ドライバリセット（TDR）リスクが高まるため、バックグラウンド検疫としての安全性・低干渉性を優先し既定値を `-t 2`（Polite 基準）に抑えている [C84]。 | `artifacts/igpu_thread_scaling_report_v034.json`; design rationale for `-t 2` default | 設計上の位置づけ |
 
 ## 付録B 合成テストベンチの生成仕様（クリーンルーム）
 

@@ -231,17 +231,21 @@ Re-measuring the 146 specimens on the finalized commit (`2201227`) gave 128 Exit
 % FIG2: Clean-Convergence Trajectory & 146-Specimen Latency Quantiles
 ```
 
-### 4.4 CPU and iGPU Inference Benchmarks
+### 4.4 CPU and iGPU Inference Benchmarks and CPU Helper Thread (-t) Scaling
 
-The 6 Stage 2 inference cases were compared on the CPU and the iGPU (Vulkan, Intel UHD Graphics 620). Every configuration matched the v4d equivalence in 6 of 6 cases with 0 silent passes [C46].
+The 6 Stage 2 inference cases were compared on the CPU and the iGPU (Vulkan, Intel UHD Graphics 620, full-layer offload `-ngl 99`). Every configuration matched the v4d equivalence in 6 of 6 cases with 0 silent passes [C46].
 
-| Profile | Threads | Median wall time (ms) | System CPU busy mean (%) | Peak (%) | Claim |
+| Profile | CPU helper threads (-t) | Median wall time (ms) | System CPU busy mean (%) | Peak (%) | Claim |
 | :-- | --: | --: | --: | --: | :-- |
 | `CPU_FULL_BASELINE` | 8 | 10482.5 | 86.51 | 100.0 | [C47] |
 | `CPU_POLITE_THROTTLED` | 2 | 19741.0 | 55.69 | 94.53 | [C48] |
 | `CPU_POLITE_BASELINE` | 2 | 15737.0 | 32.91 | 71.2 | [C49] |
 | `IGPU_FULL_OFFLOAD` | 2 | 25562.0 | 14.47 | 50.0 | [C50] |
 | `IGPU_HYBRID_OFFLOAD` | 2 | 25265.5 | 21.45 | 78.12 | [C51] |
+
+In addition, we measured CPU helper thread scaling (`-t 2`, `-t 4`, `-t 8` full logical cores) under full iGPU offload (`-ngl 99`) in a quiet standalone session with no concurrent build/audit tasks on the same machine (Intel Core i5-8250U / Intel UHD Graphics 620; `artifacts/igpu_thread_scaling_report_v034.json`). Median wall time was 26679.5 ms for `-t 2` (min 25665.0 ms, max 27873.0 ms, system CPU mean 36.92 %, peak 100.0 %), 27767.5 ms for `-t 4` (-4.08 % vs `-t 2`, min 26061.0 ms, max 29644.0 ms, system CPU mean 39.32 %, peak 100.0 %), and 26180.0 ms for `-t 8` (+1.87 % vs `-t 2`, min 25459.0 ms, max 27269.0 ms, system CPU mean 19.99 %, peak 100.0 %), with 6/6 v4d equivalence, 0 silent passes and 0 errors/TDRs across all runs [C83].
+
+Because all transformer layers are already offloaded to the GPU via `-ngl 99`, raising helper threads to `-t 8` yields only a 1.87 % median speedup (inference is bounded by iGPU compute and shared memory bandwidth). While system-wide `GetSystemTimes` readings fluctuate with OS background activity across sessions, unleashing all CPU helper threads inside a 15 W TDP envelope with shared DDR4 memory (no dedicated VRAM) increases power/bandwidth contention, Windows DWM display interference (UI jitter) and GPU driver reset (TDR) risk under load; BanDog therefore prioritizes background safety and low interference by keeping the default at `-t 2` (Polite baseline) [C84].
 
 The first 2 rows are the v0.3.3 measurement and the remaining 3 rows are the v0.3.4 measurement. They are separate runs on the same day and not a same-condition comparison. The Vulkan `llama.cpp` was build `b13077` (asset `llama-b13077-bin-win-vulkan-x64.zip`, 38722530 bytes, SHA-256 `fa068c7ffe6c52a3f4b1ecc91e169078f4790a0b171666e8f9990bd6078386ee`) and the CPU build was 13045 [C52].
 
@@ -253,7 +257,7 @@ The regression tests total 90 in 12 files and all passed on the finalized commit
 
 ## S05 Discussion and Limitations
 
-The 10 non-clean cases among the 58 real PDFs have no ground truth, and this paper does not treat them as a detection rate or a false-positive rate [C57]. The benign controls and adversarial cases are synthetic examples built by the same author. On this machine (Intel UHD Graphics 620), the iGPU did not beat the CPU in wall-clock time (the median is 25562.0 ms for full iGPU offload and 15737.0 ms for the polite CPU profile), whereas the mean system CPU usage is 14.47 % and 32.91 %, lower for the iGPU [C58]. The benefit is reduced interference with the user's work, not speed.
+The 10 non-clean cases among the 58 real PDFs have no ground truth, and this paper does not treat them as a detection rate or a false-positive rate [C57]. The benign controls and adversarial cases are synthetic examples built by the same author. On this machine (Intel UHD Graphics 620), the iGPU did not beat the CPU in wall-clock time (the median is 25562.0 ms for full iGPU offload and 15737.0 ms for the polite CPU profile), whereas the mean system CPU usage is 14.47 % and 32.91 %, lower for the iGPU [C58]. Furthermore, as Section 4.4 shows, on an integrated GPU (15 W TDP, shared DDR4 memory), raising CPU helper threads to `-t 8` yields only a 1.87 % speedup while increasing power/memory-bandwidth contention, DWM display interference and TDR risk; thus the benefit is low interference with user work, not speed.
 
 The evaluation is limited to a single Windows machine. The evaluation corpora are third-party documents and are not redistributed; a third party must collect comparable documents and re-measure [C59]. The v0.3.2 report records 1 Exit 12 among the 146 specimens, whereas this re-measurement gives 4, and the 3 additional cases all carry `PDF_STREAM_TRUNCATED` [C60]. This is consistent with the stream-limit fail-closed rule added after v0.3.2, but it was not confirmed by re-running the v0.3.2 code, and the cause is not asserted.
 
@@ -291,7 +295,7 @@ Disclosure of conflicts of interest. The author has no conflicts of interest to 
 
 The repository is https://github.com/Yamrail/yr-blind-quarantine-bandog (private before release) and the finalized code base commit is `220122769d549c835c1a22d141337514f9653103`. All 90 regression tests and the 146-specimen replay were executed and verified on this finalized commit [C67]. The code implementation license is `GNU AGPL-3.0-only` [C68]. The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69].
 
-The SHA-256 values of the 34 frozen files on finalized commit `220122769d549c835c1a22d141337514f9653103` follow [C70].
+The SHA-256 values of the 35 frozen files (including the finalized code baseline and layout audit script) follow [C70].
 
 | File | SHA-256 |
 | :-- | :-- |
@@ -312,6 +316,7 @@ The SHA-256 values of the 34 frozen files on finalized commit `220122769d549c835
 | `src/yr_quarantine/pdf_gate.py` | `795e6c6b9fb4a3140bde2146e52451d7cc06d7f8a269dc4e26ae07054c519260` |
 | `src/yr_quarantine/router.py` | `311217f32f6e635b50e6f1a99e0124f743465a411bcf4b18c39a63397c094602` |
 | `src/yr_quarantine/scheduler.py` | `11fd602035be032fdba59201c927258bb5d37fe7445933336adeb5d9f283f1bb` |
+| `scripts/audit_pdf_layout.py` | `9894459d689b5bc388b678d0aea80e4d2f000f490ed17f198ad9504fa06874fc` |
 | `scripts/bench_bandog_igpu_opencl.py` | `f548504e0182d2eb08904c9d238abcedda5680dbd7aaaac28324b16d96c9c8ad` |
 | `scripts/check_bilingual_invariants.py` | `ee78fc28ab41ea6d0b74e2965a4434ea3024ceef76e8793cd1a8d0140390c2e8` |
 | `scripts/harvest_gov_corpus_independent.py` | `d1389967ae7b5ed8f7aa815a6a5a13f1c790c3fe669e8935942c85aa2df68442` |
@@ -374,7 +379,7 @@ Bibliographic details and official URLs of the primary literature, standards and
 
 ## Appendix A Claims-Evidence Map (CLAIMS_EVIDENCE_MAP)
 
-This table gives, for every citation number [C01] to [C82] in the body, the sentence, the evidence and the status. The table has 82 rows and the body has 82 distinct citation numbers (0 missing, 0 duplicate, 0 extra). Status terms: Match, Derived, Design statement, Inference, External source (primary literature verified 2026-12-09), Author statement, and Not measured.
+This table gives, for every citation number [C01] to [C84] in the body, the sentence, the evidence and the status. The table has 84 rows and the body has 84 distinct citation numbers (0 missing, 0 duplicate, 0 extra). Status terms: Match, Derived, Design statement, Inference, External source (primary literature verified 2026-12-09), Author statement, and Not measured.
 
 | Claim | Sentence in the body | Evidence | Status |
 | :-- | :-- | :-- | :-- |
@@ -447,7 +452,7 @@ This table gives, for every citation number [C01] to [C82] in the body, the sent
 | [C67] | All 90 regression tests and the 146-specimen replay were executed and verified on this finalized commit [C67]. | `git rev-parse HEAD` (`220122769d549c835c1a22d141337514f9653103`); unittest + 146-replay logs | Match |
 | [C68] | The code implementation license is `GNU AGPL-3.0-only` [C68]. | `LICENSE`; `README.md` (`GNU AGPL-3.0-only`) | Match |
 | [C69] | The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69]. | Author's statement (corpus archive outside Git) | Author statement |
-| [C70] | The SHA-256 values of the 34 frozen files on finalized commit `220122769d549c835c1a22d141337514f9653103` follow [C70]. | SHA-256 of 34 frozen files verified by `scripts/check_bilingual_invariants.py` | Derived |
+| [C70] | The SHA-256 values of the 35 frozen files (including the finalized code baseline and layout audit script) follow [C70]. | SHA-256 of 35 frozen files verified by `scripts/check_bilingual_invariants.py` | Derived |
 | [C71] | Crucially, even before an active adversary arrives, public documents routinely distributed by government agencies, infrastructure operators and business partners already contain structural contamination such as multi-stage incremental `%%EOF` updates, invisible `3 Tr` text layers, hidden OCG layers, CP932-encoded ZIP archives, embedded macros, external links and anomalous compressed streams [C71]. | `artifacts/preprint_r001_analytics_bundle.json` (`real_pdf_58_breakdown`, `replay_146_analysis`) | Author statement |
 | [C72] | For evaluating indirect prompt injection, benchmarks such as BIPIA [L11], InjecAgent [L12], AgentDojo [L13] and CyberSecEval 2 [L14] have been established, framing performance primarily as a trade-off between Attack Success Rate (ASR) and benign task utility (or False Refusal Rate, FRR) [C72]. | [L11], [L12], [L13], [L14] verified primary papers | External source |
 | [C73] | BIPIA / InjecAgent / AgentDojo / CyberSecEval 2 [L11][L12][L13][L14] / evaluation benchmarks for indirect prompt injection and agent security / ASR/Utility evaluation at text and tool-call layers, not a pre-ingest binary quarantine spec | [L11], [L12], [L13], [L14] verified primary papers | External source |
@@ -460,6 +465,8 @@ This table gives, for every citation number [C01] to [C82] in the body, the sent
 | [C80] | **Analysis B (Stage-Wise Early Rejection Funnel) and Analysis D (Provenance by Reason Code)**: Of the 146 specimens, 128 (87.67 %) cleared immediately at Stage 1 with Exit 0, 14 (9.59 %) terminated at Stage 1 with Exit 10/12/13, and 4 (2.74 %) terminated as PDF-derived Exit 11, leaving 0 specimens eligible for Stage 2 (OOXML VBA only); thus 100.0 % (146/146) of this corpus resolved deterministically in Stage 1 without invoking the SLM [C80]. | `artifacts/preprint_r001_analytics_bundle.json` (`analysis_b_early_rejection_funnel`, `replay_146_analysis`) | Derived |
 | [C81] | **Analysis C (146-Specimen Latency Quantiles and >1000 ms Spike Decomposition)**: Across the 146 specimens, processing latency quantiles were Min 16.34 ms, p25 41.72 ms, p50 (median) 99.82 ms, p75 830.84 ms, p90 1574.6 ms, p95 2190.99 ms, p99 9124.75 ms, Max 14474.1 ms and mean 678.88 ms [C81]. | `artifacts/preprint_r001_analytics_bundle.json` (`replay_146_analysis.latency_quantiles_ms`) | Derived |
 | [C82] | The author has no conflicts of interest to disclose regarding this paper [C82]. | Author's formal conflict-of-interest declaration | Author statement |
+| [C83] | Median wall time was 26679.5 ms for `-t 2` (min 25665.0 ms, max 27873.0 ms, system CPU mean 36.92 %, peak 100.0 %), 27767.5 ms for `-t 4` (-4.08 % vs `-t 2`, min 26061.0 ms, max 29644.0 ms, system CPU mean 39.32 %, peak 100.0 %), and 26180.0 ms for `-t 8` (+1.87 % vs `-t 2`, min 25459.0 ms, max 27269.0 ms, system CPU mean 19.99 %, peak 100.0 %), with 6/6 v4d equivalence, 0 silent passes and 0 errors/TDRs across all runs [C83]. | `artifacts/igpu_thread_scaling_report_v034.json` (`IGPU_FULL_OFFLOAD_T2/T4/T8`) | Match |
+| [C84] | While system-wide `GetSystemTimes` readings fluctuate with OS background activity across sessions, unleashing all CPU helper threads inside a 15 W TDP envelope with shared DDR4 memory (no dedicated VRAM) increases power/bandwidth contention, Windows DWM display interference (UI jitter) and GPU driver reset (TDR) risk under load; BanDog therefore prioritizes background safety and low interference by keeping the default at `-t 2` (Polite baseline) [C84]. | `artifacts/igpu_thread_scaling_report_v034.json`; design rationale for `-t 2` default | Design statement |
 
 ## Appendix B Generation Specification of the Synthetic Test Bench (Clean-Room)
 

@@ -13,23 +13,23 @@
 ## Part 0 不変条件の検査結果 / Invariant Check Results
 
 ```text
-PASS tag-sequence - 157 tag occurrences identical in order
-PASS tag-set-C - 82 vs 82
+PASS tag-sequence - 159 tag occurrences identical in order
+PASS tag-set-C - 84 vs 84
 PASS tag-set-L - 25 vs 25
 PASS tag-set-S - 3 vs 3
 PASS all-dates - 11 vs 11
-PASS all-sha256 - 42 vs 42
+PASS all-sha256 - 43 vs 43
 PASS all-urls - 31 vs 31
 PASS all-dois - 10 vs 10
-PASS block-count - 114 blocks
+PASS block-count - 116 blocks
 PASS block-numbers - all numbers match in every block
 PASS structure - heading/paragraph/list/table/code sequence
-PASS claim-sentence-numbers - 82 claims, every sentence pair matches
-PASS appendixA-JA - 82 rows = 82 body tags, missing 0 dup 0 extra 0
-PASS appendixA-EN - 82 rows = 82 body tags, missing 0 dup 0 extra 0
+PASS claim-sentence-numbers - 84 claims, every sentence pair matches
+PASS appendixA-JA - 84 rows = 84 body tags, missing 0 dup 0 extra 0
+PASS appendixA-EN - 84 rows = 84 body tags, missing 0 dup 0 extra 0
 PASS primary-numbers - 87 values over 21 claims = artifacts/*.json (100%)
-PASS frozen-sha-JA - 34 files match the working tree
-PASS frozen-sha-EN - 34 files match the working tree
+PASS frozen-sha-JA - 35 files match the working tree
+PASS frozen-sha-EN - 35 files match the working tree
 PASS metadata-JA - ok
 PASS no-personal-paths-JA - ok
 PASS metadata-EN - ok
@@ -39,7 +39,7 @@ PASS appendixB-EN
 PASS appendixB-cases-JA - 23 case ids
 PASS appendixB-cases-EN - 23 case ids
 PASS alignment-parts - Part 0-3 present
-PASS alignment-claims - 82 claims vs 82 body tags
+PASS alignment-claims - 84 claims vs 84 body tags
 PASS 27
 FAIL 0
 ```
@@ -89,7 +89,7 @@ FAIL 0
 
 ## Part 3 主張ごとの対照 / Per-Claim Comparison
 
-主張 82 件のうち、数値の不一致は 0 件である。/ Of the 82 claims, 0 have a numerical mismatch.
+主張 84 件のうち、数値の不一致は 0 件である。/ Of the 84 claims, 0 have a numerical mismatch.
 
 | 主張 | 日本語正本 | 英語副本 | 数値 | 一致 |
 | :-- | :-- | :-- | :-- | :-- |
@@ -162,7 +162,7 @@ FAIL 0
 | [C67] | 全 90 回帰テストおよび 146 標本リプレイは、この確定コミット上で実行・検証した [C67]。 | All 90 regression tests and the 146-specimen replay were executed and verified on this finalized commit [C67]. | 146 90 | OK |
 | [C68] | コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。 | The code implementation license is `GNU AGPL-3.0-only` [C68]. | 3.0 | OK |
 | [C69] | 評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。 | The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69]. | - | OK |
-| [C70] | 次に、確定コミット `220122769d549c835c1a22d141337514f9653103` 上の凍結ファイル 34 件の SHA-256 を示す [C70]。 | The SHA-256 values of the 34 frozen files on finalized commit `220122769d549c835c1a22d141337514f9653103` follow [C70]. | 1 141337514 22 220122769 256 34 549 835 9653103 | OK |
+| [C70] | 次に、確定コミットおよび監査スクリプトを含む凍結ファイル 35 件の SHA-256 を示す [C70]。 | The SHA-256 values of the 35 frozen files (including the finalized code baseline and layout audit script) follow [C70]. | 256 35 | OK |
 | [C71] | さらに重要な現場の実態として、攻撃者（ハッカー）が到来する以前から、官公庁・インフラ事業者・取引先が日常的に公開・配布している資料そのものに、増分更新による多段 `%%EOF`、不可視の `3 Tr` テキスト層、非表示 OCG レイヤ、CP932 化け ZIP、埋め込みマクロ・外部リンク、圧縮ストリーム異常といった構造的汚染が混入している [C71]。 | Crucially, even before an active adversary arrives, public documents routinely distributed by government agencies, infrastructure operators and business partners already contain structural contamination such as multi-stage incremental `%%EOF` updates, invisible `3 Tr` text layers, hidden OCG layers, CP932-encoded ZIP archives, embedded macros, external links and anomalous compressed streams [C71]. | 3 932 | OK |
 | [C72] | 間接プロンプトインジェクションの評価では、BIPIA [L11]、InjecAgent [L12]、AgentDojo [L13]、CyberSecEval 2 [L14] といったベンチマークが整備されつつあり、主に攻撃成功率（ASR: Attack Success Rate）と正常タスク完遂率（Utility）または誤拒否率（FRR: False Refusal Rate）のトレードオフで性能が議論される [C72]。 | For evaluating indirect prompt injection, benchmarks such as BIPIA [L11], InjecAgent [L12], AgentDojo [L13] and CyberSecEval 2 [L14] have been established, framing performance primarily as a trade-off between Attack Success Rate (ASR) and benign task utility (or False Refusal Rate, FRR) [C72]. | 2 | OK |
 | [C73] | BIPIA / InjecAgent / AgentDojo / CyberSecEval 2 [L11][L12][L13][L14] / 間接プロンプトインジェクションおよびエージェント安全性の評価ベンチマーク / テキスト・ツール呼び出し層の ASR/Utility 評価。バイナリ文書前段検疫の実装仕様ではない | BIPIA / InjecAgent / AgentDojo / CyberSecEval 2 [L11][L12][L13][L14] / evaluation benchmarks for indirect prompt injection and agent security / ASR/Utility evaluation at text and tool-call layers, not a pre-ingest binary quarantine spec | 2 | OK |
@@ -175,3 +175,5 @@ FAIL 0
 | [C80] | **解析 B（ステージ別早期遮断ファネル）および解析 D（出自×理由コード）**: 146 標本のうち 128 件（87.67 %）が Stage 1 で即時 Exit 0 通過し、14 件（9.59 %）が Stage 1 で Exit 10/12/13 の即時終端隔離となり、4 件（2.74 %）が PDF 由来 Exit 11 で終端したため、Stage 2（OOXML VBA 単独）へ回送された標本は 0 件であり、実務コーパスの 100.0 %（146/146 件）が SLM を起動せずに Stage 1 の決定論ゲートのみで完結した [C80]。 | **Analysis B (Stage-Wise Early Rejection Funnel) and Analysis D (Provenance by Reason Code)**: Of the 146 specimens, 128 (87.67 %) cleared immediately at Stage 1 with Exit 0, 14 (9.59 %) terminated at Stage 1 with Exit 10/12/13, and 4 (2.74 %) terminated as PDF-derived Exit 11, leaving 0 specimens eligible for Stage 2 (OOXML VBA only); thus 100.0 % (146/146) of this corpus resolved deterministically in Stage 1 without invoking the SLM [C80]. | 0 0 1 1 1 10 100.0 11 12 128 13 14 146 146 146 2 2.74 4 87.67 9.59 | OK |
 | [C81] | **解析 C（146 標本レイテンシ分位点と >1000 ms スパイク要因分解）**: 146 標本の処理時間分位点は Min 16.34 ms、p25 41.72 ms、p50（中央値）99.82 ms、p75 830.84 ms、p90 1574.6 ms、p95 2190.99 ms、p99 9124.75 ms、Max 14474.1 ms、平均 678.88 ms であった [C81]。 | **Analysis C (146-Specimen Latency Quantiles and >1000 ms Spike Decomposition)**: Across the 146 specimens, processing latency quantiles were Min 16.34 ms, p25 41.72 ms, p50 (median) 99.82 ms, p75 830.84 ms, p90 1574.6 ms, p95 2190.99 ms, p99 9124.75 ms, Max 14474.1 ms and mean 678.88 ms [C81]. | 1000 14474.1 146 146 1574.6 16.34 2190.99 25 41.72 50 678.88 75 830.84 90 9124.75 95 99 99.82 | OK |
 | [C82] | 本稿に関して開示すべき利益相反はない [C82]。 | The author has no conflicts of interest to disclose regarding this paper [C82]. | - | OK |
+| [C83] | 中央値は `-t 2` が 26679.5 ms（最小 25665.0 ms、最大 27873.0 ms、システム CPU 平均 36.92 %、ピーク 100.0 %）、`-t 4` が 27767.5 ms（`-t 2` 比 -4.08 %、最小 26061.0 ms、最大 29644.0 ms、システム CPU 平均 39.32 %、ピーク 100.0 %）、`-t 8` が 26180.0 ms（`-t 2` 比 +1.87 %、最小 25459.0 ms、最大 27269.0 ms、システム CPU 平均 19.99 %、ピーク 100.0 %）であり、全条件で v4d 等価性 6/6・無言通過 0・エラー/TDR 0 件であった [C83]。 | Median wall time was 26679.5 ms for `-t 2` (min 25665.0 ms, max 27873.0 ms, system CPU mean 36.92 %, peak 100.0 %), 27767.5 ms for `-t 4` (-4.08 % vs `-t 2`, min 26061.0 ms, max 29644.0 ms, system CPU mean 39.32 %, peak 100.0 %), and 26180.0 ms for `-t 8` (+1.87 % vs `-t 2`, min 25459.0 ms, max 27269.0 ms, system CPU mean 19.99 %, peak 100.0 %), with 6/6 v4d equivalence, 0 silent passes and 0 errors/TDRs across all runs [C83]. | 0 0 1.87 100.0 100.0 100.0 19.99 2 2 2 25459.0 25665.0 26061.0 26180.0 26679.5 27269.0 27767.5 27873.0 29644.0 36.92 39.32 4 4 4.08 6 6 8 | OK |
+| [C84] | なお `GetSystemTimes` は OS 常駐処理を含むシステム全体の使用率を測るため単発セッションの CPU 値は変動するが、TDP 15 W 枠内の電力競合と専用 VRAM を持たない DDR4 共有メモリ帯域競合の下で CPU 補助スレッドを全開にすると Windows DWM 画面描画への干渉（操作のカクつき）や高負荷時の GPU ドライバリセット（TDR）リスクが高まるため、バックグラウンド検疫としての安全性・低干渉性を優先し既定値を `-t 2`（Polite 基準）に抑えている [C84]。 | While system-wide `GetSystemTimes` readings fluctuate with OS background activity across sessions, unleashing all CPU helper threads inside a 15 W TDP envelope with shared DDR4 memory (no dedicated VRAM) increases power/bandwidth contention, Windows DWM display interference (UI jitter) and GPU driver reset (TDR) risk under load; BanDog therefore prioritizes background safety and low interference by keeping the default at `-t 2` (Polite baseline) [C84]. | 15 2 4 | OK |

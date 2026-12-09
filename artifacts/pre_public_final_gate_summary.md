@@ -1,4 +1,4 @@
-# Pre-Public Final Gate Summary — R001 Revised Trio (NO PUSH - Human Gate)
+# Pre-Public Final Gate Summary — R001 Layout-Overhauled & Quiet iGPU Benchmarked Trio (NO PUSH - Human Gate)
 
 - **Date**: 2026-12-09 JST
 - **Repository**: `Yamrail/yr-blind-quarantine-bandog` (**private**, `isPrivate == true`)
@@ -11,43 +11,28 @@
 | Gate | Result |
 | :-- | :-- |
 | Unit/regression tests (`BASE_COMMIT_SHA`) | **90 / 90 PASS** (12 files, `unittest discover -s tests`) |
-| 146-specimen replay (`YR_CORPUS_ROOT` = `G:\マイドライブ\BanDog_Corpus_Archive`) | **0 crashes**, **0 early clean-exposure violations**, **0/36 blind-log leaks**; exit dist `{0: 128, 10: 8, 11: 4, 12: 4, 13: 2}` (100% per-specimen identical to `6aa37b0`); Total `99116.58 ms`, Mean `678.88 ms`, Median p50 `99.82 ms`, `>1000 ms` spikes `29` (15 PDF, 14 ARCHIVE_ZIP; 0 Office/Excel); Stage 1 deterministic resolution `146/146` (`100.0%`) |
+| 146-specimen replay (`YR_CORPUS_ROOT` = `G:\マイドライブ\BanDog_Corpus_Archive`) | **0 crashes**, **0 early clean-exposure violations**, **0/36 blind-log leaks**; exit dist `{0: 128, 10: 8, 11: 4, 12: 4, 13: 2}`; Total `99116.58 ms`, Mean `678.88 ms`, Median p50 `99.82 ms`, `>1000 ms` spikes `29` (15 PDF, 14 ARCHIVE_ZIP); Stage 1 deterministic resolution `146/146` (`100.0%`) |
+| Quiet standalone iGPU helper-thread benchmark (`-ngl 99`, Vulkan b13077, 6 v4d cases) | `-t 2`: med `26679.5 ms` (min `25665.0`, max `27873.0`, CPU mean `36.92%`, peak `100.0%`); `-t 4`: med `27767.5 ms` (`-4.08%`, CPU mean `39.32%`, peak `100.0%`); `-t 8`: med `26180.0 ms` (`+1.87%`, CPU mean `19.99%`, peak `100.0%`); all `6/6` v4d, `0` silent passes, `0` errors/TDRs (`artifacts/igpu_thread_scaling_report_v034.json`) |
 | Known-issue GitHub Issues (private repo) | **Issue #7 closed** (`GNU AGPL-3.0-only` finalized); **7 open issues** (#1–#6, #8), all fail-closed |
 | Primary literature verification (S08) | **25 verified primary references** (`[L01]`–`[L25]`, verified 2026-12-09) + 3 self-citations (`[S001]`–`[S003]`); `title only` = **0** |
-| `scripts/check_bilingual_invariants.py` | **PASS 27 / FAIL 0** (82 claims `[C01]`–`[C82]`, 157 tag occurrences, 114 blocks, 87 primary values over 21 claims = 100%, 34 frozen-file SHA-256 = 100%, Appendix A 82/82, Appendix B 23/23, metadata & zero personal paths) |
-| Tectonic 0.17.0 PDF build (external binary, TikZ 3 figures) | **3/3 built cleanly** (no TeX intermediates in repo; `hyperref` in `draft` mode; S06.3 all 34 SHA-256 hashes unbroken single-line) |
-| PDF text extraction & zero-defect typography check | **0 occurrences** of `1stat`, `1lama`, `Iが作成`, `ペンチマーク`, `派生值`, `%%E0F`, `2.24箱`, `??`, `Missing character`, `【著者記入】`, `[Author to complete]`, `title only`, `U+FFFD`, or OS user path; **34/34 frozen SHA-256** extracted continuously in JA & EN PDFs |
+| `scripts/check_bilingual_invariants.py` | **PASS 27 / FAIL 0** (84 claims `[C01]`–`[C84]`, 159 tag occurrences, 116 blocks, 87 primary values over 21 claims = 100%, 35 frozen-file SHA-256 = 100%, Appendix A 84/84, Appendix B 23/23, metadata & zero personal paths) |
+| `scripts/audit_pdf_layout.py` (PyMuPDF geometric + Tectonic logs) | **3/3 PASS**: `overlaps=0`, `clips=0`, `overfull_hbox=0`, `overfull_vbox=0`, `ufffd=0`, `typos={}`, `leaks=0` across all 52 pages |
 | BanDog self-quarantine (`pdf_gate` & `router`) | **3/3 Exit 0** (`flags=[]`, 0 false positives) |
-| Stray & personal-path hygiene | `STRAY: []`; zero `__pycache__`, zero TeX intermediates, zero personal user paths |
+| Stray & personal-path hygiene | `STRAY: []`; zero `__pycache__`, zero TeX intermediates, zero personal user paths (`git grep -i -w "<os_user>"` == 0) |
 
 ## Jxiv Trio PDF Details
 
-| PDF | Pages | Bytes | `U+FFFD` | Typography/Defect Hits | Frozen SHA-256 Extracted | BanDog Self-Quarantine (`pdf_gate` / `router`) | SHA-256 |
-| :-- | --: | --: | --: | --: | --: | :-- | :-- |
-| `paper/BANDOG_JA_R001.pdf` | 18 | 413,301 | 0 | 0 | 34 / 34 | **Exit 0 / Exit 0** | `c43b5f0ffdb908c3579a8a77e864b1d70d1074821466eb8b7b552f20dd661579` |
-| `paper/BANDOG_EN_R001.pdf` | 19 | 178,807 | 0 | 0 | 34 / 34 | **Exit 0 / Exit 0** | `16c720ae615d8b7edd6c0baad688361b53fb9610c9e920e43373a17a609f6ad2` |
-| `paper/BANDOG_JA_EN_Alignment_R001.pdf` | 7 | 253,759 | 0 | 0 | N/A | **Exit 0 / Exit 0** | `50132b425ae62c512c4aca79a6d535930f0695068822c5d22689e7907fec5795` |
+| PDF | Pages | Bytes | Overlaps / Clips / Overfull | BanDog Self-Quarantine (`pdf_gate` / `router`) | SHA-256 |
+| :-- | --: | --: | :-- | :-- | :-- |
+| `paper/BANDOG_JA_R001.pdf` | 20 | 416,435 | `0 / 0 / 0` | **Exit 0 / Exit 0** | `651351249ef8572954d898deca56a6bb14035f64df5053ed6b2f1859b9854be8` |
+| `paper/BANDOG_EN_R001.pdf` | 21 | 181,241 | `0 / 0 / 0` | **Exit 0 / Exit 0** | `98c17ece3524b7d83fe59ad6137cb093a9af3aaacc0458377b42ac1c55fe9aac` |
+| `paper/BANDOG_JA_EN_Alignment_R001.pdf` | 11 | 257,797 | `0 / 0 / 0` | **Exit 0 / Exit 0** | `f11ab80511013ae2f674d3734090d48376353e5bf0242d4971dbc4a9d0c6ed05` |
 
-## Additional Deliverable SHA-256
-
-| File | Bytes | SHA-256 |
-| :-- | --: | :-- |
-| `paper/BANDOG_JA_R001.md` | 82,880 | `ca8d7d619de20f50423cdac8b89eb14e979fb8a852e7a85adde83849e1be2977` |
-| `paper/BANDOG_EN_R001.md` | 75,281 | `504c895b56cb5407e9ffddeafda6cfbe61681d1ce2bbf1d668c227cf76c5cb81` |
-| `paper/BANDOG_JA_EN_Alignment_R001.md` | 39,568 | `db3dff0870c0b91cdb65c0563955c9fa422757ab6a1d02e5d28d7398aba5399c` |
-| `artifacts/preprint_r001_analytics_bundle.json` | 17,000 | `b5791b0ede55bdd5b8c4ebd34136d68e0893e38673421fdf81a55f534b77c1dd` |
-| `artifacts/full_146_replay_report_prepublic.json` | 63,891 | `310dfced62f096110647da8b0cda475778439242e7dd6bb67722e88447b3078d` |
-
-## Human Approval Commands (Execute Only After Final Human Review)
+## Human Approval Commands (Execute Only After Final Human Review & Sonnet Verdict Review)
 
 ```powershell
-# 1. Verify local commit log and clean working tree
-git log -n 3 --oneline
+git log -n 4 --oneline
 git status
-
-# 2. Push to GitHub (human gate)
 git push origin main
-
-# 3. Switch repository visibility to public (human gate)
 gh repo edit Yamrail/yr-blind-quarantine-bandog --visibility public --accept-visibility-change-consequences
 ```
