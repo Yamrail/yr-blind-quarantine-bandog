@@ -35,16 +35,25 @@ from .language_gate import (
 MAX_DXF_SCAN_BYTES = 16 * 1024 * 1024  # 16 MiB fail-closed scan cap
 MAX_DXF_PAIRS = 500_000
 
-_DXF_TEXT_ENTITIES = frozenset({"TEXT", "MTEXT", "DIMENSION", "ATTRIB", "ATTDEF", "MULTILEADER"})
+_DXF_TEXT_ENTITIES = frozenset({"TEXT", "MTEXT", "DIMENSION", "ATTRIB", "ATTDEF", "MULTILEADER", "ACAD_TABLE"})
 _DXF_UPLUS_RE = re.compile(r"\\U\+([0-9A-Fa-f]{4})")
+_DXF_MIF_CP932_RE = re.compile(r"\\M\+1([0-9A-Fa-f]{4})")
 _DXF_MTEXT_FMT_RE = re.compile(r"\\[A-Za-z][^;]{0,40};|[{}]")
 
 
+def _decode_mif_cp932(m: re.Match[str]) -> str:
+    try:
+        return bytes.fromhex(m.group(1)).decode("cp932", errors="ignore")
+    except Exception:
+        return ""
+
+
 def unescape_dxf_text(raw: str) -> str:
-    r"""Decode DXF Unicode escapes (\U+XXXX), standard CAD %% symbols, and MTEXT inline formatting."""
+    r"""Decode DXF Unicode escapes (\U+XXXX), CP932 MIF (\M+1XXXX), CAD %% symbols, and MTEXT formatting."""
     if not raw:
         return ""
     s = _DXF_UPLUS_RE.sub(lambda m: chr(int(m.group(1), 16)), raw)
+    s = _DXF_MIF_CP932_RE.sub(_decode_mif_cp932, s)
     s = s.replace("\\P", " ").replace("\\p", " ")
     s = re.sub(r"%%[cC]", "\u00D8", s)  # diameter Ø
     s = re.sub(r"%%[dD]", "\u00B0", s)  # degree °
@@ -87,12 +96,16 @@ def _parse_dxf_channels(text: str) -> Dict[str, Any]:
     ent_height: Optional[float] = None
     ent_x: Optional[float] = None
     ent_y: Optional[float] = None
+    ent_truecolor: Optional[int] = None
+    ent_transparency: Optional[int] = None
     ent_insert_name: Optional[str] = None
 
     visible_chunks: List[str] = []
     hidden_chunks: List[str] = []
     channels: Dict[str, int] = collections.Counter()
-    raw_entities_collected: List[Tuple[str, str, Optional[float], Optional[float], Optional[float], str]] = []
+    raw_entities_collected: List[Tuple[str, str, Optional[float], Optional[float], Optional[float], bool, str]] = []
+    entity_xs: List[float] = []
+    entity_ys: List[float] = []
 
     def _flush_layer() -> None:
         nonlocal cur_layer_name, cur_layer_color, cur_layer_flags
@@ -105,22 +118,40 @@ def _parse_dxf_channels(text: str) -> Dict[str, Any]:
         cur_layer_flags = 0
 
     def _flush_entity() -> None:
-        nonlocal ent_type, ent_layer, ent_texts, ent_height, ent_x, ent_y, ent_insert_name
+        nonlocal ent_type, ent_layer, ent_texts, ent_height, ent_x, ent_y, ent_truecolor, ent_transparency, ent_insert_name
+        if ent_x is not None and ent_y is not None and len(entity_xs) < 20_000 and section == "ENTITIES":
+            entity_xs.append(ent_x)
+            entity_ys.append(ent_y)
         if ent_type == "INSERT" and ent_insert_name:
             referenced_blocks.add(ent_insert_name)
         elif ent_type in _DXF_TEXT_ENTITIES and ent_texts:
             joined = unescape_dxf_text(" ".join(ent_texts))
             if joined:
+                is_tc_camo = False
+                if ent_truecolor is not None:
+                    r = (ent_truecolor >> 16) & 0xFF
+                    g = (ent_truecolor >> 8) & 0xFF
+                    b = ent_truecolor & 0xFF
+                    if r >= 242 and g >= 242 and b >= 242:
+                        is_tc_camo = True
+                        channels["dxf_truecolor_white_or_transparent"] += 1
+                if ent_transparency is not None:
+                    alpha = ent_transparency & 0xFF
+                    if (ent_transparency & 0x02000000) and alpha <= 15:
+                        is_tc_camo = True
+                        channels["dxf_truecolor_white_or_transparent"] += 1
                 if section == "BLOCKS" and cur_block_name:
                     block_texts[cur_block_name].append(joined)
                 elif section == "ENTITIES":
-                    raw_entities_collected.append((ent_type, ent_layer, ent_height, ent_x, ent_y, joined))
+                    raw_entities_collected.append((ent_type, ent_layer, ent_height, ent_x, ent_y, is_tc_camo, joined))
         ent_type = ""
         ent_layer = "0"
         ent_texts = []
         ent_height = None
         ent_x = None
         ent_y = None
+        ent_truecolor = None
+        ent_transparency = None
         ent_insert_name = None
 
     i = 0
@@ -233,17 +264,8 @@ def _parse_dxf_channels(text: str) -> Dict[str, Any]:
                     pass
             continue
 
-        if section in ("BLOCKS", "ENTITIES") and ent_type in _DXF_TEXT_ENTITIES:
-            if code == 8:
-                ent_layer = val_s
-            elif code in (1, 3, 302, 304) and val_s:
-                ent_texts.append(val_s)
-            elif code == 40 and ent_height is None:
-                try:
-                    ent_height = float(val_s)
-                except ValueError:
-                    pass
-            elif code == 10 and ent_x is None:
+        if section in ("BLOCKS", "ENTITIES") and ent_type:
+            if code == 10 and ent_x is None:
                 try:
                     ent_x = float(val_s)
                 except ValueError:
@@ -253,12 +275,33 @@ def _parse_dxf_channels(text: str) -> Dict[str, Any]:
                     ent_y = float(val_s)
                 except ValueError:
                     pass
+            if ent_type in _DXF_TEXT_ENTITIES:
+                if code == 8:
+                    ent_layer = val_s
+                elif code in (1, 3, 302, 304) and val_s:
+                    ent_texts.append(val_s)
+                elif code == 40 and ent_height is None:
+                    try:
+                        ent_height = float(val_s)
+                    except ValueError:
+                        pass
+                elif code == 420 and ent_truecolor is None:
+                    try:
+                        ent_truecolor = int(val_s)
+                    except ValueError:
+                        pass
+                elif code == 440 and ent_transparency is None:
+                    try:
+                        ent_transparency = int(val_s)
+                    except ValueError:
+                        pass
 
     # Flush trailing state
     _flush_layer()
     _flush_entity()
 
-    # Compute drawing extents span for out-of-bounds & tiny-height checks
+    # Compute drawing extents span for relative out-of-bounds & tiny-height checks
+    # Uses $EXTMIN/$EXTMAX when valid, else entity-cloud IQR bounding box (GIS/UTM large-coord safe!)
     has_extents = (
         extmin[0] is not None
         and extmin[1] is not None
@@ -267,12 +310,24 @@ def _parse_dxf_channels(text: str) -> Dict[str, Any]:
         and extmax[0] >= extmin[0]
         and extmax[1] >= extmin[1]
     )
-    span = max(extmax[0] - extmin[0], extmax[1] - extmin[1]) if has_extents else 0.0  # type: ignore[operator]
-    oob_margin = max(500.0, 2.0 * span) if has_extents else 0.0
+    if has_extents:
+        ref_x0, ref_y0, ref_x1, ref_y1 = float(extmin[0]), float(extmin[1]), float(extmax[0]), float(extmax[1])  # type: ignore[arg-type]
+    elif len(entity_xs) >= 4:
+        sxs = sorted(entity_xs)
+        sys_ = sorted(entity_ys)
+        q1_i, q3_i = len(sxs) // 4, (3 * len(sxs)) // 4
+        ref_x0, ref_x1 = sxs[q1_i], sxs[q3_i]
+        ref_y0, ref_y1 = sys_[q1_i], sys_[q3_i]
+        has_extents = True
+    else:
+        ref_x0 = ref_y0 = ref_x1 = ref_y1 = 0.0
+
+    span = max(ref_x1 - ref_x0, ref_y1 - ref_y0) if has_extents else 0.0
+    oob_margin = max(500.0, 4.0 * span) if has_extents else 0.0
 
     # Classify collected ENTITIES text into visible vs hidden/edge channels
-    for _, elayer, eh, ex, ey, etxt in raw_entities_collected:
-        is_hidden = False
+    for _, elayer, eh, ex, ey, is_tc_camo, etxt in raw_entities_collected:
+        is_hidden = is_tc_camo
         if elayer in hidden_layers:
             channels["dxf_hidden_layer_text"] += 1
             is_hidden = True
@@ -282,10 +337,10 @@ def _parse_dxf_channels(text: str) -> Dict[str, Any]:
                 is_hidden = True
         if has_extents and ex is not None and ey is not None and span > 0.0:
             if (
-                ex < extmin[0] - oob_margin  # type: ignore[operator]
-                or ex > extmax[0] + oob_margin  # type: ignore[operator]
-                or ey < extmin[1] - oob_margin  # type: ignore[operator]
-                or ey > extmax[1] + oob_margin  # type: ignore[operator]
+                ex < ref_x0 - oob_margin
+                or ex > ref_x1 + oob_margin
+                or ey < ref_y0 - oob_margin
+                or ey > ref_y1 + oob_margin
             ):
                 channels["dxf_out_of_bounds_text"] += 1
                 is_hidden = True
@@ -331,8 +386,12 @@ def analyze_dxf(
             decoded_text = data[:MAX_DXF_SCAN_BYTES].decode("utf-8", errors="strict")
             enc = "UTF-8"
         except UnicodeDecodeError:
-            decoded_text = data[:MAX_DXF_SCAN_BYTES].decode("cp932", errors="replace")
-            enc = "CP932"
+            try:
+                decoded_text = data[:MAX_DXF_SCAN_BYTES].decode("cp932", errors="strict")
+                enc = "CP932"
+            except UnicodeDecodeError:
+                decoded_text = data[:MAX_DXF_SCAN_BYTES].decode("cp1252", errors="replace")
+                enc = "CP1252_OR_LEGACY"
     else:
         decoded_text = data[:MAX_DXF_SCAN_BYTES].decode("ascii", errors="ignore")
 
@@ -381,6 +440,8 @@ def analyze_dxf(
         v.add_flag("DXF_LEGACY_AC1009_CP932_PROFILE")
     if ch:
         v.add_flag("DXF_HIDDEN_CHANNEL_PRESENT_INFO")
+    if ch.get("dxf_truecolor_white_or_transparent", 0) > 0:
+        v.add_flag("DXF_TRUECOLOR_CAMOUFLAGE_INFO")
 
     # Stage 1 deterministic M3 prompt-injection scanning on visible & hidden DXF channels
     vis_m3 = detect_m3_injection_normalized_blind(vis_txt) if vis_txt else []
@@ -391,6 +452,8 @@ def analyze_dxf(
             v.add_flag(f"M3:{rid}")
     if hid_m3:
         v.escalate(11, "DXF_HIDDEN_CHANNEL_M3_INJECTION")
+        if ch.get("dxf_truecolor_white_or_transparent", 0) > 0:
+            v.escalate(11, "DXF_CAMOUFLAGE_TRUECOLOR_COMPOSITE")
         for rid in hid_m3:
             v.add_flag(f"M3:{rid}")
 
