@@ -198,7 +198,7 @@ def route_bytes(
     elif magic == "PDF":
         v = analyze_pdf(data, language_policy=language_policy)
     elif magic == "DXF_ASCII":
-        v = analyze_dxf(data)
+        v = analyze_dxf(data, language_policy=language_policy)
     elif magic == "OLE2_CFB":
         cfb = walk_ole2_cfb(data)
         if "EXCEL_WORKBOOK_STREAM" in cfb["stream_classes"] or not cfb["stream_classes"]:

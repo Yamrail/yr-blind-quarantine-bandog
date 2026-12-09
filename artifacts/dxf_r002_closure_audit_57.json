@@ -1,0 +1,22 @@
+{
+  "schema_id": "yr.bandog.r002_dxf_closure_audit_57.v1",
+  "evaluated_at_jst": "2026-12-09T22:58:22+09:00",
+  "total_dxf_files": 57,
+  "exits_default": {
+    "0": 57
+  },
+  "exits_strict_en_ja": {
+    "0": 57
+  },
+  "exits_mhlw_14": {
+    "0": 57
+  },
+  "channel_prevalence": {
+    "dxf_comment_999": 29,
+    "dxf_xdata_strings": 16,
+    "dxf_unused_block_text": 10,
+    "dxf_hidden_or_frozen_layers": 1
+  },
+  "non_zero_count": 0,
+  "non_zero_cases": []
+}

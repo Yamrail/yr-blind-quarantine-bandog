@@ -1,0 +1,22 @@
+# BanDog R002 Real-World DXF Corpus Manifest Summary (YAML)
+schema_id: "yr.bandog.r002_dxf_manifest.v1"
+started_at_jst: "2026-12-09T22:54:36+09:00"
+completed_at_jst: "2026-12-09T22:54:46+09:00"
+archive_location_note: "G:\マイドライブ\BanDog_Corpus_Archive\corpus_r002_dxf (Outside Git)"
+total_files: 57
+total_bytes: 3431901
+manifest_jsonl_sha256: "3317d84e5cc6a68f97c1a0ef67b08ced38c56f2c14a2915625076c495b00972c"
+per_acadver_counts:
+  AC1006: 1
+  AC1015: 2
+  AC1018: 1
+  AC1021: 28
+  AC1027: 11
+  AC1032: 4
+  UNKNOWN: 10
+per_encoding_counts:
+  ASCII: 57
+per_domain_counts:
+  cad_autocad_samples: 27
+  cad_ezdxf_generations: 15
+  cad_librecad_blocks: 15
