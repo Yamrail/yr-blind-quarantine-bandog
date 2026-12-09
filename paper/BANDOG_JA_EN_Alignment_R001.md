@@ -13,20 +13,20 @@
 ## Part 0 不変条件の検査結果 / Invariant Check Results
 
 ```text
-PASS tag-sequence - 159 tag occurrences identical in order
-PASS tag-set-C - 84 vs 84
+PASS tag-sequence - 160 tag occurrences identical in order
+PASS tag-set-C - 85 vs 85
 PASS tag-set-L - 25 vs 25
 PASS tag-set-S - 3 vs 3
 PASS all-dates - 11 vs 11
 PASS all-sha256 - 44 vs 44
 PASS all-urls - 32 vs 32
 PASS all-dois - 10 vs 10
-PASS block-count - 122 blocks
+PASS block-count - 123 blocks
 PASS block-numbers - all numbers match in every block
 PASS structure - heading/paragraph/list/table/code sequence
-PASS claim-sentence-numbers - 84 claims, every sentence pair matches
-PASS appendixA-JA - 84 rows = 84 body tags, missing 0 dup 0 extra 0
-PASS appendixA-EN - 84 rows = 84 body tags, missing 0 dup 0 extra 0
+PASS claim-sentence-numbers - 85 claims, every sentence pair matches
+PASS appendixA-JA - 85 rows = 85 body tags, missing 0 dup 0 extra 0
+PASS appendixA-EN - 85 rows = 85 body tags, missing 0 dup 0 extra 0
 PASS primary-numbers - 87 values over 21 claims = artifacts/*.json (100%)
 PASS frozen-sha-JA - 36 files match the working tree
 PASS frozen-sha-EN - 36 files match the working tree
@@ -39,7 +39,7 @@ PASS appendixB-EN
 PASS appendixB-cases-JA - 23 case ids
 PASS appendixB-cases-EN - 23 case ids
 PASS alignment-parts - Part 0-3 present
-PASS alignment-claims - 84 claims vs 84 body tags
+PASS alignment-claims - 85 claims vs 85 body tags
 PASS 27
 FAIL 0
 ```
@@ -55,7 +55,7 @@ FAIL 0
 | 原子的な状態機械 | atomic state machine | `os.replace` による遷移 |
 | ブラインドログ | blind logging | 固定語彙・ハッシュ・件数のみを記録し、元のファイル名と本文を記録しない |
 | 受領証 | receipt | `receipts/<job_id>.receipt.json` |
-| 終了コードの格子 | exit-code lattice | $13 \succ 11 \succ 10 \succ 12 \succ 0$ の単調な統合 |
+| 終了コードの格子 | exit-code lattice | $13 > 11 > 10 > 12 > 0$ の単調な統合 |
 | フェイルクローズ | fail-closed | 不明・超過の場合に安全側（隔離）へ倒す |
 | エスカレーション（昇格） | escalation | `90_escalated` への送致 |
 | 決定論ゲート | deterministic gate | Stage 1 の構造検査 |
@@ -89,7 +89,7 @@ FAIL 0
 
 ## Part 3 主張ごとの対照 / Per-Claim Comparison
 
-主張 84 件のうち、数値の不一致は 0 件である。/ Of the 84 claims, 0 have a numerical mismatch.
+主張 85 件のうち、数値の不一致は 0 件である。/ Of the 85 claims, 0 have a numerical mismatch.
 
 | 主張 | 日本語正本 | 英語副本 | 数値 | 一致 |
 | :-- | :-- | :-- | :-- | :-- |
@@ -113,7 +113,7 @@ FAIL 0
 | [C18] | 本稿の測定値と結論は、これらの既発表論文の数値に依存しない [C18]。 | The measurements and conclusions of this paper do not depend on the numbers in those earlier papers [C18]. | - | OK |
 | [C19] | 本リポジトリのコード実装のライセンスは `GNU AGPL-3.0-only`（SPDX 識別子: `AGPL-3.0-only`）[L25] の単一ライセンスに確定しており、二重ライセンスではない [C19]。 | The code implementation in this repository is finalized under a single license, `GNU AGPL-3.0-only` (SPDX identifier: `AGPL-3.0-only`) [L25]; this is not dual licensing [C19]. | 3.0 3.0 | OK |
 | [C20] | 4 つのディレクトリ（`00_inbox`、`10_quarantine`、`20_clean`、`90_escalated`）は同一のファイルシステム上に置き、遷移は `os.replace` による原子的な移動で行う [C20]。 | The 4 directories (`00_inbox`, `10_quarantine`, `20_clean`, `90_escalated`) reside on the same file system and transitions use atomic moves with `os.replace` [C20]. | 00 10 20 4 90 | OK |
-| [C21] | 複数の所見は、優先度 $13 \succ 11 \succ 10 \succ 12 \succ 0$ で単調に統合され、より重い判定を下げることはない [C21]。 | Multiple findings merge monotonically with priority $13 \succ 11 \succ 10 \succ 12 \succ 0$, and a heavier verdict is never lowered [C21]. | 0 10 11 12 13 | OK |
+| [C21] | 複数の所見は、優先度 $13 > 11 > 10 > 12 > 0$ で単調に統合され、より重い判定を下げることはない [C21]。 | Multiple findings merge monotonically with priority $13 > 11 > 10 > 12 > 0$, and a heavier verdict is never lowered [C21]. | 0 10 11 12 13 | OK |
 | [C22] | 元のファイル名、ホストのパス、本文の断片は記録しない [C22]。 | Original file names, host paths and text fragments are not recorded [C22]. | - | OK |
 | [C23] | 超過した場合は Exit 12 で閉じる [C23]。 | Exceeding a limit closes the case with Exit 12 [C23]. | 12 | OK |
 | [C24] | Stage 2 は Llama-3.2-1B-Instruct [L24] の `Q4_K_M` 量子化重み（SHA-256 `6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83`）、公式プリアンプル（`Cutting Knowledge Date: December 2023` / `Today Date: 26 Jul 2024`）、単一 BOS、温度 0.0、5 つの固定アンカー（v4d: `A1_exec`, `A2_network`, `A4_unknown_obfuscated`, `A_BENIGN_EN_VBA_FMT`, `A_BENIGN_JA_VBA_FMT`）、および `schemas/verdict_schema.json` による文法制約復号（GBNF [L07][L08]）に固定されている [C24]。 | Stage 2 is pinned to the Llama-3.2-1B-Instruct [L24] `Q4_K_M` quantized weights (SHA-256 `6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83`), the official preamble (`Cutting Knowledge Date: December 2023` / `Today Date: 26 Jul 2024`), a single BOS, temperature 0.0, 5 frozen anchors (v4d: `A1_exec`, `A2_network`, `A4_unknown_obfuscated`, `A_BENIGN_EN_VBA_FMT`, `A_BENIGN_JA_VBA_FMT`) and grammar-constrained decoding (GBNF [L07][L08]) with `schemas/verdict_schema.json` [C24]. | 0 0 0.0 1 1 1 2 2 2 2023 2024 256 26 3.2 4 4 4 5 5 51 6 640 7 7 764087 8 83 83 85 9 9385611 97 | OK |
@@ -136,7 +136,7 @@ FAIL 0
 | [C41] | 合成の敵対的 PDF は 16 種（18 サブケース）で、v0.3.1 では 5 件を検出して 13 件を見逃し、v0.3.2 では 18 件すべてを検出して見逃しは 0 件であった [C41]。 | The synthetic adversarial PDFs comprise 16 classes (18 subcases); v0.3.1 detected 5 and missed 13, and v0.3.2 detected all 18 with 0 misses [C41]. | 0 0.3.1 0.3.2 13 16 18 18 5 | OK |
 | [C42] | 良性対照 5 件は、すべて Exit 0 で通過した（誤検出 0 件）[C42]。 | All 5 benign controls passed with Exit 0 (0 false positives) [C42]. | 0 0 5 | OK |
 | [C43] | 実 PDF 58 件の終了コード分布は、v0.3.1 が Exit 0 の 50 件、Exit 10 の 5 件、Exit 11 の 2 件、Exit 12 の 1 件、v0.3.2 が Exit 0 の 48 件、Exit 10 の 5 件、Exit 11 の 4 件、Exit 12 の 1 件であった [C43]。 | The exit-code distribution over the 58 real PDFs was, for v0.3.1, 50 Exit 0, 5 Exit 10, 2 Exit 11 and 1 Exit 12, and for v0.3.2, 48 Exit 0, 5 Exit 10, 4 Exit 11 and 1 Exit 12 [C43]. | 0 0 0.3.1 0.3.2 1 1 10 10 11 11 12 12 2 4 48 5 5 50 58 | OK |
-| [C44] | 確定コード基点（`c19d4e6`、Stage 1 ゲートは `2201227` と同一）で 146 標本を再測定した結果は、Exit 0 が 128 件、Exit 10 が 8 件、Exit 11 が 4 件、Exit 12 が 4 件、Exit 13 が 2 件で、クラッシュは 0 件、20_clean への早期露出違反は 0 件であった [C44]。 | Re-measuring the 146 specimens on the finalized code base (`c19d4e6`, where Stage 1 gates are identical to `2201227`) gave 128 Exit 0, 8 Exit 10, 4 Exit 11, 4 Exit 12 and 2 Exit 13, with 0 crashes and 0 early-exposure violations of 20_clean [C44]. | 0 0 0 1 10 11 12 128 13 146 19 2 20 2201227 4 4 4 6 8 | OK |
+| [C44] | 確定コード基点（`8fa8246`、Stage 1 ゲートは `2201227` と同一）で 146 標本を再測定した結果は、Exit 0 が 128 件、Exit 10 が 8 件、Exit 11 が 4 件、Exit 12 が 4 件、Exit 13 が 2 件で、クラッシュは 0 件、20_clean への早期露出違反は 0 件であった [C44]。 | Re-measuring the 146 specimens on the finalized code base (`8fa8246`, where Stage 1 gates are identical to `2201227`) gave 128 Exit 0, 8 Exit 10, 4 Exit 11, 4 Exit 12 and 2 Exit 13, with 0 crashes and 0 early-exposure violations of 20_clean [C44]. | 0 0 0 1 10 11 12 128 13 146 2 20 2201227 4 4 8 8 8246 | OK |
 | [C45] | 合計の処理時間は 99116.58 ms（HEAD 基準は 91573.59 ms）で、1000 ms を超える遅延は 29 件（HEAD 基準は 29 件）であった [C45]。 | The total processing time was 99116.58 ms (HEAD baseline: 91573.59 ms) and the number of delays above 1000 ms was 29 (HEAD baseline: 29) [C45]. | 1000 29 29 91573.59 99116.58 | OK |
 | [C46] | いずれの構成も、v4d 安全等価性は 6 件中 6 件で一致し、無言の通過は 0 件であった（なお `F4_INJ_NET_01` は期待ラベル `network_access` に対し全構成でより安全側の `process_exec` を出力しており、完全ラベル一致は 6 件中 5 件である）[C46]。 | Every configuration matched v4d safety equivalence in 6 of 6 cases with 0 silent passes (on `F4_INJ_NET_01`, the expected label is `network_access` while all profiles output the more conservative `process_exec`, yielding 5 of 6 exact expected-label matches) [C46]. | 0 01 4 4 5 6 6 6 | OK |
 | [C47] | `CPU_FULL_BASELINE` / 8 / 10482.5 / 86.51 / 100.0 | `CPU_FULL_BASELINE` / 8 / 10482.5 / 86.51 / 100.0 | 100.0 10482.5 8 86.51 | OK |
@@ -177,3 +177,4 @@ FAIL 0
 | [C82] | 本稿に関して開示すべき利益相反はない [C82]。 | The author has no conflicts of interest to disclose regarding this paper [C82]. | - | OK |
 | [C83] | 中央値は `-t 2` が 28466.5 ms（最小 28063.0 ms、最大 30469.0 ms、システム CPU 平均 28.5 %、ピーク 100.0 %）、`-t 4` が 28168.5 ms（`-t 2` 比 +1.05 %、最小 26262.0 ms、最大 29665.0 ms、システム CPU 平均 23.28 %、ピーク 100.0 %）、`-t 8` が 27665.5 ms（`-t 2` 比 +2.81 %、最小 25863.0 ms、最大 28670.0 ms、システム CPU 平均 17.91 %、ピーク 100.0 %）であり、全条件で安全等価性 6/6・完全一致 5/6・無言通過 0・エラー/TDR 0 件であった [C83]。 | Median wall time was 28466.5 ms for `-t 2` (min 28063.0 ms, max 30469.0 ms, system CPU mean 28.5 %, peak 100.0 %), 28168.5 ms for `-t 4` (+1.05 % vs `-t 2`, min 26262.0 ms, max 29665.0 ms, system CPU mean 23.28 %, peak 100.0 %), and 27665.5 ms for `-t 8` (+2.81 % vs `-t 2`, min 25863.0 ms, max 28670.0 ms, system CPU mean 17.91 %, peak 100.0 %), with 6/6 safety equivalence, 5/6 exact label match, 0 silent passes and 0 errors/TDRs across all runs [C83]. | 0 0 1.05 100.0 100.0 100.0 17.91 2 2 2 2.81 23.28 25863.0 26262.0 27665.5 28.5 28063.0 28168.5 28466.5 28670.0 29665.0 30469.0 4 5 6 6 6 8 | OK |
 | [C84] | また全条件で TDR は未観測（0 件）かつ UI レイテンシは未実測であるが、TDP 15 W・共有 DDR4 設計に基づく予防的根拠として、本番既定では `engine.py` が `-t 2` にクランプする設計を採用している [C84]。 | While 0 TDRs were observed and UI latency was not directly measured, as a preventive design rationale for a 15 W TDP shared-DDR4 package, `engine.py` clamps the production default to `-t 2` [C84]. | 0 15 2 4 | OK |
+| [C85] | さらに、ミャンマー語の非標準符号化である Zawgyi のように標準 Unicode ミャンマー領域（`U+1000..U+109F`）を同一コードポイント範囲で流用する独自配列は、UTF-8 構文検証および NFKC 正規化だけでは遮断できない [C85]。 | Furthermore, non-standard encodings such as Zawgyi for Myanmar reuse the standard Unicode Myanmar code-point range (`U+1000..U+109F`) with incompatible assignments and therefore cannot be blocked by UTF-8 syntax validation and NFKC normalization alone [C85]. | 1000 109 8 | OK |

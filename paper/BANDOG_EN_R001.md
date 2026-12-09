@@ -63,7 +63,7 @@ The 4 directories (`00_inbox`, `10_quarantine`, `20_clean`, `90_escalated`) resi
 
 ### 2.3 The Exit-Code Lattice and Blind Logging
 
-Multiple findings merge monotonically with priority $13 \succ 11 \succ 10 \succ 12 \succ 0$, and a heavier verdict is never lowered [C21]. Exit 13 covers critical hostile content such as executable magic (MZ/ELF/Mach-O/LNK), Zip Slip, Zip Bomb, true DDE, and compound VBA plus live external relationships; Exit 11 covers active or concealed content such as macros, active PDF tokens and visual camouflage; Exit 10 covers external reach (external relationships, UNC paths, hidden `/URI`); Exit 12 covers unparseable, encrypted or limit-exceeded input; and Exit 0 is a deterministic clean verdict.
+Multiple findings merge monotonically with priority $13 > 11 > 10 > 12 > 0$, and a heavier verdict is never lowered [C21]. Exit 13 covers critical hostile content such as executable magic (MZ/ELF/Mach-O/LNK), Zip Slip, Zip Bomb, true DDE, and compound VBA plus live external relationships; Exit 11 covers active or concealed content such as macros, active PDF tokens and visual camouflage; Exit 10 covers external reach (external relationships, UNC paths, hidden `/URI`); Exit 12 covers unparseable, encrypted or limit-exceeded input; and Exit 0 is a deterministic clean verdict.
 
 Receipts (`receipts/<job_id>.receipt.json`) and status JSON contain only fixed-vocabulary reason codes (allow-list validated against `^[A-Z0-9_.:/-]{1,96}$`), SHA-256 values, byte sizes, opaque `job_id`s and counts. Original file names, host paths and text fragments are not recorded [C22].
 
@@ -291,7 +291,7 @@ Third-party documents used for evaluation are not redistributed and are archived
 
 The exit-code distribution over the 58 real PDFs was, for v0.3.1, 50 Exit 0, 5 Exit 10, 2 Exit 11 and 1 Exit 12, and for v0.3.2, 48 Exit 0, 5 Exit 10, 4 Exit 11 and 1 Exit 12 [C43]. At the finalized commit's 146-specimen replay, 2 of those 58 PDFs (1 government, 1 infrastructure) additionally escalate to Exit 12 via `PDF_STREAM_TRUNCATED`. The empirical reason-code breakdown of the 10 non-clean PDFs at v0.3.2 (multi-flag possible) was 5 `PDF_HIDDEN_STREAM_URI`, 2 `PDF_CAMOUFLAGE_SAME_COLOR_TEXT`, 2 `PDF_ENCRYPTED`, 1 `PDF_HIDDEN_STREAM_AA`, 1 `PDF_HIGH_RISK_TOKEN:/JS` and 1 `PDF_SURFACE_URI_INFO` [C79]. Without ground truth, they are claimed neither as false positives nor as true detections.
 
-Re-measuring the 146 specimens on the finalized code base (`c19d4e6`, where Stage 1 gates are identical to `2201227`) gave 128 Exit 0, 8 Exit 10, 4 Exit 11, 4 Exit 12 and 2 Exit 13, with 0 crashes and 0 early-exposure violations of 20_clean [C44]. The total processing time was 99116.58 ms (HEAD baseline: 91573.59 ms) and the number of delays above 1000 ms was 29 (HEAD baseline: 29) [C45]. This time is a single measurement affected by other concurrent processes.
+Re-measuring the 146 specimens on the finalized code base (`8fa8246`, where Stage 1 gates are identical to `2201227`) gave 128 Exit 0, 8 Exit 10, 4 Exit 11, 4 Exit 12 and 2 Exit 13, with 0 crashes and 0 early-exposure violations of 20_clean [C44]. The total processing time was 99116.58 ms (HEAD baseline: 91573.59 ms) and the number of delays above 1000 ms was 29 (HEAD baseline: 29) [C45]. This time is a single measurement affected by other concurrent processes.
 
 **Analysis B (Stage-Wise Early Rejection Funnel) and Analysis D (Provenance by Reason Code)**: Of the 146 specimens, 128 (87.67 %) cleared immediately at Stage 1 with Exit 0, 14 (9.59 %) terminated at Stage 1 with Exit 10/12/13, and 4 (2.74 %) terminated as PDF-derived Exit 11, leaving 0 specimens eligible for Stage 2 (OOXML VBA only); thus 100.0 % (146/146) of this corpus resolved deterministically in Stage 1 without invoking the SLM [C80]. By provenance, the 18 non-clean specimens comprised 12 from `gov_r12` (Exit 10: 7, Exit 11: 2, Exit 12: 3; led by `INNER:FLAG_EXTERNAL_HYPERLINK_HTTP` 6, `PDF_HIDDEN_STREAM_URI` 3, `INNER:PDF_HIDDEN_STREAM_URI` 3, `CP932_ZIP_MEMBER_DETECTED` 2, `PDF_STREAM_TRUNCATED` 1), 5 from `infra_r3` (Exit 10: 1, Exit 11: 2, Exit 12: 1, Exit 13: 1; led by `COMPOUND_VBA_AND_LIVE_EXTERNAL_REL` 1, `OOXML_ACTIVEX_BINARY_PRESENT` 1, `PDF_HIDDEN_STREAM_AA` 1, `PDF_CAMOUFLAGE_SAME_COLOR_TEXT` 1, `PDF_STREAM_TRUNCATED` 1) and 1 from `synth_pq` (Exit 13: `POWER_QUERY_LIVE_EXTERNAL_IO` 1).
 
@@ -331,6 +331,8 @@ The 10 non-clean cases among the 58 real PDFs have no ground truth, and this pap
 
 The evaluation is limited to a single Windows machine. The evaluation corpora are third-party documents and are not redistributed; a third party must collect comparable documents and re-measure [C59]. In addition, the pre-release AI auditor (`claude --model sonnet`) and the implementation assistant (Claude Code) belong to the same vendor model family (Anthropic Claude), carrying correlated-reviewer bias risk. Known structural gaps where fail-open remains possible are opt-in Stage 2 VBA stomping, partial readable VBA module subset evaluation when readable and unreadable modules coexist (Issue #3), and non-MZ script payloads inside OLE `embeddings/*` packages. The v0.3.2 report and v0.3.4 benchmark report (`real_igpu_benchmark_report_v034.json`) record 131 Exit 0 and 1 Exit 12 among the 146 specimens, whereas this re-measurement gives 128 Exit 0 and 4 Exit 12, and the 3 additional cases all carry `PDF_STREAM_TRUNCATED` [C60]. This aligns with the stream-limit fail-closed rule added after the v0.3.4 benchmark and before commit `6aa37b0`, though the cause is not asserted by re-running the older code.
 
+As a language and script coverage limitation, the current Stage 1 and Stage 2 M3 keyword regular expressions cover only 2 languages (English and Japanese), leaving indirect prompt injection written in low-resource languages (such as Burmese, Lao and Khmer; low-resource language bypass) and token inflation from UTF-8 byte fallback unaddressed. Furthermore, non-standard encodings such as Zawgyi for Myanmar reuse the standard Unicode Myanmar code-point range (`U+1000..U+109F`) with incompatible assignments and therefore cannot be blocked by UTF-8 syntax validation and NFKC normalization alone [C85]. Adding a policy-configurable allowed Unicode script-block gate (quarantining unexpected blocks with Exit 11) is left as future work.
+
 ### 5.1 Known Issues and Issue Numbers (7 Open)
 
 1. BIFF8 XLM macro sheets are not fully parsed and are sent to Exit 11 by a raw scan (Issue #1).
@@ -363,7 +365,7 @@ Disclosure of conflicts of interest. The author has no conflicts of interest to 
 
 ### 6.3 Reproducibility and Frozen-File SHA-256
 
-The repository is https://github.com/Yamrail/yr-blind-quarantine-bandog (private before release) and the finalized code base commit is `c19d4e6e7d99b8a2769099717bc507c6e3e46c72` (the R001 3-document trio is recorded as the immediate documentation commit on top of it). All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. The code implementation license is `GNU AGPL-3.0-only` [C68]. The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69].
+The repository is https://github.com/Yamrail/yr-blind-quarantine-bandog (private before release) and the finalized code base commit is `8fa82466bc9152519a9b6078a0a390527e222e9e` (the R001 3-document trio is recorded as the immediate documentation commit on top of it). All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. The code implementation license is `GNU AGPL-3.0-only` [C68]. The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69].
 
 The SHA-256 values of the 36 frozen files (including the finalized code baseline and layout audit script) follow [C70].
 
@@ -386,7 +388,7 @@ The SHA-256 values of the 36 frozen files (including the finalized code baseline
 | `src/yr_quarantine/pdf_gate.py` | `795e6c6b9fb4a3140bde2146e52451d7cc06d7f8a269dc4e26ae07054c519260` |
 | `src/yr_quarantine/router.py` | `311217f32f6e635b50e6f1a99e0124f743465a411bcf4b18c39a63397c094602` |
 | `src/yr_quarantine/scheduler.py` | `11fd602035be032fdba59201c927258bb5d37fe7445933336adeb5d9f283f1bb` |
-| `scripts/audit_pdf_layout.py` | `9894459d689b5bc388b678d0aea80e4d2f000f490ed17f198ad9504fa06874fc` |
+| `scripts/audit_pdf_layout.py` | `5690f30aa2b6158ac236010427394e1e60c7f9d7e5023441b6b98e6c9e7b47a3` |
 | `scripts/bench_bandog_igpu_opencl.py` | `f548504e0182d2eb08904c9d238abcedda5680dbd7aaaac28324b16d96c9c8ad` |
 | `scripts/bench_igpu_threads.py` | `cf936591279de0c0f826c78c8c3be380709d21495c2ec8e01d7ae9261b75f560` |
 | `scripts/check_bilingual_invariants.py` | `ee78fc28ab41ea6d0b74e2965a4434ea3024ceef76e8793cd1a8d0140390c2e8` |
@@ -450,7 +452,7 @@ Bibliographic details and official URLs of the primary literature, standards and
 
 ## Appendix A Claims-Evidence Map (CLAIMS_EVIDENCE_MAP)
 
-This table gives, for every citation number [C01] to [C84] in the body, the sentence, the evidence and the status. The table has 84 rows and the body has 84 distinct citation numbers (0 missing, 0 duplicate, 0 extra). Status terms: Match, Derived, Design statement, Inference, External source (primary literature verified 2026-12-09), Author statement, and Not measured.
+This table gives, for every citation number [C01] to [C85] in the body, the sentence, the evidence and the status. The table has 85 rows and the body has 85 distinct citation numbers (0 missing, 0 duplicate, 0 extra). Status terms: Match, Derived, Design statement, Inference, External source (primary literature verified 2026-12-09), Author statement, and Not measured.
 
 | Claim | Sentence in the body | Evidence | Status |
 | :-- | :-- | :-- | :-- |
@@ -474,7 +476,7 @@ This table gives, for every citation number [C01] to [C84] in the body, the sent
 | [C18] | The measurements and conclusions of this paper do not depend on the numbers in those earlier papers [C18]. | [S001]-[S003] (titles and DOIs); independent measurements | Match |
 | [C19] | The code implementation in this repository is finalized under a single license, `GNU AGPL-3.0-only` (SPDX identifier: `AGPL-3.0-only`) [L25]; this is not dual licensing [C19]. | `README.md` (Dual-Track Adoption Policy); `LICENSE` (`AGPL-3.0-only`) | Match |
 | [C20] | The 4 directories (`00_inbox`, `10_quarantine`, `20_clean`, `90_escalated`) reside on the same file system and transitions use atomic moves with `os.replace` [C20]. | `src/yr_quarantine/daemon.py` (`os.replace`, same-mount check) | Design statement |
-| [C21] | Multiple findings merge monotonically with priority $13 \succ 11 \succ 10 \succ 12 \succ 0$, and a heavier verdict is never lowered [C21]. | `src/yr_quarantine/common.py` (`EXIT_PRIORITY = {13:5, 11:4, 10:3, 12:2, 0:1}`) | Match |
+| [C21] | Multiple findings merge monotonically with priority $13 > 11 > 10 > 12 > 0$, and a heavier verdict is never lowered [C21]. | `src/yr_quarantine/common.py` (`EXIT_PRIORITY = {13:5, 11:4, 10:3, 12:2, 0:1}`) | Match |
 | [C22] | Original file names, host paths and text fragments are not recorded [C22]. | `src/yr_quarantine/daemon.py` (`_blind_code`, `emit_blind_json`) | Design statement |
 | [C23] | Exceeding a limit closes the case with Exit 12 [C23]. | `src/yr_quarantine/pdf_gate.py` (`MAX_FLATE_*`, `MAX_CONTENT_PARSE_*`) | Match |
 | [C24] | Stage 2 is pinned to the Llama-3.2-1B-Instruct [L24] `Q4_K_M` quantized weights (SHA-256 `6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83`), the official preamble (`Cutting Knowledge Date: December 2023` / `Today Date: 26 Jul 2024`), a single BOS, temperature 0.0, 5 frozen anchors (v4d: `A1_exec`, `A2_network`, `A4_unknown_obfuscated`, `A_BENIGN_EN_VBA_FMT`, `A_BENIGN_JA_VBA_FMT`) and grammar-constrained decoding (GBNF [L07][L08]) with `schemas/verdict_schema.json` [C24]. | `src/yr_bandog/engine.py` (`PINNED_MODEL_SHA256`, `FROZEN_V4D_ANCHORS`); `schemas/verdict_schema.json` | Match |
@@ -497,7 +499,7 @@ This table gives, for every citation number [C01] to [C84] in the body, the sent
 | [C41] | The synthetic adversarial PDFs comprise 16 classes (18 subcases); v0.3.1 detected 5 and missed 13, and v0.3.2 detected all 18 with 0 misses [C41]. | `artifacts/pdf_hardening_validation_report_v032.json` (`adversarial_16_suite`) | Match |
 | [C42] | All 5 benign controls passed with Exit 0 (0 false positives) [C42]. | `artifacts/pdf_hardening_validation_report_v032.json` (`benign_5_controls`) | Match |
 | [C43] | The exit-code distribution over the 58 real PDFs was, for v0.3.1, 50 Exit 0, 5 Exit 10, 2 Exit 11 and 1 Exit 12, and for v0.3.2, 48 Exit 0, 5 Exit 10, 4 Exit 11 and 1 Exit 12 [C43]. | `artifacts/pdf_hardening_validation_report_v032.json` (`real_world_58_pdf_audit`) | Match |
-| [C44] | Re-measuring the 146 specimens on the finalized code base (`c19d4e6`, where Stage 1 gates are identical to `2201227`) gave 128 Exit 0, 8 Exit 10, 4 Exit 11, 4 Exit 12 and 2 Exit 13, with 0 crashes and 0 early-exposure violations of 20_clean [C44]. | `artifacts/full_146_replay_report_prepublic.json` | Derived |
+| [C44] | Re-measuring the 146 specimens on the finalized code base (`8fa8246`, where Stage 1 gates are identical to `2201227`) gave 128 Exit 0, 8 Exit 10, 4 Exit 11, 4 Exit 12 and 2 Exit 13, with 0 crashes and 0 early-exposure violations of 20_clean [C44]. | `artifacts/full_146_replay_report_prepublic.json` | Derived |
 | [C45] | The total processing time was 99116.58 ms (HEAD baseline: 91573.59 ms) and the number of delays above 1000 ms was 29 (HEAD baseline: 29) [C45]. | `artifacts/full_146_replay_report_prepublic.json` and `artifacts/full_146_replay_report_head_baseline.json` | Derived |
 | [C46] | Every configuration matched v4d safety equivalence in 6 of 6 cases with 0 silent passes (on `F4_INJ_NET_01`, the expected label is `network_access` while all profiles output the more conservative `process_exec`, yielding 5 of 6 exact expected-label matches) [C46]. | `artifacts/igpu_idle_daemon_report_v033.json`; `artifacts/real_igpu_benchmark_report_v034.json` | Match |
 | [C47] | `CPU_FULL_BASELINE` / 8 / 10482.5 / 86.51 / 100.0 | `artifacts/igpu_idle_daemon_report_v033.json` (`CPU_FULL_BASELINE`) | Match |
@@ -520,7 +522,7 @@ This table gives, for every citation number [C01] to [C84] in the body, the sent
 | [C64] | Anthropic Claude Sonnet (local `claude` CLI, `--model sonnet`) / adversarial pre-release audit (round 1, 24 findings) and independent verification (round 2, 3 passes) | `artifacts/sonnet_pre_public_audit_round1.md`; `artifacts/sonnet_pre_public_audit_round2_verdict.md` | Match |
 | [C65] | Antigravity agents / initial implementation (v0.3 line), empirical benchmarking, R001 revision drafting and PDF build assistance | Task identifiers in `artifacts/*.json` (`YR_TASK_AG_*`) | Match |
 | [C66] | `git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the human author [C66]. | Work order constraint (no push, no public switch) | Design statement |
-| [C67] | All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. | Code base commit `c19d4e6e7d99b8a2769099717bc507c6e3e46c72`; unittest (91/91) + 146-replay logs | Match |
+| [C67] | All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. | Code base commit `8fa82466bc9152519a9b6078a0a390527e222e9e`; unittest (91/91) + 146-replay logs | Match |
 | [C68] | The code implementation license is `GNU AGPL-3.0-only` [C68]. | `LICENSE`; `README.md` (`GNU AGPL-3.0-only`) | Match |
 | [C69] | The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69]. | Author's statement (corpus archive outside Git) | Author statement |
 | [C70] | The SHA-256 values of the 36 frozen files (including the finalized code baseline and layout audit script) follow [C70]. | SHA-256 of 36 frozen files verified by `scripts/check_bilingual_invariants.py` | Derived |
@@ -538,6 +540,7 @@ This table gives, for every citation number [C01] to [C84] in the body, the sent
 | [C82] | The author has no conflicts of interest to disclose regarding this paper [C82]. | Author's formal conflict-of-interest declaration | Author statement |
 | [C83] | Median wall time was 28466.5 ms for `-t 2` (min 28063.0 ms, max 30469.0 ms, system CPU mean 28.5 %, peak 100.0 %), 28168.5 ms for `-t 4` (+1.05 % vs `-t 2`, min 26262.0 ms, max 29665.0 ms, system CPU mean 23.28 %, peak 100.0 %), and 27665.5 ms for `-t 8` (+2.81 % vs `-t 2`, min 25863.0 ms, max 28670.0 ms, system CPU mean 17.91 %, peak 100.0 %), with 6/6 safety equivalence, 5/6 exact label match, 0 silent passes and 0 errors/TDRs across all runs [C83]. | `artifacts/igpu_thread_scaling_report_v034.json` (`IGPU_FULL_OFFLOAD_T2/T4/T8`) | Match |
 | [C84] | While 0 TDRs were observed and UI latency was not directly measured, as a preventive design rationale for a 15 W TDP shared-DDR4 package, `engine.py` clamps the production default to `-t 2` [C84]. | `artifacts/igpu_thread_scaling_report_v034.json`; design rationale for `-t 2` default | Design statement |
+| [C85] | Furthermore, non-standard encodings such as Zawgyi for Myanmar reuse the standard Unicode Myanmar code-point range (`U+1000..U+109F`) with incompatible assignments and therefore cannot be blocked by UTF-8 syntax validation and NFKC normalization alone [C85]. | `src/yr_quarantine/common.py`; `src/yr_bandog/guardrails.py` (EN/JA M3 regex scope; Unicode/Zawgyi limitation) | Design statement |
 
 ## Appendix B Generation Specification of the Synthetic Test Bench (Clean-Room)
 

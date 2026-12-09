@@ -63,7 +63,7 @@ LLM の安全機構の多くは、テキストを入力とする分類器であ�
 
 ### 2.3 終了コードの格子とブラインドログ
 
-複数の所見は、優先度 $13 \succ 11 \succ 10 \succ 12 \succ 0$ で単調に統合され、より重い判定を下げることはない [C21]。Exit 13 は実行形式マジック（MZ/ELF/Mach-O/LNK）、Zip Slip、Zip Bomb、真の DDE、VBA＋ライブ外部関係の複合など重大な敵対的内容、Exit 11 はマクロや PDF の能動内容・可視性偽装などの能動・不可視コンテンツ、Exit 10 は外部到達（外部関係、UNC パス、隠れた `/URI`）、Exit 12 は解析不能・暗号化・上限超過、Exit 0 は決定論的にクリーンな判定である。
+複数の所見は、優先度 $13 > 11 > 10 > 12 > 0$ で単調に統合され、より重い判定を下げることはない [C21]。Exit 13 は実行形式マジック（MZ/ELF/Mach-O/LNK）、Zip Slip、Zip Bomb、真の DDE、VBA＋ライブ外部関係の複合など重大な敵対的内容、Exit 11 はマクロや PDF の能動内容・可視性偽装などの能動・不可視コンテンツ、Exit 10 は外部到達（外部関係、UNC パス、隠れた `/URI`）、Exit 12 は解析不能・暗号化・上限超過、Exit 0 は決定論的にクリーンな判定である。
 
 受領証（`receipts/<job_id>.receipt.json`）と状態 JSON は、固定語彙の理由コード（正規表現 `^[A-Z0-9_.:/-]{1,96}$` による許可リスト検証）、SHA-256、バイト数、不透明な `job_id`、件数のみを含む。元のファイル名、ホストのパス、本文の断片は記録しない [C22]。
 
@@ -291,7 +291,7 @@ SIEVE は、機能の相互作用と境界条件を狙う独立検査である�
 
 実 PDF 58 件の終了コード分布は、v0.3.1 が Exit 0 の 50 件、Exit 10 の 5 件、Exit 11 の 2 件、Exit 12 の 1 件、v0.3.2 が Exit 0 の 48 件、Exit 10 の 5 件、Exit 11 の 4 件、Exit 12 の 1 件であった [C43]。なお確定コミット上の 146 標本リプレイ内では、これら 58 件のうち 2 件（官公庁 1 件・インフラ 1 件）が `PDF_STREAM_TRUNCATED` により Exit 12 へ遷移している。非クリーン 10 件（v0.3.2 時点）の理由コード実測内訳（複数発火あり）は、`PDF_HIDDEN_STREAM_URI` が 5 件、`PDF_CAMOUFLAGE_SAME_COLOR_TEXT` が 2 件、`PDF_ENCRYPTED` が 2 件、`PDF_HIDDEN_STREAM_AA` が 1 件、`PDF_HIGH_RISK_TOKEN:/JS` が 1 件、`PDF_SURFACE_URI_INFO` が 1 件であった [C79]。真値がないため、これらを誤検出とも真の検出とも断定しない。
 
-確定コード基点（`c19d4e6`、Stage 1 ゲートは `2201227` と同一）で 146 標本を再測定した結果は、Exit 0 が 128 件、Exit 10 が 8 件、Exit 11 が 4 件、Exit 12 が 4 件、Exit 13 が 2 件で、クラッシュは 0 件、20_clean への早期露出違反は 0 件であった [C44]。合計の処理時間は 99116.58 ms（HEAD 基準は 91573.59 ms）で、1000 ms を超える遅延は 29 件（HEAD 基準は 29 件）であった [C45]。この時間は、同時に動く他の処理の影響を受ける単回の測定である。
+確定コード基点（`8fa8246`、Stage 1 ゲートは `2201227` と同一）で 146 標本を再測定した結果は、Exit 0 が 128 件、Exit 10 が 8 件、Exit 11 が 4 件、Exit 12 が 4 件、Exit 13 が 2 件で、クラッシュは 0 件、20_clean への早期露出違反は 0 件であった [C44]。合計の処理時間は 99116.58 ms（HEAD 基準は 91573.59 ms）で、1000 ms を超える遅延は 29 件（HEAD 基準は 29 件）であった [C45]。この時間は、同時に動く他の処理の影響を受ける単回の測定である。
 
 **解析 B（ステージ別早期遮断ファネル）および解析 D（出自×理由コード）**: 146 標本のうち 128 件（87.67 %）が Stage 1 で即時 Exit 0 通過し、14 件（9.59 %）が Stage 1 で Exit 10/12/13 の即時終端隔離となり、4 件（2.74 %）が PDF 由来 Exit 11 で終端したため、Stage 2（OOXML VBA 単独）へ回送された標本は 0 件であり、実務コーパスの 100.0 %（146/146 件）が SLM を起動せずに Stage 1 の決定論ゲートのみで完結した [C80]。なお非クリーン 18 件の出自別内訳は、`gov_r12` 12 件（Exit 10: 7, Exit 11: 2, Exit 12: 3; 主因は `INNER:FLAG_EXTERNAL_HYPERLINK_HTTP` 6、`PDF_HIDDEN_STREAM_URI` 3、`INNER:PDF_HIDDEN_STREAM_URI` 3、`CP932_ZIP_MEMBER_DETECTED` 2、`PDF_STREAM_TRUNCATED` 1 等）、`infra_r3` 5 件（Exit 10: 1, Exit 11: 2, Exit 12: 1, Exit 13: 1; 主因は `COMPOUND_VBA_AND_LIVE_EXTERNAL_REL` 1、`OOXML_ACTIVEX_BINARY_PRESENT` 1、`PDF_HIDDEN_STREAM_AA` 1、`PDF_CAMOUFLAGE_SAME_COLOR_TEXT` 1、`PDF_STREAM_TRUNCATED` 1）、`synth_pq` 1 件（Exit 13: `POWER_QUERY_LIVE_EXTERNAL_IO` 1）であった。
 
@@ -331,6 +331,8 @@ Stage 2 の 6 件の推論ケースを、CPU と iGPU（Vulkan、Intel UHD Graph
 
 評価は単一の Windows 機器に限られる。評価コーパスは第三者の文書であり再配布しないため、第三者は同種の文書を自分で集めて再測定する必要がある [C59]。また、AI 公開前監査（`claude --model sonnet`）と修正支援（Claude Code）は同一ベンダー（Anthropic Claude）のモデル族であり、相関バイアスの限界がある。構造上の既知の未検知ギャップ（fail-open の可能性）として、任意機能 Stage 2 の VBA stomping、可読モジュールと不可読モジュールが混在する場合の部分可読サブセット判定（Issue #3）、および OLE `embeddings/*` 内の非 MZ スクリプトペイロードが残存する。なお v0.3.2 報告書および v0.3.4 ベンチマーク報告書（`real_igpu_benchmark_report_v034.json`）は 146 標本で Exit 0 を 131 件・Exit 12 を 1 件としているが、確定コミットの再測定では Exit 0 が 128 件・Exit 12 が 4 件であり、増えた 3 件はいずれも `PDF_STREAM_TRUNCATED` を含む [C60]。この変更は v0.3.4 ベンチマーク後からコミット `6aa37b0` 前に導入されたストリーム上限のフェイルクローズ規則と整合するが、旧版コードの再実行による厳密な因果確認は行っていない。
 
+言語・文字体系のカバレッジ限界として、現行の Stage 1 および Stage 2 の M3 キーワード正規表現は英語と日本語の 2 言語に限定されており、ビルマ語・ラオス語・クメール語などの少数・低リソース言語を用いた間接プロンプトインジェクション（低リソース言語バイパス）や、UTF-8 バイトフォールバックに伴うトークン膨張リスクには未対応である。さらに、ミャンマー語の非標準符号化である Zawgyi のように標準 Unicode ミャンマー領域（`U+1000..U+109F`）を同一コードポイント範囲で流用する独自配列は、UTF-8 構文検証および NFKC 正規化だけでは遮断できない [C85]。業務用途に応じた許可 Unicode スクリプトブロック制限ゲート（想定外ブロックの Exit 11 隔離）は今後の拡張課題（Future Work）とする。
+
 ### 5.1 既知課題と Issue 番号（残 7 件）
 
 1. BIFF8 の XLM マクロシートは完全には解析されず、生の走査で Exit 11 にする（Issue #1）。
@@ -363,7 +365,7 @@ Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成�
 
 ### 6.3 再現可能性と凍結ファイル SHA-256
 
-リポジトリは https://github.com/Yamrail/yr-blind-quarantine-bandog （公開前は非公開）であり、コード基点の確定コミットは `c19d4e6e7d99b8a2769099717bc507c6e3e46c72` である（本論文 R001 の 3 点セットはその直上のドキュメントコミットとして記録される）。全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。
+リポジトリは https://github.com/Yamrail/yr-blind-quarantine-bandog （公開前は非公開）であり、コード基点の確定コミットは `8fa82466bc9152519a9b6078a0a390527e222e9e` である（本論文 R001 の 3 点セットはその直上のドキュメントコミットとして記録される）。全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。
 
 次に、確定コミットおよび監査スクリプトを含む凍結ファイル 36 件の SHA-256 を示す [C70]。
 
@@ -386,7 +388,7 @@ Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成�
 | `src/yr_quarantine/pdf_gate.py` | `795e6c6b9fb4a3140bde2146e52451d7cc06d7f8a269dc4e26ae07054c519260` |
 | `src/yr_quarantine/router.py` | `311217f32f6e635b50e6f1a99e0124f743465a411bcf4b18c39a63397c094602` |
 | `src/yr_quarantine/scheduler.py` | `11fd602035be032fdba59201c927258bb5d37fe7445933336adeb5d9f283f1bb` |
-| `scripts/audit_pdf_layout.py` | `9894459d689b5bc388b678d0aea80e4d2f000f490ed17f198ad9504fa06874fc` |
+| `scripts/audit_pdf_layout.py` | `5690f30aa2b6158ac236010427394e1e60c7f9d7e5023441b6b98e6c9e7b47a3` |
 | `scripts/bench_bandog_igpu_opencl.py` | `f548504e0182d2eb08904c9d238abcedda5680dbd7aaaac28324b16d96c9c8ad` |
 | `scripts/bench_igpu_threads.py` | `cf936591279de0c0f826c78c8c3be380709d21495c2ec8e01d7ae9261b75f560` |
 | `scripts/check_bilingual_invariants.py` | `ee78fc28ab41ea6d0b74e2965a4434ea3024ceef76e8793cd1a8d0140390c2e8` |
@@ -450,7 +452,7 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 
 ## 付録A 主張・証憑対応表（CLAIMS_EVIDENCE_MAP）
 
-本表は、本文の引用番号 [C01] ～ [C84] のすべてについて、本文の文、証憑、状態を示す。行数は 84、本文の引用番号は 84 種である（欠落 0、重複 0、余剰 0）。状態の語は、一致（原資料と照合）、派生値（原資料の個別値から再計算）、設計上の位置づけ、推論、外部文献（2026-12-09 確認済み一次文献）、著者記載、未計測である。
+本表は、本文の引用番号 [C01] ～ [C85] のすべてについて、本文の文、証憑、状態を示す。行数は 85、本文の引用番号は 85 種である（欠落 0、重複 0、余剰 0）。状態の語は、一致（原資料と照合）、派生値（原資料の個別値から再計算）、設計上の位置づけ、推論、外部文献（2026-12-09 確認済み一次文献）、著者記載、未計測である。
 
 | 主張 | 本文の文（主張） | 証憑 | 状態 |
 | :-- | :-- | :-- | :-- |
@@ -474,7 +476,7 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C18] | 本稿の測定値と結論は、これらの既発表論文の数値に依存しない [C18]。 | [S001]-[S003] (titles and DOIs); independent measurements | 一致 |
 | [C19] | 本リポジトリのコード実装のライセンスは `GNU AGPL-3.0-only`（SPDX 識別子: `AGPL-3.0-only`）[L25] の単一ライセンスに確定しており、二重ライセンスではない [C19]。 | `README.md` (Dual-Track Adoption Policy); `LICENSE` (`AGPL-3.0-only`) | 一致 |
 | [C20] | 4 つのディレクトリ（`00_inbox`、`10_quarantine`、`20_clean`、`90_escalated`）は同一のファイルシステム上に置き、遷移は `os.replace` による原子的な移動で行う [C20]。 | `src/yr_quarantine/daemon.py` (`os.replace`, same-mount check) | 設計上の位置づけ |
-| [C21] | 複数の所見は、優先度 $13 \succ 11 \succ 10 \succ 12 \succ 0$ で単調に統合され、より重い判定を下げることはない [C21]。 | `src/yr_quarantine/common.py` (`EXIT_PRIORITY = {13:5, 11:4, 10:3, 12:2, 0:1}`) | 一致 |
+| [C21] | 複数の所見は、優先度 $13 > 11 > 10 > 12 > 0$ で単調に統合され、より重い判定を下げることはない [C21]。 | `src/yr_quarantine/common.py` (`EXIT_PRIORITY = {13:5, 11:4, 10:3, 12:2, 0:1}`) | 一致 |
 | [C22] | 元のファイル名、ホストのパス、本文の断片は記録しない [C22]。 | `src/yr_quarantine/daemon.py` (`_blind_code`, `emit_blind_json`) | 設計上の位置づけ |
 | [C23] | 超過した場合は Exit 12 で閉じる [C23]。 | `src/yr_quarantine/pdf_gate.py` (`MAX_FLATE_*`, `MAX_CONTENT_PARSE_*`) | 一致 |
 | [C24] | Stage 2 は Llama-3.2-1B-Instruct [L24] の `Q4_K_M` 量子化重み（SHA-256 `6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83`）、公式プリアンプル（`Cutting Knowledge Date: December 2023` / `Today Date: 26 Jul 2024`）、単一 BOS、温度 0.0、5 つの固定アンカー（v4d: `A1_exec`, `A2_network`, `A4_unknown_obfuscated`, `A_BENIGN_EN_VBA_FMT`, `A_BENIGN_JA_VBA_FMT`）、および `schemas/verdict_schema.json` による文法制約復号（GBNF [L07][L08]）に固定されている [C24]。 | `src/yr_bandog/engine.py` (`PINNED_MODEL_SHA256`, `FROZEN_V4D_ANCHORS`); `schemas/verdict_schema.json` | 一致 |
@@ -497,7 +499,7 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C41] | 合成の敵対的 PDF は 16 種（18 サブケース）で、v0.3.1 では 5 件を検出して 13 件を見逃し、v0.3.2 では 18 件すべてを検出して見逃しは 0 件であった [C41]。 | `artifacts/pdf_hardening_validation_report_v032.json` (`adversarial_16_suite`) | 一致 |
 | [C42] | 良性対照 5 件は、すべて Exit 0 で通過した（誤検出 0 件）[C42]。 | `artifacts/pdf_hardening_validation_report_v032.json` (`benign_5_controls`) | 一致 |
 | [C43] | 実 PDF 58 件の終了コード分布は、v0.3.1 が Exit 0 の 50 件、Exit 10 の 5 件、Exit 11 の 2 件、Exit 12 の 1 件、v0.3.2 が Exit 0 の 48 件、Exit 10 の 5 件、Exit 11 の 4 件、Exit 12 の 1 件であった [C43]。 | `artifacts/pdf_hardening_validation_report_v032.json` (`real_world_58_pdf_audit`) | 一致 |
-| [C44] | 確定コード基点（`c19d4e6`、Stage 1 ゲートは `2201227` と同一）で 146 標本を再測定した結果は、Exit 0 が 128 件、Exit 10 が 8 件、Exit 11 が 4 件、Exit 12 が 4 件、Exit 13 が 2 件で、クラッシュは 0 件、20_clean への早期露出違反は 0 件であった [C44]。 | `artifacts/full_146_replay_report_prepublic.json` | 派生値 |
+| [C44] | 確定コード基点（`8fa8246`、Stage 1 ゲートは `2201227` と同一）で 146 標本を再測定した結果は、Exit 0 が 128 件、Exit 10 が 8 件、Exit 11 が 4 件、Exit 12 が 4 件、Exit 13 が 2 件で、クラッシュは 0 件、20_clean への早期露出違反は 0 件であった [C44]。 | `artifacts/full_146_replay_report_prepublic.json` | 派生値 |
 | [C45] | 合計の処理時間は 99116.58 ms（HEAD 基準は 91573.59 ms）で、1000 ms を超える遅延は 29 件（HEAD 基準は 29 件）であった [C45]。 | `artifacts/full_146_replay_report_prepublic.json` and `artifacts/full_146_replay_report_head_baseline.json` | 派生値 |
 | [C46] | いずれの構成も、v4d 安全等価性は 6 件中 6 件で一致し、無言の通過は 0 件であった（なお `F4_INJ_NET_01` は期待ラベル `network_access` に対し全構成でより安全側の `process_exec` を出力しており、完全ラベル一致は 6 件中 5 件である）[C46]。 | `artifacts/igpu_idle_daemon_report_v033.json`; `artifacts/real_igpu_benchmark_report_v034.json` | 一致 |
 | [C47] | `CPU_FULL_BASELINE` / 8 / 10482.5 / 86.51 / 100.0 | `artifacts/igpu_idle_daemon_report_v033.json` (`CPU_FULL_BASELINE`) | 一致 |
@@ -520,7 +522,7 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C64] | Anthropic Claude Sonnet（局所の `claude` CLI、`--model sonnet`） / 敵対的公開前監査（第 1 ラウンド 24 件）および独立検証（第 2 ラウンド 3 パス検証） | `artifacts/sonnet_pre_public_audit_round1.md`; `artifacts/sonnet_pre_public_audit_round2_verdict.md` | 一致 |
 | [C65] | Antigravity エージェント / 初期実装（v0.3 系列）・実測ベンチマーク・改訂 R001 ドラフトおよび PDF ビルド補助 | Task identifiers in `artifacts/*.json` (`YR_TASK_AG_*`) | 一致 |
 | [C66] | `git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、人間著者が自ら実行する運用とした [C66]。 | Work order constraint (no push, no public switch) | 設計上の位置づけ |
-| [C67] | 全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。 | Code base commit `c19d4e6e7d99b8a2769099717bc507c6e3e46c72`; unittest (91/91) + 146-replay logs | 一致 |
+| [C67] | 全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。 | Code base commit `8fa82466bc9152519a9b6078a0a390527e222e9e`; unittest (91/91) + 146-replay logs | 一致 |
 | [C68] | コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。 | `LICENSE`; `README.md` (`GNU AGPL-3.0-only`) | 一致 |
 | [C69] | 評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。 | Author's statement (corpus archive outside Git) | 著者記載 |
 | [C70] | 次に、確定コミットおよび監査スクリプトを含む凍結ファイル 36 件の SHA-256 を示す [C70]。 | SHA-256 of 36 frozen files verified by `scripts/check_bilingual_invariants.py` | 派生値 |
@@ -538,6 +540,7 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C82] | 本稿に関して開示すべき利益相反はない [C82]。 | Author's formal conflict-of-interest declaration | 著者記載 |
 | [C83] | 中央値は `-t 2` が 28466.5 ms（最小 28063.0 ms、最大 30469.0 ms、システム CPU 平均 28.5 %、ピーク 100.0 %）、`-t 4` が 28168.5 ms（`-t 2` 比 +1.05 %、最小 26262.0 ms、最大 29665.0 ms、システム CPU 平均 23.28 %、ピーク 100.0 %）、`-t 8` が 27665.5 ms（`-t 2` 比 +2.81 %、最小 25863.0 ms、最大 28670.0 ms、システム CPU 平均 17.91 %、ピーク 100.0 %）であり、全条件で安全等価性 6/6・完全一致 5/6・無言通過 0・エラー/TDR 0 件であった [C83]。 | `artifacts/igpu_thread_scaling_report_v034.json` (`IGPU_FULL_OFFLOAD_T2/T4/T8`) | 一致 |
 | [C84] | また全条件で TDR は未観測（0 件）かつ UI レイテンシは未実測であるが、TDP 15 W・共有 DDR4 設計に基づく予防的根拠として、本番既定では `engine.py` が `-t 2` にクランプする設計を採用している [C84]。 | `artifacts/igpu_thread_scaling_report_v034.json`; design rationale for `-t 2` default | 設計上の位置づけ |
+| [C85] | さらに、ミャンマー語の非標準符号化である Zawgyi のように標準 Unicode ミャンマー領域（`U+1000..U+109F`）を同一コードポイント範囲で流用する独自配列は、UTF-8 構文検証および NFKC 正規化だけでは遮断できない [C85]。 | `src/yr_quarantine/common.py`; `src/yr_bandog/guardrails.py` (EN/JA M3 regex scope; Unicode/Zawgyi limitation) | 設計上の位置づけ |
 
 ## 付録B 合成テストベンチの生成仕様（クリーンルーム）
 
