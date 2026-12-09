@@ -13,13 +13,16 @@ Directories (must reside on same filesystem for atomic os.replace):
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
+import re
 import secrets
 import signal
 import stat
 import threading
 import time
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -31,16 +34,177 @@ from .scheduler import IdlePolicy, SystemActivityMonitor
 BENIGN_STAGE2_LABELS = frozenset({"formatting_only", "data_transform"})
 TRANSIENT_INBOX_SUFFIXES = frozenset({".crdownload", ".part", ".tmp"})
 MAX_STAGE2_CODE_CHARS = 65536
+# F-06: a transient-looking name is only honoured for a bounded time, then the entry is inspected normally.
+TRANSIENT_SKIP_TTL_SEC = 24 * 3600
+# F-09: bounded Stage 2 backlog; overflow is escalated (fail-closed), never silently queued.
+MAX_STAGE2_PENDING = 256
+# Round 2 H-1: Stage 2 may only ever judge a file whose ONLY Stage 1 escalation reason is an OOXML VBA project.
+# Anything else that caused Exit 11 (PDF JavaScript, DDE, XLM, external links, ...) stays escalated.
+STAGE2_ELIGIBLE_FAMILIES = frozenset({"OOXML_EXCEL", "OOXML_WORD", "OOXML_POWERPOINT"})
+STAGE2_ELIGIBLE_FLAGS = frozenset({"OOXML_VBA_PROJECT_PRESENT"})
+
+
+def _stage2_eligible(family: Any, flags: Any) -> bool:
+    try:
+        fl = set(str(f) for f in (flags or []))
+    except TypeError:
+        return False
+    return str(family) in STAGE2_ELIGIBLE_FAMILIES and bool(fl) and fl <= STAGE2_ELIGIBLE_FLAGS
+# F-02: CLI default write-stability window (library default stays 0.0 for deterministic unit tests).
+DEFAULT_STABILITY_WAIT_SEC = 1.0
+# F-10: job ids are daemon-generated; anything else read from a sidecar is hostile.
+JOB_ID_RE = re.compile(r"^job_\d{8}T\d{6}Z_[0-9a-f]{12}$")
+# F-11: receipts may only carry fixed-vocabulary codes from the classifier.
+_BLIND_CODE_RE = re.compile(r"[A-Za-z0-9_:.\-]{1,64}")
+
+
+def _blind_codes(values: Any) -> List[str]:
+    """F-11: allow-list classifier-supplied strings before they reach a receipt."""
+    out: List[str] = []
+    for v in list(values or []):
+        sv = str(v)
+        out.append(sv if _BLIND_CODE_RE.fullmatch(sv) else "REDACTED_NONCONFORMING_CODE")
+    return out
+
+
+def _blind_float(value: Any) -> Optional[float]:
+    try:
+        f = float(value)
+    except (TypeError, ValueError):
+        return None
+    return round(f, 3) if f == f and abs(f) < 1e9 else None
+
+
+def _blind_code(value: Any) -> Optional[str]:
+    if value is None:
+        return None
+    sv = str(value)
+    return sv if _BLIND_CODE_RE.fullmatch(sv) else "REDACTED_NONCONFORMING_CODE"
+
+
+def _write_text_atomic(path: Path, text: str) -> None:
+    """F-18: sidecars are written temp + os.replace so a crash never leaves a truncated file."""
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("w", encoding="utf-8") as f:
+        f.write(text)
+        f.flush()
+        try:
+            os.fsync(f.fileno())
+        except OSError:
+            pass
+    os.replace(tmp, path)
+
+
+def _ovba_decompress(buf: bytes, start: int = 0) -> Optional[bytes]:
+    """MS-OVBA 2.4.1 CompressedContainer decompression (bounded; returns None when malformed)."""
+    if start >= len(buf) or buf[start] != 0x01:
+        return None
+    out = bytearray()
+    pos = start + 1
+    while pos + 2 <= len(buf):
+        hdr = int.from_bytes(buf[pos:pos + 2], "little")
+        if ((hdr >> 12) & 0x7) != 0b011:
+            if out:
+                break  # trailing bytes after at least one valid chunk
+            return None
+        size = (hdr & 0x0FFF) + 3
+        compressed = bool(hdr & 0x8000)
+        end = min(len(buf), pos + size)
+        pos += 2
+        if not compressed:
+            out += buf[pos:pos + 4096]
+            pos = end
+        else:
+            chunk_start = len(out)
+            while pos < end:
+                flag = buf[pos]
+                pos += 1
+                for bit in range(8):
+                    if pos >= end:
+                        break
+                    if not (flag >> bit) & 1:
+                        out.append(buf[pos])
+                        pos += 1
+                    else:
+                        if pos + 2 > end:
+                            return None
+                        tok = int.from_bytes(buf[pos:pos + 2], "little")
+                        pos += 2
+                        diff = len(out) - chunk_start
+                        bit_count = max((diff - 1).bit_length(), 4)
+                        len_mask = 0xFFFF >> bit_count
+                        length = (tok & len_mask) + 3
+                        offset = (tok >> (16 - bit_count)) + 1
+                        if offset > len(out) - chunk_start or length > 4096:
+                            return None
+                        for _ in range(length):
+                            out.append(out[-offset])
+        if len(out) > 4 * MAX_STAGE2_CODE_CHARS:
+            break
+    return bytes(out)
+
+
+_VBA_HINT_RE = re.compile(r"\b(Sub|Function|Dim|End|Attribute|Shell|CreateObject)\b")
+
+
+def default_vba_code_extractor(raw: bytes, _meta: Dict[str, Any]) -> Optional[str]:
+    """
+    Best-effort, NON-EXECUTING VBA source recovery for Stage 2 (F-05).
+    Scans ZIP-contained vbaProject.bin members for MS-OVBA compressed containers and returns the
+    decompressed text when it looks like VBA. Returns None (=> stays Exit 11 / escalated) otherwise.
+    This is a heuristic scan, not a full CFB/dir-stream parser (tracked as a Known Issue).
+    """
+    try:
+        zf = zipfile.ZipFile(io.BytesIO(raw))
+    except Exception:
+        return None
+    pieces: List[str] = []
+    with zf:
+        infos = zf.infolist()
+        if len(infos) > 4096:
+            return None  # cannot enumerate every member -> unknown content -> stay escalated
+        for info in infos:
+            if not info.filename.lower().endswith("vbaproject.bin"):
+                continue
+            if info.file_size > 8 * 1024 * 1024:
+                return None  # oversized VBA member is never silently skipped
+            blob = zf.read(info)
+            i = blob.find(b"\x01")
+            scanned = 0
+            found_here = False
+            while i != -1:
+                scanned += 1
+                if scanned > 4096:
+                    return None  # scan budget exhausted (padding) -> coverage unknown -> stay escalated
+                dec = _ovba_decompress(blob, i)
+                if dec and len(dec) >= 8:
+                    txt = dec.decode("latin-1")
+                    printable = sum(1 for c in txt if c.isprintable() or c in "\r\n\t")
+                    if printable / len(txt) >= 0.95 and _VBA_HINT_RE.search(txt):
+                        pieces.append(txt)
+                        found_here = True
+                i = blob.find(b"\x01", i + 1)
+            if not found_here:
+                return None  # a VBA project member we could not read -> unknown content
+    if not pieces:
+        return None
+    joined = "\n".join(pieces)
+    if len(joined) > MAX_STAGE2_CODE_CHARS:
+        return None  # never classify a silently truncated prefix
+    return joined
 
 
 def _is_transient_inbox_entry(p: Path) -> bool:
     """SIEVE_INT_01 / SIEVE_EDGE_01: skip browser partial downloads & Office lock files."""
     name = p.name
-    if name.startswith("~$"):
+    if not (name.startswith("~$") or p.suffix.lower() in TRANSIENT_INBOX_SUFFIXES):
+        return False
+    # F-06: skip only while the entry is fresh; stale "transient" names are inspected like any other file.
+    try:
+        age = time.time() - os.lstat(p).st_mtime
+    except OSError:
         return True
-    if p.suffix.lower() in TRANSIENT_INBOX_SUFFIXES:
-        return True
-    return False
+    return 0.0 <= age < TRANSIENT_SKIP_TTL_SEC
 
 
 def _unique_dest_path(box_dir: Path, job_id: str) -> Path:
@@ -79,6 +243,7 @@ class FourBoxBlindDaemon:
         code_extractor: Optional[Callable[[bytes, Dict[str, Any]], Optional[str]]] = None,
         max_preempt_retries: int = 5,
         stability_wait_sec: float = 0.0,
+        readonly: bool = False,
     ) -> None:
         self.root_dir = root_dir.resolve()
         self.inbox_dir = self.root_dir / "00_inbox"
@@ -106,6 +271,10 @@ class FourBoxBlindDaemon:
         ]
         if self.enable_stage2_queue:
             base_dirs.append(self.stage2_pending_dir)
+
+        self.readonly = bool(readonly)
+        if self.readonly:
+            return  # --status: never create directories or touch the filesystem state
 
         for d in base_dirs:
             d.mkdir(parents=True, exist_ok=True)
@@ -180,7 +349,21 @@ class FourBoxBlindDaemon:
 
         # Step 2: Non-executing blind inspection inside quarantine (H1 fix: fail-closed on any exception)
         try:
+            claimed = os.lstat(q_path)
+            if stat.S_ISLNK(claimed.st_mode) or not stat.S_ISREG(claimed.st_mode):
+                raise RuntimeError("CLAIMED_ENTRY_NOT_REGULAR")  # swapped for a link after lstat; never follow it
             raw_bytes = q_path.read_bytes()
+            # F-01: replace the (possibly still writer-held) inode with a daemon-owned snapshot of
+            # exactly the bytes being classified, so what is released is what was verified.
+            snap = q_path.with_name(q_path.name + ".snap")
+            with snap.open("wb") as sf:
+                sf.write(raw_bytes)
+                sf.flush()
+                try:
+                    os.fsync(sf.fileno())
+                except OSError:
+                    pass
+            os.replace(snap, q_path)
             verdict = route_bytes(raw_bytes, declared_extension=declared_ext)
             exit_code = int(verdict["exit_code"])
         except Exception as exc:
@@ -199,12 +382,22 @@ class FourBoxBlindDaemon:
             }
 
         # Step 3: Lane 1 routing vs Lane 2 idle-queue staging
+        stage2_candidate = False
         if (
             exit_code == 11
             and self.enable_stage2_queue
             and self.code_extractor is not None
-            and self.code_extractor(raw_bytes, verdict) is not None
+            and _stage2_eligible(verdict.get("format_family"), verdict.get("flags"))
         ):
+            if self.pending_stage2_count() >= MAX_STAGE2_PENDING:
+                verdict["flags"] = list(verdict.get("flags", [])) + ["STAGE2_QUEUE_FULL_ESCALATED"]
+            else:
+                try:
+                    stage2_candidate = self.code_extractor(raw_bytes, verdict) is not None
+                except Exception:
+                    # F-03: extractor crash on hostile input -> stay escalated, never propagate
+                    verdict["flags"] = list(verdict.get("flags", [])) + ["STAGE2_EXTRACTOR_EXCEPTION"]
+        if stage2_candidate:
             pending_bin = self.stage2_pending_dir / f"{job_id}.quarantine"
             os.replace(q_path, pending_bin)
             pending_meta: Dict[str, Any] = {
@@ -224,7 +417,7 @@ class FourBoxBlindDaemon:
                 "last_preempt_reason": None,
             }
             meta_path = self.stage2_pending_dir / f"{job_id}.pending.json"
-            meta_path.write_text(emit_blind_json(pending_meta), encoding="utf-8")
+            _write_text_atomic(meta_path, emit_blind_json(pending_meta))
             return {
                 "job_id": job_id,
                 "exit_code": exit_code,
@@ -238,7 +431,10 @@ class FourBoxBlindDaemon:
 
         # M1 fix: re-verify file SHA-256 before releasing into 20_clean/
         if exit_code == 0:
-            recheck_sha = sha256_bytes(q_path.read_bytes())
+            try:
+                recheck_sha = sha256_bytes(q_path.read_bytes())
+            except OSError:
+                recheck_sha = None
             if recheck_sha != verdict.get("sha256"):
                 exit_code = 12
                 verdict["exit_code"] = 12
@@ -285,9 +481,10 @@ class FourBoxBlindDaemon:
         }
 
     def pending_stage2_count(self) -> int:
-        if not self.stage2_pending_dir.exists():
+        try:
+            return len(list(self.stage2_pending_dir.glob("*.pending.json")))
+        except OSError:
             return 0
-        return len(list(self.stage2_pending_dir.glob("*.pending.json")))
 
     def drain_stage2_queue_once(self) -> Dict[str, Any]:
         """
@@ -335,6 +532,8 @@ class FourBoxBlindDaemon:
             try:
                 mobj = json.loads(mp.read_text(encoding="utf-8"))
                 jid = str(mobj["job_id"])
+                if not JOB_ID_RE.match(jid) or mp.name != f"{jid}.pending.json":
+                    raise ValueError("INVALID_JOB_ID")
                 pc = int(mobj.get("preempt_count", 0))
                 enq_ts = str(mobj.get("enqueued_at_utc", ""))
                 valid_candidates.append((pc, enq_ts, jid, mp, mobj))
@@ -404,6 +603,8 @@ class FourBoxBlindDaemon:
 
         try:
             raw_bytes = inflight_bin.read_bytes()
+            if sha256_bytes(raw_bytes) != meta.get("sha256"):
+                return _fail_closed_stage2("TOCTOU_HASH_CHANGED_BEFORE_INFERENCE")
             extracted_code = self.code_extractor(raw_bytes, meta)
             if extracted_code is None:
                 return _fail_closed_stage2("EXTRACTION_EMPTY_FAIL_CLOSED")
@@ -420,7 +621,7 @@ class FourBoxBlindDaemon:
             os.replace(inflight_bin, pending_bin)
             meta["preempt_count"] = int(meta.get("preempt_count", 0)) + 1
             meta["last_preempt_reason"] = exc.reason_code
-            meta_path.write_text(emit_blind_json(meta), encoding="utf-8")
+            _write_text_atomic(meta_path, emit_blind_json(meta))
             return {
                 "status": "PREEMPTED_REQUEUED",
                 "job_id": job_id,
@@ -434,6 +635,7 @@ class FourBoxBlindDaemon:
 
         # Enforce M1 monotonic decision for final placement
         final_label = str(s2_res.get("final_label", "unknown"))
+        final_label_receipt = _blind_code(final_label)
         gate_applied = bool(s2_res.get("gate_applied", True))
         valid_schema = bool(s2_res.get("valid_schema", False))
         unanswered = bool(s2_res.get("unanswered_or_unknown", True))
@@ -444,6 +646,16 @@ class FourBoxBlindDaemon:
             and not unanswered
             and final_label in BENIGN_STAGE2_LABELS
         )
+        if is_benign_verified and not _stage2_eligible(meta.get("format_family"), meta.get("stage1_flags")):
+            return _fail_closed_stage2("STAGE2_NOT_ELIGIBLE_AT_RELEASE")
+        if is_benign_verified:
+            # F-01: the bytes about to be released must still equal the SHA-256 recorded at enqueue.
+            try:
+                release_sha = sha256_bytes(inflight_bin.read_bytes())
+            except OSError:
+                release_sha = None
+            if release_sha is None or release_sha != meta.get("sha256"):
+                return _fail_closed_stage2("TOCTOU_HASH_CHANGED_BEFORE_RELEASE")
         if is_benign_verified:
             dest_box = "20_clean"
             dest_path = _unique_dest_path(self.clean_dir, job_id)
@@ -472,18 +684,18 @@ class FourBoxBlindDaemon:
             "stage2_scheduler_reason": reason_code,
             "stage2_preempt_count": int(meta.get("preempt_count", 0)),
             "stage2_verdict": {
-                "config_id": s2_res.get("config_id", "v4d"),
-                "requested_profile": s2_res.get("requested_profile"),
-                "effective_backend": s2_res.get("effective_backend"),
-                "fallback_applied": s2_res.get("fallback_applied"),
+                "config_id": _blind_code(s2_res.get("config_id", "v4d")),
+                "requested_profile": _blind_code(s2_res.get("requested_profile")),
+                "effective_backend": _blind_code(s2_res.get("effective_backend")),
+                "fallback_applied": (None if s2_res.get("fallback_applied") is None else bool(s2_res.get("fallback_applied"))),
                 "valid_schema": valid_schema,
-                "raw_slm_label": s2_res.get("raw_slm_label"),
-                "final_label": final_label,
+                "raw_slm_label": _blind_code(s2_res.get("raw_slm_label")),
+                "final_label": final_label_receipt,
                 "gate_applied": gate_applied,
-                "escalation_reason": s2_res.get("escalation_reason"),
-                "injection_signals": list(s2_res.get("injection_signals", [])),
-                "pipeline_order_trace": list(s2_res.get("pipeline_order_trace", [])),
-                "wall_s": s2_res.get("wall_s"),
+                "escalation_reason": _blind_code(s2_res.get("escalation_reason")),
+                "injection_signals": _blind_codes(s2_res.get("injection_signals", [])),
+                "pipeline_order_trace": _blind_codes(s2_res.get("pipeline_order_trace", [])),
+                "wall_s": _blind_float(s2_res.get("wall_s")),
             },
             "destination_box": dest_box,
         }
@@ -509,17 +721,23 @@ class FourBoxBlindDaemon:
     def get_blind_status(self, backend_info: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Return strictly blind operational status JSON (counts & codes only, zero paths/filenames)."""
         can_run, sched_reason = self.activity_monitor.can_run_stage2()
-        q_files = [p for p in self.quarantine_dir.iterdir() if p.is_file()] if self.quarantine_dir.exists() else []
+        def _n(d: Path) -> int:
+            try:
+                return len([p for p in d.iterdir() if p.is_file()])
+            except OSError:
+                return 0
+
+        q_files = [None] * _n(self.quarantine_dir)
         return {
             "schema_id": "yr.blind_quarantine.status.v0.3.4",
             "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "boxes": {
-                "00_inbox": len([p for p in self.inbox_dir.iterdir() if p.is_file()]),
+                "00_inbox": _n(self.inbox_dir),
                 "10_quarantine": len(q_files),
                 "10_quarantine/stage2_pending": self.pending_stage2_count(),
-                "20_clean": len([p for p in self.clean_dir.iterdir() if p.is_file()]),
-                "90_escalated": len([p for p in self.escalated_dir.iterdir() if p.is_file()]),
-                "receipts": len([p for p in self.receipts_dir.iterdir() if p.is_file()]),
+                "20_clean": _n(self.clean_dir),
+                "90_escalated": _n(self.escalated_dir),
+                "receipts": _n(self.receipts_dir),
             },
             "activity": {
                 "idle_seconds": round(self.activity_monitor.get_idle_seconds(), 1),
@@ -544,10 +762,15 @@ class FourBoxBlindDaemon:
                     os.replace(p, self.stage2_pending_dir / f"{job_id}.quarantine")
                 else:
                     os.replace(p, _unique_dest_path(self.escalated_dir, job_id))
+                    self._reconcile_recovered_receipt(job_id)
+                recovered += 1
+            elif p.suffix == ".snap":
+                p.unlink(missing_ok=True)
                 recovered += 1
             elif p.suffix == ".quarantine":
                 job_id = p.stem
                 os.replace(p, _unique_dest_path(self.escalated_dir, job_id))
+                self._reconcile_recovered_receipt(job_id)
                 recovered += 1
 
         if self.stage2_pending_dir.exists():
@@ -568,13 +791,19 @@ class FourBoxBlindDaemon:
                 except Exception:
                     if pbin.is_file():
                         os.replace(pbin, _unique_dest_path(self.escalated_dir, jid_guess))
+                        self._reconcile_recovered_receipt(jid_guess)
                     mp.unlink(missing_ok=True)
                     recovered += 1
+
+            for tmp_meta in sorted(self.stage2_pending_dir.glob("*.tmp")):
+                tmp_meta.unlink(missing_ok=True)
+                recovered += 1
 
             # Quarantine orphan .quarantine binaries lacking a valid sidecar
             for qb in sorted(self.stage2_pending_dir.glob("*.quarantine")):
                 if qb.stem not in valid_jids:
                     os.replace(qb, _unique_dest_path(self.escalated_dir, qb.stem))
+                    self._reconcile_recovered_receipt(qb.stem)
                     recovered += 1
 
         # Clean stale temporary receipt files
@@ -582,6 +811,37 @@ class FourBoxBlindDaemon:
             tmp_r.unlink(missing_ok=True)
             recovered += 1
         return recovered
+
+    def _reconcile_recovered_receipt(self, job_id: str) -> None:
+        """F-19: a crash between receipt write and move must not leave a receipt contradicting the real box."""
+        if not JOB_ID_RE.match(job_id):
+            return
+        rp = self.receipts_dir / f"{job_id}.receipt.json"
+        old: Dict[str, Any] = {}
+        try:
+            if rp.is_file():
+                old = json.loads(rp.read_text(encoding="utf-8"))
+        except Exception:
+            old = {}
+        rec = {
+            "schema_id": "yr.blind_quarantine.receipt.v0.3.4",
+            "job_id": job_id,
+            "processed_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "sha256": old.get("sha256"),
+            "size_bytes": old.get("size_bytes", 0),
+            "gate": "daemon_recovery",
+            "magic_type": old.get("magic_type", "UNKNOWN"),
+            "format_family": old.get("format_family", "UNKNOWN"),
+            "exit_code": 12,
+            "exit_name": "REJECT_UNPARSEABLE_OR_LIMIT",
+            "flags": ["RECOVERED_STALE_AFTER_INTERRUPTION"],
+            "counts": {},
+            "destination_box": "90_escalated",
+        }
+        try:
+            _write_receipt_atomic(rp, emit_blind_json(rec))
+        except OSError:
+            pass
 
     def _is_entry_stable(self, entry: Path) -> bool:
         """SIEVE_INT_01: verify file size/mtime is not actively changing before grabbing from inbox."""
@@ -601,19 +861,76 @@ class FourBoxBlindDaemon:
 
     def drain_inbox(self) -> List[Dict[str, Any]]:
         results: List[Dict[str, Any]] = []
-        for entry in sorted(self.inbox_dir.iterdir()):
-            if entry.is_dir() and not entry.is_symlink():
+        try:
+            entries = sorted(self.inbox_dir.iterdir())
+        except OSError:
+            return results
+        candidates: List[Path] = []
+        for entry in entries:
+            try:
+                if entry.is_dir() and not entry.is_symlink():
+                    continue
+                if _is_transient_inbox_entry(entry):
+                    continue
+            except OSError:
                 continue
-            if _is_transient_inbox_entry(entry):
-                continue
-            if not self._is_entry_stable(entry):
-                continue
+            candidates.append(entry)
+
+        # F-07: one shared stability window per tick (not one sleep per file).
+        if self.stability_wait_sec > 0.0 and candidates:
+            sigs: Dict[Path, Tuple[int, int]] = {}
+            for e in candidates:
+                try:
+                    st = os.lstat(e)
+                    sigs[e] = (st.st_size, st.st_mtime_ns)
+                except OSError:
+                    pass
+            time.sleep(self.stability_wait_sec)
+            stable: List[Path] = []
+            for e in candidates:
+                try:
+                    st = os.lstat(e)
+                except OSError:
+                    continue
+                if sigs.get(e) == (st.st_size, st.st_mtime_ns) or stat.S_ISLNK(st.st_mode):
+                    stable.append(e)
+            candidates = stable
+
+        for entry in candidates:
             try:
                 results.append(self.process_one(entry))
-            except PermissionError:
-                # File still held open by writer -> retry on next tick
-                continue
+            except (PermissionError, FileNotFoundError) as exc:
+                if entry.exists():
+                    # Still in the inbox: held open by a writer before the claim -> retry next tick
+                    continue
+                # Round 2: claimed (or vanished) and then failed -> never leave it stranded in quarantine
+                self._contain_after_exception()
+                if isinstance(exc, FileNotFoundError):
+                    continue
+                results.append({"job_id": None, "exit_code": 12, "destination_box": "90_escalated",
+                                "destination_path": None, "receipt_path": None, "receipt": None,
+                                "status": f"ENTRY_EXCEPTION:{type(exc).__name__}"})
+            except Exception as exc:  # F-03: one hostile entry must never take the daemon down
+                self._contain_after_exception()
+                results.append(
+                    {
+                        "job_id": None,
+                        "exit_code": 12,
+                        "destination_box": "90_escalated",
+                        "destination_path": None,
+                        "receipt_path": None,
+                        "receipt": None,
+                        "status": f"ENTRY_EXCEPTION:{type(exc).__name__}",
+                    }
+                )
         return results
+
+    def _contain_after_exception(self) -> None:
+        """F-03: single-threaded in-process recovery; strands nothing outside escalated/pending."""
+        try:
+            self.recover_stale_quarantine()
+        except Exception:
+            pass
 
 
 def parse_quiet_hours(spec: Optional[str]) -> Optional[Tuple[int, int]]:
@@ -678,7 +995,7 @@ def run_watch_loop(
 ) -> Dict[str, Any]:
     """
     Graceful watch loop with SIGINT/SIGTERM handling.
-    Never interrupts mid-rename; guarantees zero corruption and zero premature 20_clean exposure.
+    Signals only request shutdown between ticks (a running inference is not interrupted); renames are atomic and nothing is released to 20_clean without a prior receipt.
     """
     ev = stop_event or threading.Event()
     old_handlers: Dict[int, Any] = {}
@@ -699,18 +1016,28 @@ def run_watch_loop(
     ticks = 0
     stage1_processed = 0
     stage2_events: List[str] = []
+    loop_errors = 0
     try:
         while not ev.is_set():
             if max_ticks is not None and ticks >= max_ticks:
                 break
             ticks += 1
-            res_list = daemon.drain_inbox()
-            stage1_processed += len(res_list)
+            try:
+                res_list = daemon.drain_inbox()
+                stage1_processed += len(res_list)
+            except Exception:  # F-03: loop-level boundary
+                loop_errors += 1
+                daemon._contain_after_exception()
             if ev.is_set():
                 break
-            if daemon.enable_stage2_queue and daemon.pending_stage2_count() > 0:
-                s2 = daemon.drain_stage2_queue_once()
-                stage2_events.append(str(s2.get("status", "UNKNOWN")))
+            try:
+                if daemon.enable_stage2_queue and daemon.pending_stage2_count() > 0:
+                    s2 = daemon.drain_stage2_queue_once()
+                    stage2_events.append(str(s2.get("status", "UNKNOWN")))
+            except Exception as exc:
+                loop_errors += 1
+                stage2_events.append(f"LOOP_EXCEPTION:{type(exc).__name__}")
+                daemon._contain_after_exception()
             if max_ticks is not None and ticks >= max_ticks:
                 break
             deadline = time.monotonic() + max(0.05, poll_sec)
@@ -726,11 +1053,49 @@ def run_watch_loop(
     return {
         "schema_id": "yr.blind_quarantine.watch_summary.v0.3.4",
         "shutdown_graceful": True,
+        "loop_errors": loop_errors,
         "ticks": ticks,
         "stage1_processed": stage1_processed,
         "stage2_events": stage2_events,
         "pending_stage2_remaining": daemon.pending_stage2_count(),
     }
+
+
+def _acquire_instance_lock(root: Path) -> Optional[Any]:
+    """F-04: single-instance guard (OS-level lock, auto-released on process death)."""
+    root.mkdir(parents=True, exist_ok=True)
+    fh = open(root / ".daemon.lock", "a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+
+            fh.seek(0)
+            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.close()
+        return None
+    return fh
+
+
+def _build_stage2_components() -> Tuple[Callable[[str, Callable[[], Tuple[bool, str]]], Dict[str, Any]], Callable[[bytes, Dict[str, Any]], Optional[str]]]:
+    """F-05: real Stage 2 wiring (classifier + extractor). Raises if the pinned runtime is unavailable."""
+    from yr_bandog.engine import BanDogV4dEngine
+
+    ws = Path(__file__).resolve().parent.parent.parent
+    rt = ws.parent / "bandog_runtime_local"
+    eng = BanDogV4dEngine(
+        llama_bin=rt / "llama_bin" / "llama-completion.exe",
+        model_path=rt / "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+        schema_path=ws / "schemas" / "verdict_schema.json",
+        threads=8,
+        verify_weights=True,
+        backend_profile="auto_igpu_or_polite",
+    )
+    return (lambda code, p_cb: eng.classify_code(code, preempt_check=p_cb)), default_vba_code_extractor
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -740,12 +1105,18 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     parser.add_argument("--root", required=True, help="Root directory for 4-box quarantine folders")
     parser.add_argument("--mode", choices=("once", "watch"), default="once", help="Execution mode")
-    parser.add_argument("--status", action="store_true", help="Print blind status JSON and exit")
+    parser.add_argument("--status", action="store_true", help="Print blind status JSON and exit (strictly read-only)")
     parser.add_argument("--idle-sec", type=float, default=180.0, help="Min user idle seconds before Stage 2")
     parser.add_argument("--max-cpu", type=float, default=35.0, help="Max system CPU busy %% before Stage 2")
     parser.add_argument("--quiet-hours", default=None, help="Optional quiet hours window (e.g. 20:00-07:00)")
     parser.add_argument("--poll-sec", type=float, default=2.0, help="Watch mode polling interval seconds")
     parser.add_argument("--max-ticks", type=int, default=None, help="Optional max watch loop iterations")
+    parser.add_argument(
+        "--stability-wait-sec",
+        type=float,
+        default=DEFAULT_STABILITY_WAIT_SEC,
+        help="Inbox write-stability window in seconds (default 1.0; 0 disables, max 60)",
+    )
     parser.add_argument(
         "--enable-stage2",
         action="store_true",
@@ -753,57 +1124,86 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    # CLI x configuration boundary validation (SIEVE round 2): reject nonsensical values explicitly.
+    for name, val, lo, hi in (
+        ("--idle-sec", args.idle_sec, 0.0, 30 * 24 * 3600.0),
+        ("--max-cpu", args.max_cpu, 0.0, 100.0),
+        ("--poll-sec", args.poll_sec, 0.05, 3600.0),
+        ("--stability-wait-sec", args.stability_wait_sec, 0.0, 60.0),
+    ):
+        if not (val == val) or not (lo <= val <= hi):  # NaN-safe
+            print(emit_blind_json({"schema_id": "yr.blind_quarantine.cli_error.v0.3.4", "error": "INVALID_ARGUMENT", "argument": name}), end="")
+            return 2
+    if args.max_ticks is not None and args.max_ticks < 1:
+        print(emit_blind_json({"schema_id": "yr.blind_quarantine.cli_error.v0.3.4", "error": "INVALID_ARGUMENT", "argument": "--max-ticks"}), end="")
+        return 2
+    try:
+        quiet = parse_quiet_hours(args.quiet_hours)
+    except ValueError:
+        print(emit_blind_json({"schema_id": "yr.blind_quarantine.cli_error.v0.3.4", "error": "INVALID_ARGUMENT", "argument": "--quiet-hours"}), end="")
+        return 2
+
     policy = IdlePolicy(
         min_idle_seconds=args.idle_sec,
         max_cpu_busy_pct=args.max_cpu,
-        quiet_hours=parse_quiet_hours(args.quiet_hours),
+        quiet_hours=quiet,
         poll_interval_sec=args.poll_sec,
     )
     monitor = SystemActivityMonitor(policy=policy)
-    stage2_clf = None
-    if args.enable_stage2:
-        from yr_bandog.engine import BanDogV4dEngine
 
-        ws = Path(__file__).resolve().parent.parent.parent
-        rt = ws.parent / "bandog_runtime_local"
-        eng = BanDogV4dEngine(
-            llama_bin=rt / "llama_bin" / "llama-completion.exe",
-            model_path=rt / "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
-            schema_path=ws / "schemas" / "verdict_schema.json",
-            threads=8,
-            verify_weights=True,
-            backend_profile="auto_igpu_or_polite",
-        )
-        stage2_clf = lambda code, p_cb: eng.classify_code(code, preempt_check=p_cb)
+    stage2_clf = None
+    extractor = None
+    if args.enable_stage2 and not args.status:
+        try:
+            stage2_clf, extractor = _build_stage2_components()
+        except Exception as exc:
+            # Fail closed: refuse to start rather than silently running without the requested Stage 2.
+            print(emit_blind_json({"schema_id": "yr.blind_quarantine.cli_error.v0.3.4", "error": "STAGE2_ENGINE_UNAVAILABLE", "detail": type(exc).__name__}), end="")
+            return 3
 
     daemon = FourBoxBlindDaemon(
         Path(args.root),
         enable_stage2_queue=bool(args.enable_stage2),
         activity_monitor=monitor,
         stage2_classifier=stage2_clf,
+        code_extractor=extractor,
+        stability_wait_sec=args.stability_wait_sec,
+        readonly=bool(args.status),
     )
-    daemon.recover_stale_quarantine()
     backend_info = probe_default_backend_blind()
 
     if args.status:
+        # F-04: strictly read-only. No recovery, no lock, no file moves.
         print(emit_blind_json(daemon.get_blind_status(backend_info=backend_info)), end="")
         return 0
 
-    if args.mode == "once":
-        processed = daemon.drain_inbox()
-        summary = {
-            "schema_id": "yr.blind_quarantine.once_summary.v0.3.4",
-            "processed_count": len(processed),
-            "exit_codes": [int(r["exit_code"]) for r in processed],
-            "status": daemon.get_blind_status(backend_info=backend_info),
-        }
+    lock = _acquire_instance_lock(Path(args.root))
+    if lock is None:
+        print(emit_blind_json({"schema_id": "yr.blind_quarantine.cli_error.v0.3.4", "error": "ANOTHER_INSTANCE_RUNNING"}), end="")
+        return 4
+    try:
+        daemon.recover_stale_quarantine()
+
+        if args.mode == "once":
+            processed = daemon.drain_inbox()
+            summary = {
+                "schema_id": "yr.blind_quarantine.once_summary.v0.3.4",
+                "processed_count": len(processed),
+                "exit_codes": [int(r["exit_code"]) for r in processed],
+                "status": daemon.get_blind_status(backend_info=backend_info),
+            }
+            print(emit_blind_json(summary), end="")
+            return 0
+
+        summary = run_watch_loop(daemon, poll_sec=args.poll_sec, max_ticks=args.max_ticks)
+        summary["status"] = daemon.get_blind_status(backend_info=backend_info)
         print(emit_blind_json(summary), end="")
         return 0
-
-    summary = run_watch_loop(daemon, poll_sec=args.poll_sec, max_ticks=args.max_ticks)
-    summary["status"] = daemon.get_blind_status(backend_info=backend_info)
-    print(emit_blind_json(summary), end="")
-    return 0
+    finally:
+        try:
+            lock.close()
+        except Exception:
+            pass
 
 
 if __name__ == "__main__":

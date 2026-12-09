@@ -305,6 +305,11 @@ def analyze_excel_ooxml(data: bytes, zstat: Optional[Dict[str, Any]] = None) -> 
     return v
 
 
+# Known Issue (BIFF8 XLM records not parsed): fail-closed raw BoundSheet8 scan for Excel 4.0 macro sheets.
+# BoundSheet8 = id 0x0085, cb, lbPlyPos(4), hsState(0..2), dt(0x01 = macro sheet).
+_BIFF8_MACROSHEET_RE = re.compile(rb"\x85\x00[\x08-\xff]\x00.{4}[\x00-\x02]\x01", re.DOTALL)
+
+
 def analyze_excel_ole2(data: bytes) -> GateVerdict:
     v = GateVerdict(gate="excel_gate", magic_type="OLE2_CFB", format_family="OLE2_EXCEL")
     cfb = walk_ole2_cfb(data)
@@ -321,6 +326,8 @@ def analyze_excel_ole2(data: bytes) -> GateVerdict:
         v.escalate(12, "OLE2_ENCRYPTED_PACKAGE")
     if cfb["vba_storage_detected"]:
         v.escalate(11, "OLE2_VBA_STORAGE_CONFIRMED")
+    if _BIFF8_MACROSHEET_RE.search(data):
+        v.escalate(11, "OLE2_BIFF8_XLM_MACROSHEET_SUSPECTED")
     if cfb["ole_object_pool_detected"]:
         v.add_flag("FLAG_OLE_EMBEDDING_CDR_STRIP_CANDIDATE")
     return v

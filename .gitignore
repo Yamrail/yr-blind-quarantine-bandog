@@ -29,3 +29,23 @@ __pycache__/
 .env
 .env.*
 .pytest_cache/
+
+# Runtime state that carries document hashes / job metadata (F-16)
+receipts/
+*.receipt.json
+*.receipt.tmp
+*.pending.json
+*.inflight
+*.quarantine
+*.snap
+.daemon.lock
+
+# TeX build intermediates
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

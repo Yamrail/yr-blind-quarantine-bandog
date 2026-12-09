@@ -1,0 +1,2164 @@
+{
+  "authority_effect": "NONE",
+  "canonical_effect": "NONE",
+  "date": "2026-12-08",
+  "document": "full_146_replay_report_prepublic",
+  "phase_1_replay": {
+    "atomic_clean_exposure_violations": 0,
+    "blind_log_check_receipts": {
+      "leaks_found": 0,
+      "probes_tested": 36
+    },
+    "by_group_exit_code": {
+      "gov_r12": {
+        "0": 95,
+        "10": 7,
+        "11": 2,
+        "12": 3
+      },
+      "infra_r3": {
+        "0": 32,
+        "10": 1,
+        "11": 2,
+        "12": 1,
+        "13": 1
+      },
+      "synth_pq": {
+        "0": 1,
+        "13": 1
+      }
+    },
+    "by_track_exit_code": {
+      "ARCHIVE_ZIP": {
+        "0": 12,
+        "10": 4,
+        "11": 1,
+        "12": 2
+      },
+      "OLE2_EXCEL": {
+        "0": 18
+      },
+      "OOXML_EXCEL": {
+        "0": 57,
+        "13": 2
+      },
+      "OOXML_POWERPOINT": {
+        "0": 5
+      },
+      "OOXML_WORD": {
+        "0": 13
+      },
+      "PDF": {
+        "0": 23,
+        "10": 4,
+        "11": 3,
+        "12": 2
+      }
+    },
+    "corpus_resolution": {
+      "available_total": 146,
+      "gov_r12_available": 107,
+      "gov_r12_expected": 107,
+      "gov_r12_status": "AVAILABLE",
+      "infra_r3_available": 37,
+      "synth_pq_available": 2,
+      "target_total": 146
+    },
+    "crash_count": 0,
+    "crashes": [],
+    "latency_spikes_gt_1000ms": [
+      {
+        "elapsed_ms": 3000.18,
+        "exit_code": 0,
+        "size_bytes": 2880626,
+        "specimen_id": "GOV_GOV_002_49420f1b",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 2876.09,
+        "exit_code": 0,
+        "size_bytes": 2349299,
+        "specimen_id": "GOV_GOV_004_4d6b662e",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 12623.05,
+        "exit_code": 0,
+        "size_bytes": 11288597,
+        "specimen_id": "GOV_GOV_005_759f29a4",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 1077.62,
+        "exit_code": 0,
+        "size_bytes": 1359399,
+        "specimen_id": "GOV_GOV_009_042ed2a3",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 1104.45,
+        "exit_code": 10,
+        "size_bytes": 7963827,
+        "specimen_id": "GOV_GOV_010_ce582513",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 1623.01,
+        "exit_code": 0,
+        "size_bytes": 1112553,
+        "specimen_id": "GOV_GOV_015_8436ec1f",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 1547.36,
+        "exit_code": 0,
+        "size_bytes": 1008142,
+        "specimen_id": "GOV_GOV_017_eaf552f1",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 1988.05,
+        "exit_code": 0,
+        "size_bytes": 1848949,
+        "specimen_id": "GOV_GOV_026_28fbd24b",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 1866.1,
+        "exit_code": 0,
+        "size_bytes": 1408115,
+        "specimen_id": "GOV_GOV_028_8422b40f",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 2599.3,
+        "exit_code": 12,
+        "size_bytes": 3776385,
+        "specimen_id": "GOV_GOV_029_3c83c7f3",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 2370.14,
+        "exit_code": 12,
+        "size_bytes": 2251924,
+        "specimen_id": "GOV_GOV_033_91a7be00",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 1303.46,
+        "exit_code": 0,
+        "size_bytes": 1569744,
+        "specimen_id": "GOV_GOV_034_d03a52ef",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 1253.45,
+        "exit_code": 0,
+        "size_bytes": 1002531,
+        "specimen_id": "GOV_GOV_036_c3c7a48d",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 1274.69,
+        "exit_code": 10,
+        "size_bytes": 676997,
+        "specimen_id": "GOV_GOV_038_29327113",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 1189.14,
+        "exit_code": 10,
+        "size_bytes": 560466,
+        "specimen_id": "GOV_GOV_040_a6f13dca",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 1299.48,
+        "exit_code": 0,
+        "size_bytes": 1254026,
+        "specimen_id": "GOV_GOV_049_ee7334cf",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 1250.95,
+        "exit_code": 0,
+        "size_bytes": 1039385,
+        "specimen_id": "GOV_GOV_050_7d22a402",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 1249.11,
+        "exit_code": 0,
+        "size_bytes": 1391830,
+        "specimen_id": "GOV_GOV_051_591890e9",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 1175.69,
+        "exit_code": 0,
+        "size_bytes": 1174749,
+        "specimen_id": "GOV_GOV_052_b1e1c410",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 1585.99,
+        "exit_code": 10,
+        "size_bytes": 1169569,
+        "specimen_id": "GOV_GOV_053_0355e812",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 1530.67,
+        "exit_code": 10,
+        "size_bytes": 926038,
+        "specimen_id": "GOV_GOV_054_c71cea15",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 1446.72,
+        "exit_code": 10,
+        "size_bytes": 787001,
+        "specimen_id": "GOV_GOV_055_d8ef20e0",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 1376.21,
+        "exit_code": 10,
+        "size_bytes": 612862,
+        "specimen_id": "GOV_GOV_056_4606c4fd",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 1266.66,
+        "exit_code": 0,
+        "size_bytes": 1129089,
+        "specimen_id": "GOV_GOV_058_b07f7fc1",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 2120.58,
+        "exit_code": 12,
+        "size_bytes": 3549040,
+        "specimen_id": "R3_025_82c3a8e9e5",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 3571.54,
+        "exit_code": 0,
+        "size_bytes": 5716760,
+        "specimen_id": "R3_026_d7ea555cd6",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 1327.04,
+        "exit_code": 0,
+        "size_bytes": 1166430,
+        "specimen_id": "R3_029_3bb5821bd9",
+        "track": "PDF"
+      },
+      {
+        "elapsed_ms": 13906.6,
+        "exit_code": 0,
+        "size_bytes": 11637078,
+        "specimen_id": "R3_037_fb8458895d",
+        "track": "PDF"
+      }
+    ],
+    "records": [
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 129.36,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 5748687,
+        "specimen_id": "GOV_GOV_001_3133c441",
+        "track": "OOXML_POWERPOINT",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 3000.18,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 2880626,
+        "specimen_id": "GOV_GOV_002_49420f1b",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 165.75,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1012173,
+        "specimen_id": "GOV_GOV_003_7268c0b2",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 2876.09,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 2349299,
+        "specimen_id": "GOV_GOV_004_4d6b662e",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 12623.05,
+        "exit_code": 0,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_SURFACE_URI_INFO",
+          "INNER:PDF_SURFACE_AA_INFO"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 11288597,
+        "specimen_id": "GOV_GOV_005_759f29a4",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 67.07,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 178242,
+        "specimen_id": "GOV_GOV_006_6e3aa0f5",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 982.92,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 736133,
+        "specimen_id": "GOV_GOV_007_f08aaf10",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 65.31,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 661025,
+        "specimen_id": "GOV_GOV_008_8a116fc1",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1077.62,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 1359399,
+        "specimen_id": "GOV_GOV_009_042ed2a3",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 1104.45,
+        "exit_code": 10,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:LIVE_EXTERNAL_RELATIONSHIP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 7963827,
+        "specimen_id": "GOV_GOV_010_ce582513",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 47.98,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 61464,
+        "specimen_id": "GOV_GOV_011_073a8ea1",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 65.09,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1886078,
+        "specimen_id": "GOV_GOV_012_9803f861",
+        "track": "OOXML_POWERPOINT",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 35.84,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 172856,
+        "specimen_id": "GOV_GOV_013_a36588df",
+        "track": "OOXML_POWERPOINT",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 45.53,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 44482,
+        "specimen_id": "GOV_GOV_014_9280a1f9",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1623.01,
+        "exit_code": 0,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1112553,
+        "specimen_id": "GOV_GOV_015_8436ec1f",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 88.25,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 252928,
+        "specimen_id": "GOV_GOV_016_92d83b47",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1547.36,
+        "exit_code": 0,
+        "flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 1008142,
+        "specimen_id": "GOV_GOV_017_eaf552f1",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 585.25,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 450639,
+        "specimen_id": "GOV_GOV_018_ebe95b20",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 84.9,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 66595,
+        "specimen_id": "GOV_GOV_019_119889ce",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 514.73,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 452864,
+        "specimen_id": "GOV_GOV_020_f7ba9b9c",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 118.96,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 406150,
+        "specimen_id": "GOV_GOV_021_1fdc0cef",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 57.95,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 55028,
+        "specimen_id": "GOV_GOV_022_cf4bde44",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 34.66,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 93139,
+        "specimen_id": "GOV_GOV_023_bc6886e5",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 45.71,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 131578,
+        "specimen_id": "GOV_GOV_024_c3ea1bcb",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 47.01,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 102893,
+        "specimen_id": "GOV_GOV_025_c1919468",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1988.05,
+        "exit_code": 0,
+        "flags": [
+          "CP932_ZIP_MEMBER_DETECTED",
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1848949,
+        "specimen_id": "GOV_GOV_026_28fbd24b",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 132.13,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 766331,
+        "specimen_id": "GOV_GOV_027_c44d8f68",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1866.1,
+        "exit_code": 0,
+        "flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 1408115,
+        "specimen_id": "GOV_GOV_028_8422b40f",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 2599.3,
+        "exit_code": 12,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_STREAM_TRUNCATED",
+          "INNER:PDF_DECODE_CAP_EXCEEDED",
+          "INNER:PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 3776385,
+        "specimen_id": "GOV_GOV_029_3c83c7f3",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 36.98,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 104582,
+        "specimen_id": "GOV_GOV_030_b2f63243",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 42.1,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 59922,
+        "specimen_id": "GOV_GOV_031_15acf4dc",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 163.83,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1764681,
+        "specimen_id": "GOV_GOV_032_80db0b1a",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 2370.14,
+        "exit_code": 12,
+        "flags": [
+          "PDF_STREAM_TRUNCATED",
+          "PDF_DECODE_CAP_EXCEEDED",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 2251924,
+        "specimen_id": "GOV_GOV_033_91a7be00",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1303.46,
+        "exit_code": 0,
+        "flags": [
+          "CP932_ZIP_MEMBER_DETECTED",
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1569744,
+        "specimen_id": "GOV_GOV_034_d03a52ef",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 101.15,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 769216,
+        "specimen_id": "GOV_GOV_035_a805ba34",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1253.45,
+        "exit_code": 0,
+        "flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 1002531,
+        "specimen_id": "GOV_GOV_036_c3c7a48d",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 32.64,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 24580,
+        "specimen_id": "GOV_GOV_037_936fa2ca",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 1274.69,
+        "exit_code": 10,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_HIDDEN_STREAM_URI"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 676997,
+        "specimen_id": "GOV_GOV_038_29327113",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 104.08,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 143072,
+        "specimen_id": "GOV_GOV_039_93bca9a9",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 1189.14,
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 560466,
+        "specimen_id": "GOV_GOV_040_a6f13dca",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 924.92,
+        "exit_code": 11,
+        "flags": [
+          "CP932_ZIP_MEMBER_DETECTED",
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+          "INNER:PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1003842,
+        "specimen_id": "GOV_GOV_041_25c51d4c",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 84.85,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 388347,
+        "specimen_id": "GOV_GOV_042_ecc8fedd",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 864.33,
+        "exit_code": 11,
+        "flags": [
+          "PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 792063,
+        "specimen_id": "GOV_GOV_043_a3fae5b7",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 975.71,
+        "exit_code": 0,
+        "flags": [
+          "CP932_ZIP_MEMBER_DETECTED"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1091769,
+        "specimen_id": "GOV_GOV_044_97222660",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 69.18,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 430686,
+        "specimen_id": "GOV_GOV_045_786ea177",
+        "track": "OOXML_WORD",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 909.76,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 768007,
+        "specimen_id": "GOV_GOV_046_b75bb2c3",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 853.62,
+        "exit_code": 0,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 739755,
+        "specimen_id": "GOV_GOV_047_25a95bdb",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 755.37,
+        "exit_code": 0,
+        "flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 818054,
+        "specimen_id": "GOV_GOV_048_0332ff9f",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1299.48,
+        "exit_code": 0,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1254026,
+        "specimen_id": "GOV_GOV_049_ee7334cf",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1250.95,
+        "exit_code": 0,
+        "flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 1039385,
+        "specimen_id": "GOV_GOV_050_7d22a402",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1249.11,
+        "exit_code": 0,
+        "flags": [
+          "CP932_ZIP_MEMBER_DETECTED",
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1391830,
+        "specimen_id": "GOV_GOV_051_591890e9",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1175.69,
+        "exit_code": 0,
+        "flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 1174749,
+        "specimen_id": "GOV_GOV_052_b1e1c410",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 1585.99,
+        "exit_code": 10,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_HIDDEN_STREAM_URI"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1169569,
+        "specimen_id": "GOV_GOV_053_0355e812",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 1530.67,
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 926038,
+        "specimen_id": "GOV_GOV_054_c71cea15",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 1446.72,
+        "exit_code": 10,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_HIDDEN_STREAM_URI"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 787001,
+        "specimen_id": "GOV_GOV_055_d8ef20e0",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 1376.21,
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 612862,
+        "specimen_id": "GOV_GOV_056_4606c4fd",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 42.12,
+        "exit_code": 12,
+        "flags": [
+          "CP932_ZIP_MEMBER_DETECTED",
+          "INNER:UNSUPPORTED_OR_REJECTED_MAGIC:UNKNOWN_BINARY"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 304767,
+        "specimen_id": "GOV_GOV_057_23b89665",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1266.66,
+        "exit_code": 0,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1129089,
+        "specimen_id": "GOV_GOV_058_b07f7fc1",
+        "track": "ARCHIVE_ZIP",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 62.65,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 54710,
+        "specimen_id": "GOV_GOV_059_c2fb25bf",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 29.22,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 22428,
+        "specimen_id": "GOV_GOV_060_00343a84",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 28.53,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 25296,
+        "specimen_id": "GOV_GOV_061_b4693406",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 31.1,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 31805,
+        "specimen_id": "GOV_GOV_062_137b7318",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 30.85,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 30294,
+        "specimen_id": "GOV_GOV_063_81731d72",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 28.73,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 21434,
+        "specimen_id": "GOV_GOV_064_00385028",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 32.01,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 28745,
+        "specimen_id": "GOV_GOV_065_9d3d364d",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 33.77,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 21176,
+        "specimen_id": "GOV_GOV_066_5feeecd7",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 31.36,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 11747,
+        "specimen_id": "GOV_GOV_067_c0dc1da4",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 42.26,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 51133,
+        "specimen_id": "GOV_GOV_068_708947fc",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 40.47,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 295424,
+        "specimen_id": "GOV_GOV_069_f48ff162",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 35.59,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 206336,
+        "specimen_id": "GOV_GOV_070_7c3a6175",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 187.63,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 2621952,
+        "specimen_id": "GOV_GOV_071_2d2aacca",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 73.51,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 591360,
+        "specimen_id": "GOV_GOV_072_b0d4b6f9",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 94.56,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 1016832,
+        "specimen_id": "GOV_GOV_073_d0802824",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 36.42,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 140288,
+        "specimen_id": "GOV_GOV_074_bba803e9",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 38.07,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 151040,
+        "specimen_id": "GOV_GOV_075_c965c5a2",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 83.62,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 5655552,
+        "specimen_id": "GOV_GOV_076_fedd4e3d",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 351.46,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 5150208,
+        "specimen_id": "GOV_GOV_077_bec6c0fd",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 42.3,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 318976,
+        "specimen_id": "GOV_GOV_078_d030927c",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 299.57,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 5129728,
+        "specimen_id": "GOV_GOV_079_a77156e5",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 38.96,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 112128,
+        "specimen_id": "GOV_GOV_080_c1641a65",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 30.9,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 38400,
+        "specimen_id": "GOV_GOV_081_d741fb81",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 141.79,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 4186112,
+        "specimen_id": "GOV_GOV_082_58b1dc47",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 32.53,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 46592,
+        "specimen_id": "GOV_GOV_083_0b62381b",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 152.03,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 4276736,
+        "specimen_id": "GOV_GOV_084_109e7ab9",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 132.23,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 9513472,
+        "specimen_id": "GOV_GOV_085_189ee368",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 30.56,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 13561,
+        "specimen_id": "GOV_GOV_086_93160cdd",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 56.16,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 57847,
+        "specimen_id": "GOV_GOV_087_9d78fedd",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 99.86,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 192672,
+        "specimen_id": "GOV_GOV_088_5c72b854",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 36.4,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 30078,
+        "specimen_id": "GOV_GOV_089_b239c797",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 830.54,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1736031,
+        "specimen_id": "GOV_GOV_090_a480ffa2",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 592.75,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1545918,
+        "specimen_id": "GOV_GOV_091_e4b012d5",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 29.31,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 25055,
+        "specimen_id": "GOV_GOV_092_2eb19797",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 856.41,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1736628,
+        "specimen_id": "GOV_GOV_093_18a60f1b",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 621.49,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1546613,
+        "specimen_id": "GOV_GOV_094_7ebb38fd",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 31.19,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 26344,
+        "specimen_id": "GOV_GOV_095_fcda71ab",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 811.8,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1179159,
+        "specimen_id": "GOV_GOV_096_de8f8af3",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 593.82,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1088464,
+        "specimen_id": "GOV_GOV_097_c7596940",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 34.12,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 34379,
+        "specimen_id": "GOV_GOV_098_7a7987f3",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 66.51,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_DEAD_LOCAL_PATH_CDR_STRIP",
+          "LEGACY_EXTERNAL_REF_SHAPED"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 242958,
+        "specimen_id": "GOV_GOV_099_3563f4aa",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 818.37,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1179165,
+        "specimen_id": "GOV_GOV_100_2b3da6f3",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 618.28,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1088576,
+        "specimen_id": "GOV_GOV_101_ba81900a",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 35.21,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 37775,
+        "specimen_id": "GOV_GOV_102_485b15bf",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 836.11,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1179270,
+        "specimen_id": "GOV_GOV_103_ab382e13",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 596.69,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1088783,
+        "specimen_id": "GOV_GOV_104_333d25c6",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 54.55,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 642229,
+        "specimen_id": "GOV_GOV_105_dd32229b",
+        "track": "OOXML_POWERPOINT",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 197.77,
+        "exit_code": 0,
+        "flags": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 9012050,
+        "specimen_id": "GOV_GOV_106_22030d4c",
+        "track": "OOXML_POWERPOINT",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "gov_r12",
+        "destination_box": "20_clean",
+        "elapsed_ms": 62.74,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "OLE2_CFB",
+        "size_bytes": 905728,
+        "specimen_id": "GOV_GOV_107_8fcfc7bd",
+        "track": "OLE2_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 52.21,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 157993,
+        "specimen_id": "R3_001_b39442be6c",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 477.1,
+        "exit_code": 13,
+        "flags": [
+          "OOXML_ACTIVEX_BINARY_PRESENT",
+          "COMPOUND_VBA_AND_LIVE_EXTERNAL_REL",
+          "OOXML_VBA_PROJECT_PRESENT",
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 894241,
+        "specimen_id": "R3_002_a103cea63d",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 43.36,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 54929,
+        "specimen_id": "R3_003_ae1baf36ae",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 49.56,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 73515,
+        "specimen_id": "R3_004_6e9a5bf246",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 31.7,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 28052,
+        "specimen_id": "R3_005_dff94a7567",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 39.13,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 54034,
+        "specimen_id": "R3_006_23d16b7b52",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 42.77,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 51609,
+        "specimen_id": "R3_007_2281ca47be",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 41.77,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 76357,
+        "specimen_id": "R3_008_0f7522c715",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 36.99,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 40439,
+        "specimen_id": "R3_009_66a78bd618",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 50.02,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 157969,
+        "specimen_id": "R3_010_f805652bc8",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 39.99,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 45718,
+        "specimen_id": "R3_011_ad3676934a",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 45.55,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 89672,
+        "specimen_id": "R3_012_71b6820c51",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 40.65,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 79627,
+        "specimen_id": "R3_013_fecd80b562",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 40.57,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 48645,
+        "specimen_id": "R3_014_26cd0de7cc",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 37.48,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 34384,
+        "specimen_id": "R3_015_1c0e633f92",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 37.23,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 43858,
+        "specimen_id": "R3_016_63d0cfb4c9",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 41.23,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 75150,
+        "specimen_id": "R3_017_888b94e52e",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 38.5,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 65459,
+        "specimen_id": "R3_018_67b4fa90fe",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 37.86,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 23437,
+        "specimen_id": "R3_019_97d0ae3f23",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 77.15,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 420346,
+        "specimen_id": "R3_020_81e61ba17a",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 45.06,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 44910,
+        "specimen_id": "R3_021_3468853f44",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 201.46,
+        "exit_code": 0,
+        "flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 146046,
+        "specimen_id": "R3_022_c524943c0e",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 291.83,
+        "exit_code": 11,
+        "flags": [
+          "PDF_HIDDEN_STREAM_AA"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 453036,
+        "specimen_id": "R3_023_0c2f250da2",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 106.6,
+        "exit_code": 0,
+        "flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 190264,
+        "specimen_id": "R3_024_6b1ed05755",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 2120.58,
+        "exit_code": 12,
+        "flags": [
+          "PDF_STREAM_TRUNCATED",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 3549040,
+        "specimen_id": "R3_025_82c3a8e9e5",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 3571.54,
+        "exit_code": 0,
+        "flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 5716760,
+        "specimen_id": "R3_026_d7ea555cd6",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 263.32,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 190163,
+        "specimen_id": "R3_027_37bc26558b",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 387.67,
+        "exit_code": 0,
+        "flags": [
+          "PDF_SURFACE_ACROFORM_INFO",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 376575,
+        "specimen_id": "R3_028_40d04a6225",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 1327.04,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 1166430,
+        "specimen_id": "R3_029_3bb5821bd9",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 96.01,
+        "exit_code": 11,
+        "flags": [
+          "PDF_CAMOUFLAGE_SAME_COLOR_TEXT"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 74217,
+        "specimen_id": "R3_030_1664f62775",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 179.66,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 220606,
+        "specimen_id": "R3_031_550e686322",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 251.05,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 201767,
+        "specimen_id": "R3_032_f541516953",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 379.6,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 296628,
+        "specimen_id": "R3_033_b2529b40b9",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 112.13,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 35574,
+        "specimen_id": "R3_034_59a5282267",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 233.66,
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 201692,
+        "specimen_id": "R3_035_5ca7ca645d",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 131.43,
+        "exit_code": 0,
+        "flags": [],
+        "magic_type": "PDF",
+        "size_bytes": 104443,
+        "specimen_id": "R3_036_8b11f74917",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "infra_r3",
+        "destination_box": "20_clean",
+        "elapsed_ms": 13906.6,
+        "exit_code": 0,
+        "flags": [
+          "PDF_SURFACE_ACROFORM_INFO",
+          "PDF_SURFACE_AA_INFO",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "magic_type": "PDF",
+        "size_bytes": 11637078,
+        "specimen_id": "R3_037_fb8458895d",
+        "track": "PDF",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "synth_pq",
+        "destination_box": "90_escalated",
+        "elapsed_ms": 23.41,
+        "exit_code": 13,
+        "flags": [
+          "POWER_QUERY_LIVE_EXTERNAL_IO"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1275,
+        "specimen_id": "SYNTH_PQ_LIVE_EXTERNAL_IO",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      },
+      {
+        "corpus_group": "synth_pq",
+        "destination_box": "20_clean",
+        "elapsed_ms": 19.04,
+        "exit_code": 0,
+        "flags": [
+          "POWER_QUERY_SELF_CONTAINED_ONLY"
+        ],
+        "magic_type": "ZIP_CONTAINER",
+        "size_bytes": 1338,
+        "specimen_id": "SYNTH_PQ_SELF_CONTAINED",
+        "track": "OOXML_EXCEL",
+        "unhandled_exception_type": null
+      }
+    ]
+  },
+  "phase_3_p1_bandog_audit": {
+    "note": "Already verified in prior P1 audit (CASE_C / BENIGN_PASSED_CLEANLY)",
+    "skipped": true
+  },
+  "task_id": "YR_TASK_AG_FULL_146_REPLAY_AND_AUDIT_20261208",
+  "v03_production_code_modified": false,
+  "note": "Re-measured 2026-12-09 with scripts/run_full_146_replay.py --skip-p1-audit; corpus root supplied via YR_CORPUS_ROOT (outside Git)."
+}

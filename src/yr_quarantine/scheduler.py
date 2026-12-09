@@ -36,7 +36,7 @@ def compute_win32_idle_elapsed_sec(tick64: int, last_input_dwtime: int) -> float
     """Compute elapsed idle seconds handling 32-bit DWORD GetLastInputInfo wraparound (~49.7 days)."""
     tick32 = int(tick64) & 0xFFFFFFFF
     elapsed_ms = (tick32 - (int(last_input_dwtime) & 0xFFFFFFFF)) & 0xFFFFFFFF
-    # Guard against clock/tick anomalies (> 24 days wraparound ambiguity -> fail closed 0.0)
+    # Guard: values above 0x7FFFFFFF ms (~24.8 days) are treated as ambiguous and fail closed (0.0 idle => Stage 2 deferred)
     if elapsed_ms > 0x7FFFFFFF:
         return 0.0
     return elapsed_ms / 1000.0
@@ -123,11 +123,13 @@ class SystemActivityMonitor:
             time.sleep(sample_window_sec)
             t1 = read_win32_system_times()
             self._last_sys_times = t1
-            return compute_cpu_busy_pct(t0, t1)
-        t1 = read_win32_system_times()
-        pct = compute_cpu_busy_pct(self._last_sys_times, t1)
-        self._last_sys_times = t1
-        return pct
+        else:
+            t0 = self._last_sys_times
+            t1 = read_win32_system_times()
+            self._last_sys_times = t1
+        if (t1[1] + t1[2]) - (t0[1] + t0[2]) <= 0:
+            return 100.0  # F-21: CPU load unknown (API failure / non-Windows / zero delta) -> fail closed (defer)
+        return compute_cpu_busy_pct(t0, t1)
 
     def is_quiet_hours(self) -> bool:
         if self.policy.quiet_hours is None:
@@ -158,10 +160,13 @@ class SystemActivityMonitor:
         if cpu_pct > self.policy.max_cpu_busy_pct:
             return False, "DEFER_HIGH_CPU_BUSY"
 
+        idle_sec = self.get_idle_seconds()
         if self.is_quiet_hours():
+            # F-08: never claim a job that should_preempt() would abort immediately.
+            if self.policy.preempt_on_user_active and idle_sec < self.policy.preempt_idle_threshold_sec:
+                return False, "DEFER_USER_ACTIVE"
             return True, "ALLOW_QUIET_HOURS"
 
-        idle_sec = self.get_idle_seconds()
         if idle_sec < self.policy.min_idle_seconds:
             return False, "DEFER_USER_ACTIVE"
 
