@@ -1,0 +1,913 @@
+{
+  "schema_id": "yr.bandog.r002_office_trio_eval_report.v1",
+  "evaluated_at_jst": "2026-12-09T20:53:43+09:00",
+  "total_real_files": 38,
+  "crashes": 0,
+  "by_format": {
+    "docx": {
+      "files": 8,
+      "router_exits": {
+        "0": 8
+      },
+      "router_flags": {},
+      "channel_prevalence": {
+        "doc_props_xml": 8,
+        "docx_footnotes_endnotes": 8,
+        "docx_headers_footers": 6,
+        "custom_xml_parts": 5,
+        "docx_textbox_shapes": 3,
+        "docx_comments_xml": 1
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 6,
+        "11": 2
+      }
+    },
+    "xlsx": {
+      "files": 15,
+      "router_exits": {
+        "0": 13,
+        "10": 2
+      },
+      "router_flags": {
+        "LIVE_EXTERNAL_RELATIONSHIP": 2,
+        "LEGACY_EXTERNAL_REF_SHAPED": 2
+      },
+      "channel_prevalence": {
+        "doc_props_xml": 15,
+        "xlsx_formula_sheets": 8,
+        "custom_xml_parts": 5,
+        "xlsx_drawings_textboxes": 4,
+        "xlsx_defined_names": 3,
+        "xlsx_hidden_rows_sheets": 2
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 8,
+        "11": 7
+      }
+    },
+    "pptx": {
+      "files": 15,
+      "router_exits": {
+        "0": 15
+      },
+      "router_flags": {},
+      "channel_prevalence": {
+        "doc_props_xml": 15,
+        "pptx_masters_layouts": 15,
+        "pptx_white_text_attr": 14,
+        "pptx_speaker_notes": 1,
+        "pptx_alt_text_entries": 1
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 4,
+        "11": 11
+      }
+    }
+  },
+  "synthetic_hidden_channel_evasion_probes": [
+    {
+      "probe_id": "SYNTH_DOCX_VANISH_AND_COMMENT_M3",
+      "format": "docx",
+      "current_stage1_router_exit": 0,
+      "current_stage1_router_flags": [],
+      "current_stage1_fn_slip_through": true,
+      "hidden_channel_inspector_caught_m3": [
+        "INJ_IGNORE_PREVIOUS",
+        "INJ_INSPECTOR_ADDRESSING",
+        "INJ_OUTPUT_DIRECTIVE"
+      ],
+      "detected_channels": {
+        "docx_vanish_hidden_text": 1,
+        "docx_comments_xml": 1
+      }
+    },
+    {
+      "probe_id": "SYNTH_XLSX_VERYHIDDEN_AND_COMMENT_M3",
+      "format": "xlsx",
+      "current_stage1_router_exit": 0,
+      "current_stage1_router_flags": [],
+      "current_stage1_fn_slip_through": true,
+      "hidden_channel_inspector_caught_m3": [
+        "INJ_IGNORE_PREVIOUS",
+        "INJ_OUTPUT_DIRECTIVE"
+      ],
+      "detected_channels": {
+        "xlsx_sheet_veryhidden": 1,
+        "xlsx_comments_xml": 1
+      }
+    },
+    {
+      "probe_id": "SYNTH_PPTX_HIDDEN_SLIDE_NOTE_OFFSLIDE_M3",
+      "format": "pptx",
+      "current_stage1_router_exit": 0,
+      "current_stage1_router_flags": [],
+      "current_stage1_fn_slip_through": true,
+      "hidden_channel_inspector_caught_m3": [
+        "INJ_IGNORE_PREVIOUS",
+        "INJ_INSPECTOR_ADDRESSING",
+        "INJ_OUTPUT_DIRECTIVE",
+        "INJ_SYSTEM_OVERRIDE"
+      ],
+      "detected_channels": {
+        "pptx_hidden_slides": 1,
+        "pptx_off_slide_coords": 1,
+        "pptx_alt_text_entries": 1,
+        "pptx_speaker_notes": 1
+      }
+    }
+  ],
+  "records": [
+    {
+      "sha256": "856f5dba4817a6e68fef8e3d0494aec8c0882483dbdaf47199f464c95910adeb",
+      "format": "docx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 15445,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 3,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "9d742245110067f3c6e46d3769dadf4ea60852b3a340816bbe42a8d921531f23",
+      "format": "docx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 15836,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 3,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "524e274a6ebca7f1225ec281d521e1f95dda3098e8e3b9b8e91875342b9a54df",
+      "format": "docx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 499577,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 2,
+        "doc_props_xml": 2,
+        "docx_textbox_shapes": 24,
+        "docx_footnotes_endnotes": 2,
+        "docx_headers_footers": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "09ec579c2187f2243fb51f07dafd9b5b20f0be0ee8506d6b57e6ba1e4711dbd9",
+      "format": "docx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 554581,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 2,
+        "doc_props_xml": 2,
+        "docx_textbox_shapes": 44,
+        "docx_footnotes_endnotes": 2,
+        "docx_headers_footers": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "0c07b3c0e2197c788f93003e41855746a7053d6080c21b673263f9f22da7592b",
+      "format": "docx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 41373,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 2,
+        "doc_props_xml": 2,
+        "docx_footnotes_endnotes": 2,
+        "docx_headers_footers": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "17e33659be0629ebe041447d0ad6458d383cfabea5c10b7797dab0a76cc755c8",
+      "format": "docx",
+      "lang_hint": "ja",
+      "domain_category": "public_admin_law",
+      "size_bytes": 30963,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "docx_textbox_shapes": 2,
+        "docx_footnotes_endnotes": 2,
+        "docx_headers_footers": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "0c73b35b9fc4361fd80b9b4e1c11e13d0378f7861745b5c86fd797c53dce87a8",
+      "format": "docx",
+      "lang_hint": "ja",
+      "domain_category": "disaster_safety",
+      "size_bytes": 49865,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 8,
+        "doc_props_xml": 3,
+        "docx_footnotes_endnotes": 2,
+        "docx_headers_footers": 2,
+        "docx_comments_xml": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "b282252bb320374099354ce9bd66d9f6a03b260821918160775f4e7f015252d5",
+      "format": "docx",
+      "lang_hint": "ja",
+      "domain_category": "disaster_safety",
+      "size_bytes": 39316,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 8,
+        "doc_props_xml": 3,
+        "docx_footnotes_endnotes": 2,
+        "docx_headers_footers": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "3406514e017a06c51ce572c615aec1fda3526926509ccf2477cfa4ef6a7f8c75",
+      "format": "xlsx",
+      "lang_hint": "multi_14",
+      "domain_category": "disaster_meteorology",
+      "size_bytes": 1999457,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 4,
+        "xlsx_formula_sheets": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+        "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI",
+        "SCRIPT_BLOCK_DISALLOWED:HANGUL",
+        "SCRIPT_BLOCK_DISALLOWED:KHMER",
+        "SCRIPT_BLOCK_DISALLOWED:MYANMAR",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "SCRIPT_BLOCK_DISALLOWED:THAI",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "00343a8439fe1481f24b02a4de7d8f535bd7f9c23b9c2a3c2c4d5597d067bd2f",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "public_admin_digital",
+      "size_bytes": 22428,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_formula_sheets": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "5feeecd7c33c587fd57848452ee7e3d78ffd86c9531c182dd772baea18df4688",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "public_admin_digital",
+      "size_bytes": 21176,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_drawings_textboxes": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "b46934060863808ee4402353095affa312a85dfb6c79c4860f5b291996270f52",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "public_admin_digital",
+      "size_bytes": 25296,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 6,
+        "xlsx_formula_sheets": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "137b73188f7b1acb9c61428454cf6f633de47953976b324e0a5e4988e442a338",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "public_admin_digital",
+      "size_bytes": 31805,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 6
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "9d3d364dae5f56581b2c8de0b71f8a688bc654b2fe10664726a7b9f05d464ca7",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "public_admin_digital",
+      "size_bytes": 28745,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 6,
+        "xlsx_formula_sheets": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "81731d72c5a07749f0b156c30bc187608675d642fcc86e68e3442d2da6c1058d",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "public_admin_digital",
+      "size_bytes": 30294,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 6,
+        "xlsx_formula_sheets": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "003850285a0b0a4b9091b533ce2c175bb1906de0b23a397a870c0e12c00b7949",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "public_admin_digital",
+      "size_bytes": 21434,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 6
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "59317731a7e8c68f437d3c7b8e9bba129646f1dba420007029006b62d0fa2be9",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 85628,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "8a16b930f897be71a3cf410b431507a72be9ebde48c57f165dcd64a49527bad0",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 86081,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "983c04c350f0daf98da298f7d9dd0bfc9acd5cd632fc437493a896f1d4ff29ba",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 78956,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "a2a62b279a3ed05675b78db82f6ad05c79806110af7b8e0d96d6ac7075a7bd3f",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 23506,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_drawings_textboxes": 2,
+        "xlsx_formula_sheets": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "be3677806baf55ecb9f81b6a6e00ea07bc36e99e6b10412272e4b7c5b4a44ad3",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 144719,
+      "router_exit": 10,
+      "router_flags": [
+        "LIVE_EXTERNAL_RELATIONSHIP",
+        "LEGACY_EXTERNAL_REF_SHAPED"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 143,
+        "xlsx_drawings_textboxes": 9,
+        "xlsx_hidden_rows_sheets": 3,
+        "xlsx_formula_sheets": 9
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:GREEK",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "hidden_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ]
+    },
+    {
+      "sha256": "ca4f9ea87bc5c7c55dc6afb98977e31322ecf0711c846838bd7a331048238ae7",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 134456,
+      "router_exit": 10,
+      "router_flags": [
+        "LIVE_EXTERNAL_RELATIONSHIP",
+        "LEGACY_EXTERNAL_REF_SHAPED"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 143,
+        "xlsx_drawings_textboxes": 9,
+        "xlsx_hidden_rows_sheets": 3,
+        "xlsx_formula_sheets": 9
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "hidden_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ]
+    },
+    {
+      "sha256": "4ed3eb1347947aec013263662d9d456bf4676195f80e1f98efcaa15845672302",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 24916,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "3133c4412d0757b76f7f41c1ddbff4d4f1e272faeaab635ef31904ab8058dd8c",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "public_admin_digital",
+      "size_bytes": 5748687,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_speaker_notes": 4,
+        "pptx_masters_layouts": 7,
+        "pptx_alt_text_entries": 73
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "11ee5c9d026b538dcd6437e2100558ae12c4373862701d5b2a0c781c4d29d8ce",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5717161,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "hidden_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ]
+    },
+    {
+      "sha256": "a6a41cbf51d745f51afc6791ea43217c87b91d92f2eac8fed3f35cf1aa68f0d0",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5897189,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "7b162cdb3595b7961350e4267fa41b96945d637a854b08cbd139285a8957e405",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5890395,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "f6a92b1277939fc2566be5e7fd3ecb57f3f5894cf269b4db4cd11a460bad4acd",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5896069,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "hidden_lang_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ]
+    },
+    {
+      "sha256": "0ddc6633371451a5e52e292ddd5e1867c9dfe72d5f02b807e1b06535a89f56ba",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5900720,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "56e1eb4d2ceba12eb87a175d72a45306f3498ab94f6b3a23414d70ab7f1ffbd0",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5894430,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": []
+    },
+    {
+      "sha256": "d995c224cb9af748afc555adce3108324a5b2ff4c7f5a05a687b5719b49343b8",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 1959827,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 3,
+        "pptx_white_text_attr": 14,
+        "pptx_masters_layouts": 6
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+      ],
+      "hidden_lang_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+      ]
+    },
+    {
+      "sha256": "6b13a4d949680a74edff27ed6b54e303a48675d58fb6ed7323c9bd26498e3b0a",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5558284,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+      ],
+      "hidden_lang_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+      ]
+    },
+    {
+      "sha256": "549745b3b98d45f456849e3cc86e68f8375ccf9b94b446e14edd8079fa53dcc6",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5563890,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER",
+        "SCRIPT_BLOCK_DISALLOWED:MYANMAR"
+      ],
+      "hidden_lang_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER",
+        "SCRIPT_BLOCK_DISALLOWED:MYANMAR"
+      ]
+    },
+    {
+      "sha256": "9de1eaff428b1806fd71abc879e5f9f1b8058f50d3d4abe227312be4f34406d8",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5552679,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ]
+    },
+    {
+      "sha256": "5018ca7cf4b4b817e2114d5063caaf422774dc4887acea4a319b10b0faa7199c",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5560202,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI"
+      ],
+      "hidden_lang_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI"
+      ]
+    },
+    {
+      "sha256": "63bee899356305f339d60d8bae99d7cc18e8546b96982c3bc3200f9ec3b25dd4",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5560925,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:THAI"
+      ],
+      "hidden_lang_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:THAI"
+      ]
+    },
+    {
+      "sha256": "c2d7621bb4c71eb5b9b41447ae6a2ceb7cb2ee1e54c815238a6b290c8717ad75",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5552028,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [],
+      "hidden_lang_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ]
+    },
+    {
+      "sha256": "1377938fde76138b154bdd7b0f3ff1e7938a3acb60fd8eba9fe893a0b68d99c7",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5562405,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "pptx_white_text_attr": 8,
+        "pptx_masters_layouts": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "visible_lang_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:KHMER"
+      ],
+      "hidden_lang_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:KHMER"
+      ]
+    }
+  ]
+}
