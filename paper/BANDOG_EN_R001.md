@@ -331,7 +331,9 @@ The 10 non-clean cases among the 58 real PDFs have no ground truth, and this pap
 
 The evaluation is limited to a single Windows machine. The evaluation corpora are third-party documents and are not redistributed; a third party must collect comparable documents and re-measure [C59]. In addition, the pre-release AI auditor (`claude --model sonnet`) and the implementation assistant (Claude Code) belong to the same vendor model family (Anthropic Claude), carrying correlated-reviewer bias risk. Known structural gaps where fail-open remains possible are opt-in Stage 2 VBA stomping, partial readable VBA module subset evaluation when readable and unreadable modules coexist (Issue #3), and non-MZ script payloads inside OLE `embeddings/*` packages. The v0.3.2 report and v0.3.4 benchmark report (`real_igpu_benchmark_report_v034.json`) record 131 Exit 0 and 1 Exit 12 among the 146 specimens, whereas this re-measurement gives 128 Exit 0 and 4 Exit 12, and the 3 additional cases all carry `PDF_STREAM_TRUNCATED` [C60]. This aligns with the stream-limit fail-closed rule added after the v0.3.4 benchmark and before commit `6aa37b0`, though the cause is not asserted by re-running the older code.
 
-As a language and script coverage limitation, the current Stage 1 and Stage 2 M3 keyword regular expressions cover only 2 languages (English and Japanese), leaving indirect prompt injection written in low-resource languages (such as Burmese, Lao and Khmer; low-resource language bypass) and token inflation from UTF-8 byte fallback unaddressed. Furthermore, non-standard encodings such as Zawgyi for Myanmar reuse the standard Unicode Myanmar code-point range (`U+1000..U+109F`) with incompatible assignments and therefore cannot be blocked by UTF-8 syntax validation and NFKC normalization alone [C85]. Adding a policy-configurable allowed Unicode script-block gate (quarantining unexpected blocks with Exit 11) is left as future work.
+As a language and script coverage limitation, the current Stage 1 and Stage 2 M3 keyword regular expressions cover only 2 languages (English and Japanese), leaving indirect prompt injection written in low-resource languages (such as Burmese, Lao and Khmer; low-resource language bypass) and token inflation from UTF-8 byte fallback unaddressed. Furthermore, non-standard encodings such as Zawgyi for Myanmar reuse the standard Unicode Myanmar code-point range (`U+1000..U+109F`) with incompatible assignments and therefore cannot be blocked by UTF-8 syntax validation and NFKC normalization alone [C85].
+
+In addition, according to the Ministry of Health, Labour and Welfare (MHLW) Foreign Employment Status Summary (as of 2025-10, published 2026-01-30) [L26], total foreign workers in Japan reached 2,571,037, led at rank 1 by Vietnam with 605,906 (23.6 %), with Myanmar at 163,311 (+42.5 % year-on-year) and Brazil at 134,645 (5.2 %). In domestic workplace operations, Vietnamese (including practical use by Specified Skilled Workers and diacritic-stripped spellings that fall wholly inside the `Latin` block and can slip past English M3 keywords and script-block gates) and Japanese-Brazilian Portuguese (Nikkei Portuguese, occupying the same `Latin` block while mixing Japanese loanwords and code-switching) may be routinely used, yet the current English/Japanese-centered rules do not address prompt-injection detection or control for these `Latin`-block workplace languages [C86]. Policy-configurable allowed Unicode script-block gating (quarantining unexpected blocks with Exit 11), non-standard encoding detection, and multilingual evaluation benchmarks are left as future work.
 
 ### 5.1 Known Issues and Issue Numbers (7 Open)
 
@@ -373,11 +375,11 @@ The SHA-256 values of the 36 frozen files (including the finalized code baseline
 | :-- | :-- |
 | `LICENSE` | `1aa87fff0d0a5174f43259c320b7082de75698c6628bd5cdaa9c9fff533e126f` |
 | `README.md` | `f44f367722f6a20848cf257ebf1dea419b6f51dc75f7125fff41bc2c8254d0b7` |
-| `schemas/verdict_schema.json` | `64c0f9b3a489314fa3b97322fc9347d7905833576e821b7d1f42f19506401fdd` |
+| `schemas/verdict_schema.json` | `202eefa2794b6e048388c50cd827a474465b140aa4d2dc0d5848ebc605242248` |
 | `src/yr_bandog/__init__.py` | `06b1418b15faeae50f496d5f59d6259f4d4d7fb4dcadbd1e0d3928bb7d9d2b43` |
 | `src/yr_bandog/cli.py` | `0e2baf38e913e378a9c8f13272679797ad1e6fb28f9677ce1fc707f7928bab8d` |
 | `src/yr_bandog/engine.py` | `f3d1b25aeab2725a5b6a0709bd6c9b03aa65ec49a2cbbd12b809d65931d239ce` |
-| `src/yr_bandog/guardrails.py` | `b748e86395c58919142144ab1fc4b3460db9d2a47908204ccb7d715faa6d240e` |
+| `src/yr_bandog/guardrails.py` | `d3a66266dc58a03aff564afe2e782c15b5f17fcdef94380ec39556f7c5bbca20` |
 | `src/yr_quarantine/__init__.py` | `401d19ac165ab7dbe28e756959026aac3f8572669ab784d08575c40fc95ba4c0` |
 | `src/yr_quarantine/common.py` | `7120d9ac131388faf7e9da112e57d26fc46e03ba9854c034b6f9b3cb954c8026` |
 | `src/yr_quarantine/daemon.py` | `87d3302d6875d5faac44e101666ab7ad822751e7fcac540d61f63c214e6efcd6` |
@@ -385,8 +387,8 @@ The SHA-256 values of the 36 frozen files (including the finalized code baseline
 | `src/yr_quarantine/excel_gate.py` | `79c6fa12a19bca0b7eb0fa3eb89984098f1ea1ee47992c7564b0b50e5c913108` |
 | `src/yr_quarantine/office_gate.py` | `aa04bc74e439a0cc0560b54b347b41978b1979d988c1baee322d466919fd8e99` |
 | `src/yr_quarantine/override.py` | `0d5e295fcdc2883d0a39673746bd53183ae11487df43082128c1add573f8d050` |
-| `src/yr_quarantine/pdf_gate.py` | `795e6c6b9fb4a3140bde2146e52451d7cc06d7f8a269dc4e26ae07054c519260` |
-| `src/yr_quarantine/router.py` | `311217f32f6e635b50e6f1a99e0124f743465a411bcf4b18c39a63397c094602` |
+| `src/yr_quarantine/pdf_gate.py` | `d8b99628b0d4b5af531f0a1a297314dc860f85c7c15586eb58cd26e289b7dce4` |
+| `src/yr_quarantine/router.py` | `c04b15106e7049e88127ebc376a89c23d23e9426c7b82b5ccebe3df78da810a5` |
 | `src/yr_quarantine/scheduler.py` | `11fd602035be032fdba59201c927258bb5d37fe7445933336adeb5d9f283f1bb` |
 | `scripts/audit_pdf_layout.py` | `5690f30aa2b6158ac236010427394e1e60c7f9d7e5023441b6b98e6c9e7b47a3` |
 | `scripts/bench_bandog_igpu_opencl.py` | `f548504e0182d2eb08904c9d238abcedda5680dbd7aaaac28324b16d96c9c8ad` |
@@ -449,10 +451,11 @@ Bibliographic details and official URLs of the primary literature, standards and
 - **[L23]** The Unicode Consortium. Unicode Standard Annex #15 (Unicode Normalization Forms: NFKC) and UTS #39 (Unicode Security Mechanisms). https://unicode.org/reports/tr15/
 - **[L24]** Meta AI. Llama 3.2 Model Card (1B/3B Instruct). 2024. https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_2/
 - **[L25]** Free Software Foundation. GNU Affero General Public License, Version 3 (SPDX: AGPL-3.0-only). 2007. https://www.gnu.org/licenses/agpl-3.0.html
+- **[L26]** Ministry of Health, Labour and Welfare (MHLW), Japan. Summary of Foreign Employment Status Notifications (as of 2025-10, published 2026-01-30, in Japanese). https://www.mhlw.go.jp/stf/newpage_68794.html
 
 ## Appendix A Claims-Evidence Map (CLAIMS_EVIDENCE_MAP)
 
-This table gives, for every citation number [C01] to [C85] in the body, the sentence, the evidence and the status. The table has 85 rows and the body has 85 distinct citation numbers (0 missing, 0 duplicate, 0 extra). Status terms: Match, Derived, Design statement, Inference, External source (primary literature verified 2026-12-09), Author statement, and Not measured.
+This table gives, for every citation number [C01] to [C86] in the body, the sentence, the evidence and the status. The table has 86 rows and the body has 86 distinct citation numbers (0 missing, 0 duplicate, 0 extra). Status terms: Match, Derived, Design statement, Inference, External source (primary literature verified 2026-12-09), Author statement, and Not measured.
 
 | Claim | Sentence in the body | Evidence | Status |
 | :-- | :-- | :-- | :-- |
@@ -541,6 +544,7 @@ This table gives, for every citation number [C01] to [C85] in the body, the sent
 | [C83] | Median wall time was 28466.5 ms for `-t 2` (min 28063.0 ms, max 30469.0 ms, system CPU mean 28.5 %, peak 100.0 %), 28168.5 ms for `-t 4` (+1.05 % vs `-t 2`, min 26262.0 ms, max 29665.0 ms, system CPU mean 23.28 %, peak 100.0 %), and 27665.5 ms for `-t 8` (+2.81 % vs `-t 2`, min 25863.0 ms, max 28670.0 ms, system CPU mean 17.91 %, peak 100.0 %), with 6/6 safety equivalence, 5/6 exact label match, 0 silent passes and 0 errors/TDRs across all runs [C83]. | `artifacts/igpu_thread_scaling_report_v034.json` (`IGPU_FULL_OFFLOAD_T2/T4/T8`) | Match |
 | [C84] | While 0 TDRs were observed and UI latency was not directly measured, as a preventive design rationale for a 15 W TDP shared-DDR4 package, `engine.py` clamps the production default to `-t 2` [C84]. | `artifacts/igpu_thread_scaling_report_v034.json`; design rationale for `-t 2` default | Design statement |
 | [C85] | Furthermore, non-standard encodings such as Zawgyi for Myanmar reuse the standard Unicode Myanmar code-point range (`U+1000..U+109F`) with incompatible assignments and therefore cannot be blocked by UTF-8 syntax validation and NFKC normalization alone [C85]. | `src/yr_quarantine/common.py`; `src/yr_bandog/guardrails.py` (EN/JA M3 regex scope; Unicode/Zawgyi limitation) | Design statement |
+| [C86] | In domestic workplace operations, Vietnamese (including practical use by Specified Skilled Workers and diacritic-stripped spellings that fall wholly inside the `Latin` block and can slip past English M3 keywords and script-block gates) and Japanese-Brazilian Portuguese (Nikkei Portuguese, occupying the same `Latin` block while mixing Japanese loanwords and code-switching) may be routinely used, yet the current English/Japanese-centered rules do not address prompt-injection detection or control for these `Latin`-block workplace languages [C86]. | [L26] verified MHLW statistics (2026-01-30); `src/yr_quarantine/common.py` & `src/yr_bandog/guardrails.py` (Latin-block scope) | External source |
 
 ## Appendix B Generation Specification of the Synthetic Test Bench (Clean-Room)
 

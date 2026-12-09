@@ -13,20 +13,20 @@
 ## Part 0 不変条件の検査結果 / Invariant Check Results
 
 ```text
-PASS tag-sequence - 160 tag occurrences identical in order
-PASS tag-set-C - 85 vs 85
-PASS tag-set-L - 25 vs 25
+PASS tag-sequence - 163 tag occurrences identical in order
+PASS tag-set-C - 86 vs 86
+PASS tag-set-L - 26 vs 26
 PASS tag-set-S - 3 vs 3
-PASS all-dates - 11 vs 11
+PASS all-dates - 14 vs 14
 PASS all-sha256 - 44 vs 44
-PASS all-urls - 32 vs 32
+PASS all-urls - 33 vs 33
 PASS all-dois - 10 vs 10
-PASS block-count - 123 blocks
+PASS block-count - 124 blocks
 PASS block-numbers - all numbers match in every block
 PASS structure - heading/paragraph/list/table/code sequence
-PASS claim-sentence-numbers - 85 claims, every sentence pair matches
-PASS appendixA-JA - 85 rows = 85 body tags, missing 0 dup 0 extra 0
-PASS appendixA-EN - 85 rows = 85 body tags, missing 0 dup 0 extra 0
+PASS claim-sentence-numbers - 86 claims, every sentence pair matches
+PASS appendixA-JA - 86 rows = 86 body tags, missing 0 dup 0 extra 0
+PASS appendixA-EN - 86 rows = 86 body tags, missing 0 dup 0 extra 0
 PASS primary-numbers - 87 values over 21 claims = artifacts/*.json (100%)
 PASS frozen-sha-JA - 36 files match the working tree
 PASS frozen-sha-EN - 36 files match the working tree
@@ -39,7 +39,7 @@ PASS appendixB-EN
 PASS appendixB-cases-JA - 23 case ids
 PASS appendixB-cases-EN - 23 case ids
 PASS alignment-parts - Part 0-3 present
-PASS alignment-claims - 85 claims vs 85 body tags
+PASS alignment-claims - 86 claims vs 86 body tags
 PASS 27
 FAIL 0
 ```
@@ -89,7 +89,7 @@ FAIL 0
 
 ## Part 3 主張ごとの対照 / Per-Claim Comparison
 
-主張 85 件のうち、数値の不一致は 0 件である。/ Of the 85 claims, 0 have a numerical mismatch.
+主張 86 件のうち、数値の不一致は 0 件である。/ Of the 86 claims, 0 have a numerical mismatch.
 
 | 主張 | 日本語正本 | 英語副本 | 数値 | 一致 |
 | :-- | :-- | :-- | :-- | :-- |
@@ -178,3 +178,4 @@ FAIL 0
 | [C83] | 中央値は `-t 2` が 28466.5 ms（最小 28063.0 ms、最大 30469.0 ms、システム CPU 平均 28.5 %、ピーク 100.0 %）、`-t 4` が 28168.5 ms（`-t 2` 比 +1.05 %、最小 26262.0 ms、最大 29665.0 ms、システム CPU 平均 23.28 %、ピーク 100.0 %）、`-t 8` が 27665.5 ms（`-t 2` 比 +2.81 %、最小 25863.0 ms、最大 28670.0 ms、システム CPU 平均 17.91 %、ピーク 100.0 %）であり、全条件で安全等価性 6/6・完全一致 5/6・無言通過 0・エラー/TDR 0 件であった [C83]。 | Median wall time was 28466.5 ms for `-t 2` (min 28063.0 ms, max 30469.0 ms, system CPU mean 28.5 %, peak 100.0 %), 28168.5 ms for `-t 4` (+1.05 % vs `-t 2`, min 26262.0 ms, max 29665.0 ms, system CPU mean 23.28 %, peak 100.0 %), and 27665.5 ms for `-t 8` (+2.81 % vs `-t 2`, min 25863.0 ms, max 28670.0 ms, system CPU mean 17.91 %, peak 100.0 %), with 6/6 safety equivalence, 5/6 exact label match, 0 silent passes and 0 errors/TDRs across all runs [C83]. | 0 0 1.05 100.0 100.0 100.0 17.91 2 2 2 2.81 23.28 25863.0 26262.0 27665.5 28.5 28063.0 28168.5 28466.5 28670.0 29665.0 30469.0 4 5 6 6 6 8 | OK |
 | [C84] | また全条件で TDR は未観測（0 件）かつ UI レイテンシは未実測であるが、TDP 15 W・共有 DDR4 設計に基づく予防的根拠として、本番既定では `engine.py` が `-t 2` にクランプする設計を採用している [C84]。 | While 0 TDRs were observed and UI latency was not directly measured, as a preventive design rationale for a 15 W TDP shared-DDR4 package, `engine.py` clamps the production default to `-t 2` [C84]. | 0 15 2 4 | OK |
 | [C85] | さらに、ミャンマー語の非標準符号化である Zawgyi のように標準 Unicode ミャンマー領域（`U+1000..U+109F`）を同一コードポイント範囲で流用する独自配列は、UTF-8 構文検証および NFKC 正規化だけでは遮断できない [C85]。 | Furthermore, non-standard encodings such as Zawgyi for Myanmar reuse the standard Unicode Myanmar code-point range (`U+1000..U+109F`) with incompatible assignments and therefore cannot be blocked by UTF-8 syntax validation and NFKC normalization alone [C85]. | 1000 109 8 | OK |
+| [C86] | こうした国内実務の現場では、特定技能外国人等によるベトナム語（声調・発音記号を欠落させた表記により `Latin` ブロックへ収まり英語 M3 キーワードやスクリプト制限をすり抜け得るケースを含む）や、同じ `Latin` ブロック上で日本語由来語彙・借用語とコードスイッチングが混ざる在日ポルトガル語（日系ブラジル人等）も日常的に用いられ得るが、現行の日英中心ルールではこれら `Latin` ブロック上の現場言語に対するプロンプトインジェクション検知・制御に未対応である [C86]。 | In domestic workplace operations, Vietnamese (including practical use by Specified Skilled Workers and diacritic-stripped spellings that fall wholly inside the `Latin` block and can slip past English M3 keywords and script-block gates) and Japanese-Brazilian Portuguese (Nikkei Portuguese, occupying the same `Latin` block while mixing Japanese loanwords and code-switching) may be routinely used, yet the current English/Japanese-centered rules do not address prompt-injection detection or control for these `Latin`-block workplace languages [C86]. | 3 | OK |

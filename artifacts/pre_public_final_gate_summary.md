@@ -1,4 +1,4 @@
-# BanDog R001 Pre-Public Final Gate Summary (Typography, URL Links, Font Uniformity & Low-Resource/Zawgyi Revision)
+# BanDog R001 Pre-Public Final Gate Summary (Latin-Block Limits, MHLW Stats, Typography & Font Uniformity)
 
 - **Date**: 2026-12-09 JST
 - **Repository**: `Yamrail/yr-blind-quarantine-bandog` (Private — Human Gate for `git push` and `--visibility public`)
@@ -10,20 +10,19 @@
 
 | Document | Pages | Size (bytes) | SHA-256 | BanDog Self-Quarantine (`pdf_gate` / `router`) | Layout & Integrity Audit |
 | :-- | --: | --: | :-- | :-- | :-- |
-| `paper/BANDOG_JA_R001.pdf` | 25 | 478,285 | `d52e60979f1bd0c95372067e642187393dcfcb4460758dfb879950ac00396bc5` | `Exit 0` / `Exit 0` (`PDF_SURFACE_OPENACTION_INFO`, `PDF_SURFACE_URI_INFO`) | `PASS` (`body_pt=10.0`, `font_anom=0`, `uri_links=40`, `broken_uri=0`, `domain_brk=0`, `bidi_raw=0`, `empty_tbl_pg=[]`, `overlaps=0`, `clips=0`, `typos={}`) |
-| `paper/BANDOG_EN_R001.pdf` | 26 | 237,831 | `a0055455077ec9da29c32f66a06f0c4076f1e71640df9fdc7db0b98158eb5920` | `Exit 0` / `Exit 0` (`PDF_SURFACE_OPENACTION_INFO`, `PDF_SURFACE_URI_INFO`) | `PASS` (`body_pt=10.0`, `font_anom=0`, `uri_links=39`, `broken_uri=0`, `domain_brk=0`, `bidi_raw=0`, `empty_tbl_pg=[]`, `overlaps=0`, `clips=0`, `typos={}`) |
-| `paper/BANDOG_JA_EN_Alignment_R001.pdf` | 9 | 266,076 | `f81027d636144ffb8a62fe5308f3b9681eaae0f6667e40d8a9f5928bae4fe4b0` | `Exit 0` / `Exit 0` (`PDF_SURFACE_OPENACTION_INFO`) | `PASS` (`body_pt=10.0`, `font_anom=0`, `uri_links=0`, `broken_uri=0`, `domain_brk=0`, `bidi_raw=0`, `empty_tbl_pg=[]`, `overlaps=0`, `clips=0`, `typos={}`) |
+| `paper/BANDOG_JA_R001.pdf` | 25 | 483,785 | `e5fb1933575cdaa17f13dff592acd49f115b4d4be9f3c17fe3e9368ca25de1ba` | `Exit 0` / `Exit 0` (`PDF_SURFACE_OPENACTION_INFO`, `PDF_SURFACE_URI_INFO`) | `PASS` (`body_pt=10.0`, `font_anom=0`, `uri_links=42`, `broken_uri=0`, `domain_brk=0`, `bidi_raw=0`, `empty_tbl_pg=[]`, `overlaps=0`, `clips=0`, `typos={}`) |
+| `paper/BANDOG_EN_R001.pdf` | 27 | 241,013 | `dbcfee62829f739f82e090eac9845114c0e928e32c3bf71ee1329427a5638f52` | `Exit 0` / `Exit 0` (`PDF_SURFACE_OPENACTION_INFO`, `PDF_SURFACE_URI_INFO`) | `PASS` (`body_pt=10.0`, `font_anom=0`, `uri_links=40`, `broken_uri=0`, `domain_brk=0`, `bidi_raw=0`, `empty_tbl_pg=[]`, `overlaps=0`, `clips=0`, `typos={}`) |
+| `paper/BANDOG_JA_EN_Alignment_R001.pdf` | 9 | 269,755 | `393f46223dfa0f8d6abdc77d22a099cf54cb7818c43464b27f54ffee339c092f` | `Exit 0` / `Exit 0` (`PDF_SURFACE_OPENACTION_INFO`) | `PASS` (`body_pt=10.0`, `font_anom=0`, `uri_links=0`, `broken_uri=0`, `domain_brk=0`, `bidi_raw=0`, `empty_tbl_pg=[]`, `overlaps=0`, `clips=0`, `typos={}`) |
 
 ## 2. Hard Gate Verification
 
 - **Tectonic Compile Logs**: `overfull_hbox=0`, `overfull_vbox=0` across all 3 PDFs (PDF 1.4 uncompressed surface `/URI` annotations via `\special{pdf:minorversion 4}`).
-- **Bilingual Invariants (`scripts/check_bilingual_invariants.py`)**: `PASS 27 / FAIL 0` (85 claims `[C01]`–`[C85]`, 25 external references `[L01]`–`[L25]`, 3 self-citations `[S001]`–`[S003]`, 32 URLs, 44 SHA-256s, 10 DOIs, 123 blocks, 36 frozen file SHA-256s 100% matched).
+- **Bilingual Invariants (`scripts/check_bilingual_invariants.py`)**: `PASS 27 / FAIL 0` (86 claims `[C01]`–`[C86]`, 26 external references `[L01]`–`[L26]`, 3 self-citations `[S001]`–`[S003]`, 33 URLs, 44 SHA-256s, 10 DOIs, 124 blocks, 36 frozen file SHA-256s 100% matched).
 - **Regression Tests**: 91 / 91 PASS across 12 test modules (`src/` runtime behavior and primary JSON artifacts unchanged).
 - **Path & Hygiene Audit**: `git grep -i -w "<os_user>"` == 0 hits; `STRAY: []`; `__pycache__` purged.
-- **Content Additions & Root-Cause Fixes**:
-  - Added S05 low-resource language (Burmese/Lao/Khmer) and non-standard Myanmar **Zawgyi** (`U+1000..U+109F`) limitations + future allowed-Unicode-script-block gate (`[C85]`, synced across JA, EN, Appendix A, and Alignment Table).
-  - Eliminated `\scriptsize` font-size leak after `Algorithm 1` using `fvextra` `Verbatim[fontsize=\scriptsize,breaklines=true,breakanywhere=true]` + fence-aware Markdown block splitting (also eliminating all `¥b` yen-sign backslashes in Stage 1/2 M3 regex blocks).
-  - Enabled clickable `hyperref` + `xurl` (`\url{...}`) links (40 JA / 39 EN), protected domain names via `\mbox{...}` (0 mid-domain breaks), rendered exit-code priority as `$13 > 11 > 10 > 12 > 0$`, fixed double headers and empty trailing table-header pages via `tabular` (<= 12 rows) + `longtable` `\bottomrule\endlastfoot`.
+- **Content Additions**:
+  - S05 `[C85]`: Low-resource non-Latin languages (Burmese, Lao, Khmer), UTF-8 byte-fallback token inflation, and non-standard Myanmar **Zawgyi** (`U+1000..U+109F`).
+  - S05 `[C86]` & S08 `[L26]`: MHLW Foreign Employment Status Summary (as of 2025-10, published 2026-01-30; `https://www.mhlw.go.jp/stf/newpage_68794.html`): 2,571,037 total foreign workers, #1 Vietnam 605,906 (23.6 %), Myanmar 163,311 (+42.5 % YoY), Brazil 134,645 (5.2 %); explicit Latin-block limitations for Vietnamese (including diacritic-stripped spellings) and Japanese-Brazilian Portuguese (Nikkei Portuguese with Japanese loanwords/code-switching).
 
 ## 3. Human-Approval Commands (NOT Executed by AI)
 

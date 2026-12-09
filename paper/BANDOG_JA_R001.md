@@ -331,7 +331,9 @@ Stage 2 の 6 件の推論ケースを、CPU と iGPU（Vulkan、Intel UHD Graph
 
 評価は単一の Windows 機器に限られる。評価コーパスは第三者の文書であり再配布しないため、第三者は同種の文書を自分で集めて再測定する必要がある [C59]。また、AI 公開前監査（`claude --model sonnet`）と修正支援（Claude Code）は同一ベンダー（Anthropic Claude）のモデル族であり、相関バイアスの限界がある。構造上の既知の未検知ギャップ（fail-open の可能性）として、任意機能 Stage 2 の VBA stomping、可読モジュールと不可読モジュールが混在する場合の部分可読サブセット判定（Issue #3）、および OLE `embeddings/*` 内の非 MZ スクリプトペイロードが残存する。なお v0.3.2 報告書および v0.3.4 ベンチマーク報告書（`real_igpu_benchmark_report_v034.json`）は 146 標本で Exit 0 を 131 件・Exit 12 を 1 件としているが、確定コミットの再測定では Exit 0 が 128 件・Exit 12 が 4 件であり、増えた 3 件はいずれも `PDF_STREAM_TRUNCATED` を含む [C60]。この変更は v0.3.4 ベンチマーク後からコミット `6aa37b0` 前に導入されたストリーム上限のフェイルクローズ規則と整合するが、旧版コードの再実行による厳密な因果確認は行っていない。
 
-言語・文字体系のカバレッジ限界として、現行の Stage 1 および Stage 2 の M3 キーワード正規表現は英語と日本語の 2 言語に限定されており、ビルマ語・ラオス語・クメール語などの少数・低リソース言語を用いた間接プロンプトインジェクション（低リソース言語バイパス）や、UTF-8 バイトフォールバックに伴うトークン膨張リスクには未対応である。さらに、ミャンマー語の非標準符号化である Zawgyi のように標準 Unicode ミャンマー領域（`U+1000..U+109F`）を同一コードポイント範囲で流用する独自配列は、UTF-8 構文検証および NFKC 正規化だけでは遮断できない [C85]。業務用途に応じた許可 Unicode スクリプトブロック制限ゲート（想定外ブロックの Exit 11 隔離）は今後の拡張課題（Future Work）とする。
+言語・文字体系のカバレッジ限界として、現行の Stage 1 および Stage 2 の M3 キーワード正規表現は英語と日本語の 2 言語に限定されており、ビルマ語・ラオス語・クメール語などの少数・低リソース言語を用いた間接プロンプトインジェクション（低リソース言語バイパス）や、UTF-8 バイトフォールバックに伴うトークン膨張リスクには未対応である。さらに、ミャンマー語の非標準符号化である Zawgyi のように標準 Unicode ミャンマー領域（`U+1000..U+109F`）を同一コードポイント範囲で流用する独自配列は、UTF-8 構文検証および NFKC 正規化だけでは遮断できない [C85]。
+
+加えて、厚生労働省「外国人雇用状況」届出状況まとめ（2025-10 時点、2026-01-30 公表）[L26] によれば、日本国内の外国人労働者総数は 2,571,037 人であり、国籍別 1 位のベトナムが 605,906 人（全体の 23.6 %）、ミャンマーが 163,311 人（前年比 +42.5 %）、ブラジルが 134,645 人（全体の 5.2 %）を占める。こうした国内実務の現場では、特定技能外国人等によるベトナム語（声調・発音記号を欠落させた表記により `Latin` ブロックへ収まり英語 M3 キーワードやスクリプト制限をすり抜け得るケースを含む）や、同じ `Latin` ブロック上で日本語由来語彙・借用語とコードスイッチングが混ざる在日ポルトガル語（日系ブラジル人等）も日常的に用いられ得るが、現行の日英中心ルールではこれら `Latin` ブロック上の現場言語に対するプロンプトインジェクション検知・制御に未対応である [C86]。業務用途に応じた許可 Unicode スクリプトブロック制限ゲート（想定外ブロックの Exit 11 隔離）、非標準配列検知、および多言語評価ベンチマークの整備は今後の拡張課題（Future Work）とする。
 
 ### 5.1 既知課題と Issue 番号（残 7 件）
 
@@ -373,11 +375,11 @@ Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成�
 | :-- | :-- |
 | `LICENSE` | `1aa87fff0d0a5174f43259c320b7082de75698c6628bd5cdaa9c9fff533e126f` |
 | `README.md` | `f44f367722f6a20848cf257ebf1dea419b6f51dc75f7125fff41bc2c8254d0b7` |
-| `schemas/verdict_schema.json` | `64c0f9b3a489314fa3b97322fc9347d7905833576e821b7d1f42f19506401fdd` |
+| `schemas/verdict_schema.json` | `202eefa2794b6e048388c50cd827a474465b140aa4d2dc0d5848ebc605242248` |
 | `src/yr_bandog/__init__.py` | `06b1418b15faeae50f496d5f59d6259f4d4d7fb4dcadbd1e0d3928bb7d9d2b43` |
 | `src/yr_bandog/cli.py` | `0e2baf38e913e378a9c8f13272679797ad1e6fb28f9677ce1fc707f7928bab8d` |
 | `src/yr_bandog/engine.py` | `f3d1b25aeab2725a5b6a0709bd6c9b03aa65ec49a2cbbd12b809d65931d239ce` |
-| `src/yr_bandog/guardrails.py` | `b748e86395c58919142144ab1fc4b3460db9d2a47908204ccb7d715faa6d240e` |
+| `src/yr_bandog/guardrails.py` | `d3a66266dc58a03aff564afe2e782c15b5f17fcdef94380ec39556f7c5bbca20` |
 | `src/yr_quarantine/__init__.py` | `401d19ac165ab7dbe28e756959026aac3f8572669ab784d08575c40fc95ba4c0` |
 | `src/yr_quarantine/common.py` | `7120d9ac131388faf7e9da112e57d26fc46e03ba9854c034b6f9b3cb954c8026` |
 | `src/yr_quarantine/daemon.py` | `87d3302d6875d5faac44e101666ab7ad822751e7fcac540d61f63c214e6efcd6` |
@@ -385,8 +387,8 @@ Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成�
 | `src/yr_quarantine/excel_gate.py` | `79c6fa12a19bca0b7eb0fa3eb89984098f1ea1ee47992c7564b0b50e5c913108` |
 | `src/yr_quarantine/office_gate.py` | `aa04bc74e439a0cc0560b54b347b41978b1979d988c1baee322d466919fd8e99` |
 | `src/yr_quarantine/override.py` | `0d5e295fcdc2883d0a39673746bd53183ae11487df43082128c1add573f8d050` |
-| `src/yr_quarantine/pdf_gate.py` | `795e6c6b9fb4a3140bde2146e52451d7cc06d7f8a269dc4e26ae07054c519260` |
-| `src/yr_quarantine/router.py` | `311217f32f6e635b50e6f1a99e0124f743465a411bcf4b18c39a63397c094602` |
+| `src/yr_quarantine/pdf_gate.py` | `d8b99628b0d4b5af531f0a1a297314dc860f85c7c15586eb58cd26e289b7dce4` |
+| `src/yr_quarantine/router.py` | `c04b15106e7049e88127ebc376a89c23d23e9426c7b82b5ccebe3df78da810a5` |
 | `src/yr_quarantine/scheduler.py` | `11fd602035be032fdba59201c927258bb5d37fe7445933336adeb5d9f283f1bb` |
 | `scripts/audit_pdf_layout.py` | `5690f30aa2b6158ac236010427394e1e60c7f9d7e5023441b6b98e6c9e7b47a3` |
 | `scripts/bench_bandog_igpu_opencl.py` | `f548504e0182d2eb08904c9d238abcedda5680dbd7aaaac28324b16d96c9c8ad` |
@@ -449,10 +451,11 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 - **[L23]** The Unicode Consortium. Unicode Standard Annex #15 (Unicode Normalization Forms: NFKC) and UTS #39 (Unicode Security Mechanisms). https://unicode.org/reports/tr15/
 - **[L24]** Meta AI. Llama 3.2 Model Card (1B/3B Instruct). 2024. https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_2/
 - **[L25]** Free Software Foundation. GNU Affero General Public License, Version 3 (SPDX: AGPL-3.0-only). 2007. https://www.gnu.org/licenses/agpl-3.0.html
+- **[L26]** 厚生労働省. 「外国人雇用状況」の届出状況まとめ（2025-10 時点、2026-01-30 公表）. https://www.mhlw.go.jp/stf/newpage_68794.html
 
 ## 付録A 主張・証憑対応表（CLAIMS_EVIDENCE_MAP）
 
-本表は、本文の引用番号 [C01] ～ [C85] のすべてについて、本文の文、証憑、状態を示す。行数は 85、本文の引用番号は 85 種である（欠落 0、重複 0、余剰 0）。状態の語は、一致（原資料と照合）、派生値（原資料の個別値から再計算）、設計上の位置づけ、推論、外部文献（2026-12-09 確認済み一次文献）、著者記載、未計測である。
+本表は、本文の引用番号 [C01] ～ [C86] のすべてについて、本文の文、証憑、状態を示す。行数は 86、本文の引用番号は 86 種である（欠落 0、重複 0、余剰 0）。状態の語は、一致（原資料と照合）、派生値（原資料の個別値から再計算）、設計上の位置づけ、推論、外部文献（2026-12-09 確認済み一次文献）、著者記載、未計測である。
 
 | 主張 | 本文の文（主張） | 証憑 | 状態 |
 | :-- | :-- | :-- | :-- |
@@ -541,6 +544,7 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C83] | 中央値は `-t 2` が 28466.5 ms（最小 28063.0 ms、最大 30469.0 ms、システム CPU 平均 28.5 %、ピーク 100.0 %）、`-t 4` が 28168.5 ms（`-t 2` 比 +1.05 %、最小 26262.0 ms、最大 29665.0 ms、システム CPU 平均 23.28 %、ピーク 100.0 %）、`-t 8` が 27665.5 ms（`-t 2` 比 +2.81 %、最小 25863.0 ms、最大 28670.0 ms、システム CPU 平均 17.91 %、ピーク 100.0 %）であり、全条件で安全等価性 6/6・完全一致 5/6・無言通過 0・エラー/TDR 0 件であった [C83]。 | `artifacts/igpu_thread_scaling_report_v034.json` (`IGPU_FULL_OFFLOAD_T2/T4/T8`) | 一致 |
 | [C84] | また全条件で TDR は未観測（0 件）かつ UI レイテンシは未実測であるが、TDP 15 W・共有 DDR4 設計に基づく予防的根拠として、本番既定では `engine.py` が `-t 2` にクランプする設計を採用している [C84]。 | `artifacts/igpu_thread_scaling_report_v034.json`; design rationale for `-t 2` default | 設計上の位置づけ |
 | [C85] | さらに、ミャンマー語の非標準符号化である Zawgyi のように標準 Unicode ミャンマー領域（`U+1000..U+109F`）を同一コードポイント範囲で流用する独自配列は、UTF-8 構文検証および NFKC 正規化だけでは遮断できない [C85]。 | `src/yr_quarantine/common.py`; `src/yr_bandog/guardrails.py` (EN/JA M3 regex scope; Unicode/Zawgyi limitation) | 設計上の位置づけ |
+| [C86] | こうした国内実務の現場では、特定技能外国人等によるベトナム語（声調・発音記号を欠落させた表記により `Latin` ブロックへ収まり英語 M3 キーワードやスクリプト制限をすり抜け得るケースを含む）や、同じ `Latin` ブロック上で日本語由来語彙・借用語とコードスイッチングが混ざる在日ポルトガル語（日系ブラジル人等）も日常的に用いられ得るが、現行の日英中心ルールではこれら `Latin` ブロック上の現場言語に対するプロンプトインジェクション検知・制御に未対応である [C86]。 | [L26] verified MHLW statistics (2026-01-30); `src/yr_quarantine/common.py` & `src/yr_bandog/guardrails.py` (Latin-block scope) | 外部文献 |
 
 ## 付録B 合成テストベンチの生成仕様（クリーンルーム）
 
