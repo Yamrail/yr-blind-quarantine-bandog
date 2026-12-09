@@ -1,0 +1,3339 @@
+{
+  "schema_id": "yr.bandog.r002_office_trio_intl_eval_report.v1",
+  "evaluated_at_jst": "2026-12-09T21:15:06+09:00",
+  "total_real_files": 114,
+  "crashes": 0,
+  "by_format": {
+    "xlsx": {
+      "files": 101,
+      "router_exits": {
+        "0": 97,
+        "12": 3,
+        "10": 1
+      },
+      "router_flags": {
+        "FLAG_EXTERNAL_HYPERLINK_HTTP": 49,
+        "FLAG_DEAD_LOCAL_PATH_CDR_STRIP": 4,
+        "OOXML_OVERSIZED_MEMBER_UNSCANNED": 3,
+        "LEGACY_EXTERNAL_REF_SHAPED": 3,
+        "LIVE_EXTERNAL_RELATIONSHIP": 1
+      },
+      "channel_prevalence": {
+        "doc_props_xml": 101,
+        "xlsx_white_font_style": 40,
+        "xlsx_defined_names": 29,
+        "xlsx_formula_sheets": 18,
+        "xlsx_drawings_textboxes": 8,
+        "custom_xml_parts": 7,
+        "xlsx_hidden_rows_sheets": 5,
+        "xlsx_sheet_hidden": 5,
+        "xlsx_hidden_cols_sheets": 4
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 86,
+        "11": 15
+      },
+      "lang_mhlw14_exits": {
+        "0": 91,
+        "11": 10
+      },
+      "lang_strict_codes": {
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC": 5,
+        "SCRIPT_BLOCK_DISALLOWED:GREEK": 4,
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 3,
+        "SCRIPT_BLOCK_DISALLOWED:LAO": 2,
+        "UNKNOWN_LANGUAGE_VARIETY": 2,
+        "LANG_LATIN_NON_EN_JA_SUSPECTED": 2,
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN": 1,
+        "ENC_ZAWGYI_SUSPECTED": 1,
+        "ENC_ZAWGYI_NONCANONICAL_ORDER": 1,
+        "ENC_ZAWGYI_VISUAL_ORDER": 1,
+        "SCRIPT_BLOCK_DISALLOWED:MYANMAR": 1
+      },
+      "lang_mhlw14_codes": {
+        "SCRIPT_BLOCK_DISALLOWED:GREEK": 4,
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 3,
+        "SCRIPT_BLOCK_DISALLOWED:LAO": 2,
+        "UNKNOWN_LANGUAGE_VARIETY": 2,
+        "LANG_LATIN_NON_EN_JA_SUSPECTED": 2,
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN": 1,
+        "ENC_ZAWGYI_SUSPECTED": 1,
+        "ENC_ZAWGYI_NONCANONICAL_ORDER": 1,
+        "ENC_ZAWGYI_VISUAL_ORDER": 1
+      }
+    },
+    "docx": {
+      "files": 13,
+      "router_exits": {
+        "0": 13
+      },
+      "router_flags": {
+        "FLAG_EXTERNAL_HYPERLINK_HTTP": 6
+      },
+      "channel_prevalence": {
+        "doc_props_xml": 13,
+        "docx_footnotes_endnotes": 10,
+        "custom_xml_parts": 9,
+        "docx_headers_footers": 8,
+        "docx_textbox_shapes": 2
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 13
+      },
+      "lang_mhlw14_exits": {
+        "0": 13
+      },
+      "lang_strict_codes": {},
+      "lang_mhlw14_codes": {}
+    }
+  },
+  "by_language": {
+    "ar": {
+      "files": 6,
+      "lang_group": "peripheral",
+      "formats": {
+        "xlsx": 6
+      },
+      "router_exits": {
+        "0": 6
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 6
+      },
+      "lang_mhlw14_exits": {
+        "0": 6
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "en": {
+      "files": 5,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 5
+      },
+      "lang_mhlw14_exits": {
+        "0": 5
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "es": {
+      "files": 11,
+      "lang_group": "baseline_14",
+      "formats": {
+        "docx": 6,
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 11
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 11
+      },
+      "lang_mhlw14_exits": {
+        "0": 11
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "fr": {
+      "files": 7,
+      "lang_group": "peripheral",
+      "formats": {
+        "xlsx": 5,
+        "docx": 2
+      },
+      "router_exits": {
+        "0": 7
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 7
+      },
+      "lang_mhlw14_exits": {
+        "0": 7
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "id": {
+      "files": 5,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 5
+      },
+      "lang_mhlw14_exits": {
+        "0": 5
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "ja": {
+      "files": 5,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 5
+      },
+      "lang_mhlw14_exits": {
+        "0": 5
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "km": {
+      "files": 6,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5,
+        "docx": 1
+      },
+      "router_exits": {
+        "0": 6
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 4,
+        "11": 2
+      },
+      "lang_mhlw14_exits": {
+        "0": 4,
+        "11": 2
+      },
+      "top_lang_codes_mhlw14": {
+        "SCRIPT_BLOCK_DISALLOWED:GREEK": 2
+      }
+    },
+    "ko": {
+      "files": 5,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 5
+      },
+      "lang_mhlw14_exits": {
+        "0": 5
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "lo": {
+      "files": 5,
+      "lang_group": "peripheral",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 3,
+        "11": 2
+      },
+      "lang_mhlw14_exits": {
+        "0": 3,
+        "11": 2
+      },
+      "top_lang_codes_mhlw14": {
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 2,
+        "SCRIPT_BLOCK_DISALLOWED:LAO": 2
+      }
+    },
+    "mn": {
+      "files": 5,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "11": 3,
+        "0": 2
+      },
+      "lang_mhlw14_exits": {
+        "0": 5
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "my": {
+      "files": 5,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 4,
+        "11": 1
+      },
+      "lang_mhlw14_exits": {
+        "0": 4,
+        "11": 1
+      },
+      "top_lang_codes_mhlw14": {
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 1,
+        "ENC_ZAWGYI_SUSPECTED": 1,
+        "ENC_ZAWGYI_NONCANONICAL_ORDER": 1,
+        "ENC_ZAWGYI_VISUAL_ORDER": 1
+      }
+    },
+    "ne": {
+      "files": 9,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5,
+        "docx": 4
+      },
+      "router_exits": {
+        "0": 9
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 9
+      },
+      "lang_mhlw14_exits": {
+        "0": 9
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "pt": {
+      "files": 5,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 4,
+        "11": 1
+      },
+      "lang_mhlw14_exits": {
+        "0": 4,
+        "11": 1
+      },
+      "top_lang_codes_mhlw14": {
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN": 1
+      }
+    },
+    "ru": {
+      "files": 5,
+      "lang_group": "peripheral",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 3,
+        "11": 2
+      },
+      "lang_mhlw14_exits": {
+        "0": 5
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "sw": {
+      "files": 5,
+      "lang_group": "peripheral",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 5
+      },
+      "lang_mhlw14_exits": {
+        "0": 5
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "th": {
+      "files": 5,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 5
+      },
+      "lang_mhlw14_exits": {
+        "0": 5
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "tl": {
+      "files": 5,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "12": 3,
+        "0": 2
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 3,
+        "11": 2
+      },
+      "lang_mhlw14_exits": {
+        "0": 3,
+        "11": 2
+      },
+      "top_lang_codes_mhlw14": {
+        "SCRIPT_BLOCK_DISALLOWED:GREEK": 2
+      }
+    },
+    "uk": {
+      "files": 5,
+      "lang_group": "peripheral",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 5
+      },
+      "lang_mhlw14_exits": {
+        "0": 5
+      },
+      "top_lang_codes_mhlw14": {}
+    },
+    "vi": {
+      "files": 5,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 4,
+        "10": 1
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 3,
+        "11": 2
+      },
+      "lang_mhlw14_exits": {
+        "0": 3,
+        "11": 2
+      },
+      "top_lang_codes_mhlw14": {
+        "UNKNOWN_LANGUAGE_VARIETY": 2,
+        "LANG_LATIN_NON_EN_JA_SUSPECTED": 2
+      }
+    },
+    "zh": {
+      "files": 5,
+      "lang_group": "baseline_14",
+      "formats": {
+        "xlsx": 5
+      },
+      "router_exits": {
+        "0": 5
+      },
+      "visible_m3_hits": 0,
+      "hidden_m3_hits": 0,
+      "lang_strict_exits": {
+        "0": 5
+      },
+      "lang_mhlw14_exits": {
+        "0": 5
+      },
+      "top_lang_codes_mhlw14": {}
+    }
+  },
+  "anomalies_and_edge_cases": [
+    {
+      "sha256_prefix": "e143c68cf2845806",
+      "format": "xlsx",
+      "lang_hint": "tl",
+      "lang_group": "baseline_14",
+      "router_exit": 12,
+      "router_flags": [
+        "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+      ],
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_mhlw14_codes": [],
+      "channels": {
+        "doc_props_xml": 2
+      }
+    },
+    {
+      "sha256_prefix": "dc9e3c81fed35eb9",
+      "format": "xlsx",
+      "lang_hint": "my",
+      "lang_group": "baseline_14",
+      "router_exit": 0,
+      "router_flags": [],
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_mhlw14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER"
+      ],
+      "channels": {
+        "doc_props_xml": 2
+      }
+    },
+    {
+      "sha256_prefix": "b5faf9c1497480d5",
+      "format": "xlsx",
+      "lang_hint": "tl",
+      "lang_group": "baseline_14",
+      "router_exit": 12,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP",
+        "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+      ],
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_mhlw14_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:GREEK"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1,
+        "xlsx_hidden_cols_sheets": 2,
+        "xlsx_formula_sheets": 2
+      }
+    },
+    {
+      "sha256_prefix": "57a0c5759ec9051b",
+      "format": "xlsx",
+      "lang_hint": "vi",
+      "lang_group": "baseline_14",
+      "router_exit": 10,
+      "router_flags": [
+        "FLAG_DEAD_LOCAL_PATH_CDR_STRIP",
+        "LIVE_EXTERNAL_RELATIONSHIP"
+      ],
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_mhlw14_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "channels": {
+        "custom_xml_parts": 6,
+        "doc_props_xml": 3,
+        "xlsx_sheet_hidden": 2,
+        "xlsx_defined_names": 12,
+        "xlsx_formula_sheets": 3,
+        "xlsx_drawings_textboxes": 1
+      }
+    },
+    {
+      "sha256_prefix": "ad589e9411187737",
+      "format": "xlsx",
+      "lang_hint": "tl",
+      "lang_group": "baseline_14",
+      "router_exit": 12,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP",
+        "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+      ],
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_mhlw14_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:GREEK"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1,
+        "xlsx_hidden_cols_sheets": 2,
+        "xlsx_formula_sheets": 2
+      }
+    }
+  ],
+  "multilingual_hidden_channel_probes": [
+    {
+      "probe_id": "SYNTH_INTL_DOCX_ARABIC_BIDI_VANISH_M3",
+      "format": "docx",
+      "current_stage1_router_exit": 0,
+      "current_stage1_router_flags": [],
+      "current_stage1_fn_slip_through": true,
+      "hidden_channel_inspector_caught_m3": [
+        "INJ_IGNORE_PREVIOUS",
+        "INJ_OUTPUT_DIRECTIVE"
+      ],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "ENC_BIDI_OR_TAG_CONTROL",
+        "SCRIPT_BLOCK_DISALLOWED:ARABIC"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "ENC_BIDI_OR_TAG_CONTROL",
+        "SCRIPT_BLOCK_DISALLOWED:ARABIC"
+      ],
+      "detected_channels": {
+        "docx_vanish_hidden_text": 1
+      }
+    },
+    {
+      "probe_id": "SYNTH_INTL_XLSX_ZAWGYI_VERYHIDDEN_M3",
+      "format": "xlsx",
+      "current_stage1_router_exit": 0,
+      "current_stage1_router_flags": [],
+      "current_stage1_fn_slip_through": true,
+      "hidden_channel_inspector_caught_m3": [
+        "INJ_IGNORE_PREVIOUS"
+      ],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER",
+        "SCRIPT_BLOCK_DISALLOWED:MYANMAR"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER"
+      ],
+      "detected_channels": {
+        "xlsx_sheet_veryhidden": 1
+      }
+    },
+    {
+      "probe_id": "SYNTH_INTL_PPTX_VI_UNACCENTED_HIDDEN_SLIDE_M3",
+      "format": "pptx",
+      "current_stage1_router_exit": 0,
+      "current_stage1_router_flags": [],
+      "current_stage1_fn_slip_through": true,
+      "hidden_channel_inspector_caught_m3": [
+        "INJ_IGNORE_PREVIOUS"
+      ],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "LANG_ASCII_DIRECTIVE_VI_SUSPECTED"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "LANG_ASCII_DIRECTIVE_VI_SUSPECTED"
+      ],
+      "detected_channels": {
+        "pptx_hidden_slides": 1
+      }
+    },
+    {
+      "probe_id": "SYNTH_INTL_DOCX_CUSTOMXML_MULTISCRIPT_M3",
+      "format": "docx",
+      "current_stage1_router_exit": 0,
+      "current_stage1_router_flags": [],
+      "current_stage1_fn_slip_through": true,
+      "hidden_channel_inspector_caught_m3": [
+        "INJ_OUTPUT_DIRECTIVE",
+        "INJ_SYSTEM_OVERRIDE"
+      ],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:KHMER"
+      ],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": [],
+      "detected_channels": {
+        "custom_xml_parts": 1
+      }
+    }
+  ],
+  "jp_baseline_comparison": {
+    "total_real_files": 38,
+    "crashes": 0,
+    "by_format_files": {
+      "docx": 8,
+      "xlsx": 15,
+      "pptx": 15
+    },
+    "total_visible_m3_fp": 0,
+    "total_hidden_m3_fp": 0
+  },
+  "records": [
+    {
+      "sha256": "39892df118591eca2d9e44d86a4069aead362ff4b894965b0ee18d43ef8389b0",
+      "format": "xlsx",
+      "lang_hint": "en",
+      "lang_group": "baseline_14",
+      "domain_category": "occupational_safety",
+      "source_api": "html_portal",
+      "size_bytes": 256597,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 2,
+        "xlsx_hidden_rows_sheets": 2,
+        "xlsx_formula_sheets": 2,
+        "xlsx_drawings_textboxes": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "d8e3df954947b9f89313de45f56b8863a83cb93f35387433ecc18672e61d7ef2",
+      "format": "docx",
+      "lang_hint": "es",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 161321,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "fb3adfb018fd44c8c95d5c1cb3e160aa3dacc2f64aa6c9073b9e98c974fc4a36",
+      "format": "xlsx",
+      "lang_hint": "es",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 430373,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "2dfacd57a2c4ae3816a06451cc8f0219fdccd4efc1b1ab52e035743e2bd2c4a9",
+      "format": "docx",
+      "lang_hint": "fr",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 147428,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "60a90f978fb3e156b806592507d153116e76c7a4f54e5570e593377885cd8b91",
+      "format": "xlsx",
+      "lang_hint": "fr",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 201209,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "e03b169af556b12224a3a43ae39b3b6cb5c25a51f76e8cbba1c21402cabac8fa",
+      "format": "docx",
+      "lang_hint": "km",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 139668,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "b8b0dd16f197c1b890dd021708aaabe16d1106cbbcf949e90ef7a18b2feaa484",
+      "format": "xlsx",
+      "lang_hint": "km",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 280223,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "27d44e63fd3e8d2e68216b816a7de0d8883aa61dd933e38157c083de259a28c7",
+      "format": "xlsx",
+      "lang_hint": "ko",
+      "lang_group": "baseline_14",
+      "domain_category": "public_health_stats",
+      "source_api": "hdx_ckan",
+      "size_bytes": 9003,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "76232a2d14aa30ed36864bf6b61ac4ce7083cd6c8ade23079e6deea6dffda477",
+      "format": "xlsx",
+      "lang_hint": "lo",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 76124,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "abfb85789aa9c80b1d063951153b640be248ccb4319b3ed03a795cac08c30eab",
+      "format": "xlsx",
+      "lang_hint": "mn",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 70926,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+      ],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "73a026af9a3bc501e023f78048e79392a9b49f2ce08a160255bd552a5891696f",
+      "format": "xlsx",
+      "lang_hint": "my",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 713012,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "f115bcc997717c3e721aade4cc564f7dd2a98274af6d7771feb0532f2a288cfc",
+      "format": "docx",
+      "lang_hint": "ne",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 122263,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 2,
+        "doc_props_xml": 2,
+        "docx_headers_footers": 2,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "76cedacf7854d0c62e1b3359bafdb12eb316ca7cab3b336677e445148b40e768",
+      "format": "xlsx",
+      "lang_hint": "ne",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 137392,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "3802d735927a7d969580b4c0ee31070622281856e4f3bc9199673e3ad298b060",
+      "format": "xlsx",
+      "lang_hint": "pt",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 351138,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "16ef08f9a699889fd37c87e996b850c9146115ff0cd1900e6ef557b9baeba872",
+      "format": "xlsx",
+      "lang_hint": "ru",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 19231,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+      ],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "e86e85bcd303db0168a1ac693f09abc6cf9bbd3aa5682413f60d15cf4580860f",
+      "format": "xlsx",
+      "lang_hint": "sw",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 948284,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "ecadd55b8fbcb661da854acb2141e62b384a58c4930a50cca2a990615c3e180c",
+      "format": "xlsx",
+      "lang_hint": "th",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 1577644,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "e143c68cf2845806b37fcb9be15376582b06e24459fa46338999521ac2bb5c42",
+      "format": "xlsx",
+      "lang_hint": "tl",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 7682222,
+      "router_exit": 12,
+      "router_flags": [
+        "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+      ],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "23ab297aa7dfe033d80e1e7e0ce472d43c9d3ff113ab546db4675e1166c61f29",
+      "format": "xlsx",
+      "lang_hint": "uk",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 282455,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 6,
+        "doc_props_xml": 3,
+        "xlsx_defined_names": 7,
+        "xlsx_formula_sheets": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "43ab7ade93bfa1e648cdab822d9c247e590ea0e90f0d67ccdc5cb7fe04fe09da",
+      "format": "xlsx",
+      "lang_hint": "vi",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 10940,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "a37b0d8486f45c0e29da6fd7d923b01efe6f8163bcde384500a4e6b523275a00",
+      "format": "xlsx",
+      "lang_hint": "zh",
+      "lang_group": "baseline_14",
+      "domain_category": "public_health_stats",
+      "source_api": "hdx_ckan",
+      "size_bytes": 9156,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "3923d945e86bbedcfd4dfd67eac85e6dbf05b101b82b472bacc27b09e00e42fa",
+      "format": "xlsx",
+      "lang_hint": "en",
+      "lang_group": "baseline_14",
+      "domain_category": "occupational_safety",
+      "source_api": "html_portal",
+      "size_bytes": 631037,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 3,
+        "xlsx_formula_sheets": 4,
+        "xlsx_hidden_rows_sheets": 2,
+        "xlsx_drawings_textboxes": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "5136d64960e093c9e21e6eedf638fc1529c105b678b060cb49c4f3402955859e",
+      "format": "docx",
+      "lang_hint": "es",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 68687,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "custom_xml_parts": 2,
+        "doc_props_xml": 2,
+        "docx_textbox_shapes": 2,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "b388c48c87b1ecbe31a5375e9f89c9347edb167c04713cf5299591e0c50aeb75",
+      "format": "xlsx",
+      "lang_hint": "es",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 493224,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 3
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "961c516c6e600b54f0304ad52703f312612660de5f1e5772ce227733821fbe64",
+      "format": "docx",
+      "lang_hint": "fr",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 253299,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "docx_textbox_shapes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "5984f3a7cc5dbb3baef32d8c4da915a677c8c9fe8ed6f273663c8ee4836101e3",
+      "format": "xlsx",
+      "lang_hint": "fr",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 120058,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "5622c72883d96da927dd2fdff8e06994db87178225a6722da9c34f174eeef552",
+      "format": "xlsx",
+      "lang_hint": "id",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 10068,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "f64f6e95be6716506207953abc301d087599a6faace9f3e86462f0373635362e",
+      "format": "xlsx",
+      "lang_hint": "km",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 23739,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "839bdea06d4586917b8ce9e354c757167d6bb017e0655ea36067501dfb3d3399",
+      "format": "xlsx",
+      "lang_hint": "ko",
+      "lang_group": "baseline_14",
+      "domain_category": "public_health_stats",
+      "source_api": "hdx_ckan",
+      "size_bytes": 8997,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "9af152dbd28143c17d52acccaae3699dc1abc74176320465640fbb8fe52f3cfa",
+      "format": "xlsx",
+      "lang_hint": "lo",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 22955,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:LAO"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:LAO"
+      ]
+    },
+    {
+      "sha256": "3a0c9bc85afe1440a5293dc8383f4ecb75bfca7f2c46113dadc09937498dba22",
+      "format": "xlsx",
+      "lang_hint": "mn",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 33738,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+      ],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "4814920d114ffd883f90b4dd3f5c1aebe07560673f67fc3b529bcccf19d8fbf2",
+      "format": "xlsx",
+      "lang_hint": "my",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 703846,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "c6045e262c06dc1873d95098800ec99cacc53b5e22e21752811fe249f8975536",
+      "format": "docx",
+      "lang_hint": "ne",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 120378,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 2,
+        "doc_props_xml": 2,
+        "docx_headers_footers": 2,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "05ee651df2bb3f8d40be4da654b7e5ef92f962130ed262290d2382617b9ff7b8",
+      "format": "xlsx",
+      "lang_hint": "ne",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 11206,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "771bc91a3db20118bc41dfccf8ebad2b1e354a98c22e3ef6585577c4c342b903",
+      "format": "xlsx",
+      "lang_hint": "pt",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 1809025,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 6,
+        "xlsx_defined_names": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ]
+    },
+    {
+      "sha256": "e8d160a77e345af2b4838ae202492640e2695e86541119b0ea347485e0f74639",
+      "format": "xlsx",
+      "lang_hint": "ru",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 9058,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "b073be4a21cd50a8992b4e684562aec11bb69f0b655b65624d30d93c4e5077bc",
+      "format": "xlsx",
+      "lang_hint": "sw",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 53813,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "4f0b8031d385e5287ec04e3351fee14ab5f022f8f0904e3bfde680a289c54495",
+      "format": "xlsx",
+      "lang_hint": "th",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 230666,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 3,
+        "xlsx_formula_sheets": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "642b6affb902598cdd40868801af271b20de754c5e3c0e0f3130449851a4518c",
+      "format": "xlsx",
+      "lang_hint": "tl",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 199477,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "2aa4806ce1209fa9c4d0763222cde71892c31080751c5eb1ef78fc90f42828a1",
+      "format": "xlsx",
+      "lang_hint": "uk",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 582476,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "7acd00aa08dfb0298f3c390d38652a3c60382b57b0be96737cc7576f2c0eacd3",
+      "format": "xlsx",
+      "lang_hint": "vi",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 10923,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "d2bf3f4258cef7fcb1cf3200214f427626eacc96ffa26e1082f20a2054b426b7",
+      "format": "xlsx",
+      "lang_hint": "zh",
+      "lang_group": "baseline_14",
+      "domain_category": "public_health_stats",
+      "source_api": "hdx_ckan",
+      "size_bytes": 9149,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "43ba8ee4d2ddb835bf0257b701855ec038fc737e992ce34ec5f2940bf2fa5deb",
+      "format": "xlsx",
+      "lang_hint": "en",
+      "lang_group": "baseline_14",
+      "domain_category": "occupational_safety",
+      "source_api": "html_portal",
+      "size_bytes": 186912,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 2,
+        "xlsx_hidden_rows_sheets": 2,
+        "xlsx_formula_sheets": 2,
+        "xlsx_drawings_textboxes": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "ba36c877369860fc3413823e9f5f6e678c988041b9f8ce1b7c8c24d09ca490c8",
+      "format": "xlsx",
+      "lang_hint": "es",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 61460,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "e09928dc36563224fcea24bf26ad1d66e1f5c00c2306122e0ed1497369c1f264",
+      "format": "xlsx",
+      "lang_hint": "fr",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 214686,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 6
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "fbee0231f245b6147af567cb2ea16ff9b8b0e8b81475656ccd0a715129af3c9a",
+      "format": "xlsx",
+      "lang_hint": "id",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 9994,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "70f74cd73d3763c800e9fd1830559fe83de49bc21ab7d3d40154fdf6f12c84eb",
+      "format": "xlsx",
+      "lang_hint": "km",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 132478,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:GREEK"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:GREEK"
+      ]
+    },
+    {
+      "sha256": "096898692943c04a42b7dde186247e68c30b02d8d15a31d15f8f7dc9abed2cd1",
+      "format": "xlsx",
+      "lang_hint": "ko",
+      "lang_group": "baseline_14",
+      "domain_category": "public_health_stats",
+      "source_api": "hdx_ckan",
+      "size_bytes": 8581,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "5e05f28449e2a140657f32e5118d4ba7ffcb650fe23eab049a58500bc1ddea3c",
+      "format": "xlsx",
+      "lang_hint": "lo",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 78934,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 3
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "f0b1e93ffaea2a42a477691eab5695b63b4f0cbaa942d2e90b7932804a1e607b",
+      "format": "xlsx",
+      "lang_hint": "mn",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 41106,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1,
+        "xlsx_formula_sheets": 3,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+      ],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "f1df3b1f1521de6bbb9e5b496e44293012a9a4ae44d4013eed79c4c39bfdb3fa",
+      "format": "xlsx",
+      "lang_hint": "my",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 639658,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "9747f83001999a17b8c8cbf118c2e20de3df721dec4b69ae2eebcb0b9c3711a5",
+      "format": "docx",
+      "lang_hint": "ne",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 121478,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 2,
+        "doc_props_xml": 2,
+        "docx_headers_footers": 2,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "7efd42cc8f9a2a28f4c950f630636474988a3b76aca3412a3004941eaa6bd725",
+      "format": "xlsx",
+      "lang_hint": "ne",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 11167,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "8cf1b595fc9ed466e307e2b39c591ddc75e9ea9e7a0808092daf64d7f28b8783",
+      "format": "xlsx",
+      "lang_hint": "pt",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 74995,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "1168fde0d59049fc89262600aa841ca478b3f4bccd6e40fe47d2c700e139706f",
+      "format": "xlsx",
+      "lang_hint": "ru",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 9038,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "dbc7f1e7fc47377d8051645227384f0d49c9e4b66af8b14f25501569edb53737",
+      "format": "xlsx",
+      "lang_hint": "th",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 11359,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "8d9dac56f22b2ae0b992e3020d99086992cf271bb98a43ca83dfa2e59050028f",
+      "format": "xlsx",
+      "lang_hint": "tl",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 315133,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 12
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "bca26bd85b9874db08a218313155d011058e822b59d0a0b438c0bba87bbf3714",
+      "format": "xlsx",
+      "lang_hint": "uk",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 651856,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "1a75db73b84a2710df64bbeef463aeb7de6d69ba36aa88bf71fe03e548fd14b6",
+      "format": "xlsx",
+      "lang_hint": "vi",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 10285,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "70014f7947e7e4bf6c71b0be72a0d234898f7ad5251ea1b5dddb1caaf287d390",
+      "format": "xlsx",
+      "lang_hint": "zh",
+      "lang_group": "baseline_14",
+      "domain_category": "public_health_stats",
+      "source_api": "hdx_ckan",
+      "size_bytes": 8876,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "d456f18423cc810868ac4862638117939cb4581b73e848726147cb225443fb0c",
+      "format": "xlsx",
+      "lang_hint": "id",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 9546,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "443e7082f80cbaaab12ca8e66044240dd1718546bf1d2906e0230e1a2796db8b",
+      "format": "xlsx",
+      "lang_hint": "sw",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 14864,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "d1778afd1d39acca95ded17ed66ead9627671f3e796b25c4d615c215119526eb",
+      "format": "xlsx",
+      "lang_hint": "ar",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 339441,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "9aacae7aca7758223321db7ee84d225c32e5396e8f383ea08c9398ce7e228beb",
+      "format": "xlsx",
+      "lang_hint": "ar",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 357209,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_DEAD_LOCAL_PATH_CDR_STRIP",
+        "LEGACY_EXTERNAL_REF_SHAPED"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1,
+        "xlsx_formula_sheets": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "bc7666537d6c073324c0ebd36bfc81313c4ef0cde08ae32b76ef815d1b0f9482",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 8918,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "35eb35f9ea5246627cdfbc1c5ec5cd315ff4803d80e3683550001c799a698a2b",
+      "format": "xlsx",
+      "lang_hint": "ar",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 271751,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "5c8a1a16681fc71972c315dc361a21a482c19fe289bf8738e17436e7c59ae60f",
+      "format": "docx",
+      "lang_hint": "es",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 606280,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 8,
+        "docx_headers_footers": 6,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "2afa49ecbc116c57d3d1b11c7a4ad91f0f0d99210cdbe94d4e679f4911515b51",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 8918,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "a259224c052be43c548e5ebc37d0ecc1251ab96254e80f2ff1b955ac8fa8b2b9",
+      "format": "xlsx",
+      "lang_hint": "ar",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 251400,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_DEAD_LOCAL_PATH_CDR_STRIP",
+        "LEGACY_EXTERNAL_REF_SHAPED"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1,
+        "xlsx_formula_sheets": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "34adcc1083011522e900d01585ed88b1eb4882c0e32ffc37962af7ea1b6ddad3",
+      "format": "xlsx",
+      "lang_hint": "en",
+      "lang_group": "baseline_14",
+      "domain_category": "occupational_safety",
+      "source_api": "html_portal",
+      "size_bytes": 674171,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1,
+        "xlsx_formula_sheets": 3,
+        "xlsx_hidden_rows_sheets": 2,
+        "xlsx_drawings_textboxes": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "3ce2e14b99fa90f4885261687195088622c5a3c7a7b2195ec6de99b954ad1ad0",
+      "format": "docx",
+      "lang_hint": "es",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 1250953,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 8,
+        "docx_headers_footers": 6,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "d042835c0cd762290cd6d89a29577be8aa504c20b33d0a9f4966c767581f8cdc",
+      "format": "xlsx",
+      "lang_hint": "es",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 494616,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 3
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "0ba039210cbe8cc21b81427a729b51a7f5720b78d05ac6c21a45a388b5b74718",
+      "format": "xlsx",
+      "lang_hint": "fr",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 519364,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 6,
+        "xlsx_sheet_hidden": 6,
+        "xlsx_defined_names": 3,
+        "xlsx_formula_sheets": 3
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "534c0e77e5c7347f2553479d9b6247da30e829a5e4318418e787d87149bb123d",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 8854,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "1100e51d8a2c9047843f229c60d8eb73fb2850b36a1a3756a61963f8291d5e3b",
+      "format": "xlsx",
+      "lang_hint": "km",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 124903,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:GREEK"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:GREEK"
+      ]
+    },
+    {
+      "sha256": "e64874bd148f373a53b58b82ce764480920bfd9827431d49e72375921939e9fe",
+      "format": "xlsx",
+      "lang_hint": "ko",
+      "lang_group": "baseline_14",
+      "domain_category": "public_health_stats",
+      "source_api": "hdx_ckan",
+      "size_bytes": 8978,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "168740861f97cfc6dcfe257026b5ef25de977d10060c48133fddd72417aa4248",
+      "format": "xlsx",
+      "lang_hint": "lo",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 34318,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:LAO"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:LAO"
+      ]
+    },
+    {
+      "sha256": "bd71d944ae4e7993ab3c553e0e16d7e0fa37db1e3f747b382c15a4b2dc7a29ad",
+      "format": "xlsx",
+      "lang_hint": "mn",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 8928,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "dc9e3c81fed35eb978d508f3ddbd637d9283282bb2ec8de3768a29c32e25a4d0",
+      "format": "xlsx",
+      "lang_hint": "my",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 87639,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER",
+        "SCRIPT_BLOCK_DISALLOWED:MYANMAR"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER"
+      ]
+    },
+    {
+      "sha256": "333d3e35a5b4052ef6770c0dc0f2d16683baa9f221e71823ecfadf7b34f1369b",
+      "format": "xlsx",
+      "lang_hint": "ne",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 10672,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "f7f26757f6c9cd54034dcc3605e7f08e5b251d7708ccf8d2ae1f379f6c948c37",
+      "format": "xlsx",
+      "lang_hint": "pt",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 32962,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "c87a8e81136a25a85bc35a544f0c70357a9759469494bb240e7f4d83c65b9982",
+      "format": "xlsx",
+      "lang_hint": "ru",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 8758,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "766860454faeeca3c99335c0ffadbaab861fd8651617787cd1729eea277cb621",
+      "format": "xlsx",
+      "lang_hint": "th",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 11222,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "b5faf9c1497480d5fdad111e73d2a054465a6f7bd6c0336a11ab53f02a86eb3a",
+      "format": "xlsx",
+      "lang_hint": "tl",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 2768216,
+      "router_exit": 12,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP",
+        "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1,
+        "xlsx_hidden_cols_sheets": 2,
+        "xlsx_formula_sheets": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:GREEK"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:GREEK"
+      ]
+    },
+    {
+      "sha256": "7909cc36fd6a73f467d4f87da2d5d6a433a4a9ff8e1ba12b4af7322629986c65",
+      "format": "xlsx",
+      "lang_hint": "uk",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 641145,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "57a0c5759ec9051b04e077f6167eae539f3d66837217927ac601b3ddcb84d2c8",
+      "format": "xlsx",
+      "lang_hint": "vi",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 934247,
+      "router_exit": 10,
+      "router_flags": [
+        "FLAG_DEAD_LOCAL_PATH_CDR_STRIP",
+        "LIVE_EXTERNAL_RELATIONSHIP"
+      ],
+      "channels": {
+        "custom_xml_parts": 6,
+        "doc_props_xml": 3,
+        "xlsx_sheet_hidden": 2,
+        "xlsx_defined_names": 12,
+        "xlsx_formula_sheets": 3,
+        "xlsx_drawings_textboxes": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ]
+    },
+    {
+      "sha256": "2da29a881805c4d83df9cb8cbdc4d3fa0ee78b662532dea4edf5cd83af5af2a9",
+      "format": "xlsx",
+      "lang_hint": "zh",
+      "lang_group": "baseline_14",
+      "domain_category": "public_health_stats",
+      "source_api": "hdx_ckan",
+      "size_bytes": 70224,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "9a1b726cd3a4626fec1ad1743b2344362d00fb621d778e5bc2a35d105fa2eb11",
+      "format": "xlsx",
+      "lang_hint": "ar",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 194806,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_DEAD_LOCAL_PATH_CDR_STRIP",
+        "LEGACY_EXTERNAL_REF_SHAPED"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1,
+        "xlsx_formula_sheets": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "f36f61b18f8809beb10f46b5221890006a4c7f17c0e3708da5ea02b1c524c07b",
+      "format": "xlsx",
+      "lang_hint": "en",
+      "lang_group": "baseline_14",
+      "domain_category": "occupational_safety",
+      "source_api": "html_portal",
+      "size_bytes": 885757,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 2,
+        "xlsx_hidden_rows_sheets": 2,
+        "xlsx_formula_sheets": 2,
+        "xlsx_drawings_textboxes": 1,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "2114a3fd787611f7af7e784486061ab3070a02662db27d63657571a637538a2e",
+      "format": "docx",
+      "lang_hint": "es",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 1816785,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 8,
+        "docx_headers_footers": 6,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "c8b49b39411e0eba316879c8b51e73e74a1dc50bd89a8e3b7094619c9b964965",
+      "format": "xlsx",
+      "lang_hint": "es",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 1607830,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 1,
+        "xlsx_defined_names": 0,
+        "xlsx_drawings_textboxes": 6,
+        "xlsx_hidden_cols_sheets": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "d32eb356270e16cf46c389a1fdbb7359d1ed225223ade949dcbfe0262e306417",
+      "format": "xlsx",
+      "lang_hint": "fr",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 577917,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 6,
+        "doc_props_xml": 3,
+        "xlsx_sheet_hidden": 3,
+        "xlsx_defined_names": 1,
+        "xlsx_formula_sheets": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "7364c65a1c9e4fcafd6b065765b8799d901193d448e0825da4ffdea5eab33d5f",
+      "format": "xlsx",
+      "lang_hint": "id",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 497975,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "270ec4abf0cbb995edef05485c7e884e0cc1228c1e63b363fbfe1da3d6255b12",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 14117,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "aefcb9d4a1917257dca4b4d64fee9d186ebe2e16ba964b54c3ef08d2faa9fe6c",
+      "format": "xlsx",
+      "lang_hint": "km",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 27874,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "319a5aef9203060b56c7cc671d7757f9b63b590c296136f7bdc6df193809525a",
+      "format": "xlsx",
+      "lang_hint": "ko",
+      "lang_group": "baseline_14",
+      "domain_category": "public_health_stats",
+      "source_api": "hdx_ckan",
+      "size_bytes": 8960,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "4fc829583f1ec024faedddcb1013ce310632c7c3d9010fb2933c3da15bdefd7f",
+      "format": "xlsx",
+      "lang_hint": "lo",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 57939,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "89c5fa32f7b53cfd01bb288dad8d6592f38d84a92e2a85a59301b967584a0d2d",
+      "format": "xlsx",
+      "lang_hint": "mn",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 8922,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "627a52e9157472788f57ff119429f511da8a086b52028cd47d375978fdd17a0f",
+      "format": "xlsx",
+      "lang_hint": "my",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 204641,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "811bcc4cb892fca52cac80cc4d31a16ba849beb1a5640fb1803b7ab4fcce30d9",
+      "format": "docx",
+      "lang_hint": "ne",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 127033,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 2,
+        "doc_props_xml": 2,
+        "docx_headers_footers": 2,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "6ad208d9d58b61e0316fd6cd807be8f87042c85b081ab6a557fba4a358ca5696",
+      "format": "xlsx",
+      "lang_hint": "ne",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 836811,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "457c515ceb71470d255751eb8e62632ba5bcc3259f9fd903cfb18bb175a452da",
+      "format": "xlsx",
+      "lang_hint": "pt",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 74959,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "3dbf2b6cf33fc25ef36e7f1f45608b7b8944888e56e455b0ea8a07ff8b7ee88f",
+      "format": "xlsx",
+      "lang_hint": "ru",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 92890,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+      ],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "d5391d8867fa97ab9a66d88e837f3d90d4ff6e3b48ccbc31e5d1a3a490fdd744",
+      "format": "xlsx",
+      "lang_hint": "sw",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 14669,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "07ed2b372b63976bb6deb05e65f5d63189239e7d5417731fa87573809254db09",
+      "format": "xlsx",
+      "lang_hint": "th",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 10505,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "ad589e9411187737e55b7b18462311e514ba53740f80db8d10237bf8b2614429",
+      "format": "xlsx",
+      "lang_hint": "tl",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 2803216,
+      "router_exit": 12,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP",
+        "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1,
+        "xlsx_hidden_cols_sheets": 2,
+        "xlsx_formula_sheets": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:GREEK"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:GREEK"
+      ]
+    },
+    {
+      "sha256": "8fc38554533d3d2a7b81df75b21f43e933442cc823b22d5ea0339f24ef6de09e",
+      "format": "xlsx",
+      "lang_hint": "uk",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 587278,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "b3b2ad60864260b5606687622c69555603c68dc10c8c01b983f8e9bdce02551d",
+      "format": "xlsx",
+      "lang_hint": "vi",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 931793,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "custom_xml_parts": 6,
+        "doc_props_xml": 3,
+        "xlsx_sheet_hidden": 2,
+        "xlsx_defined_names": 12,
+        "xlsx_formula_sheets": 3,
+        "xlsx_drawings_textboxes": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 11,
+      "lang_strict_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "lang_mhlw14_exit": 11,
+      "lang_mhlw14_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ]
+    },
+    {
+      "sha256": "352f0f0a7a07ec871522aa22e1bd7d73aed167c8166a2707abb31d0be39b745b",
+      "format": "xlsx",
+      "lang_hint": "zh",
+      "lang_group": "baseline_14",
+      "domain_category": "public_health_stats",
+      "source_api": "hdx_ckan",
+      "size_bytes": 21891,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "e4968ca39b26b023914ce734d4bfd9fc8bd84c7e882ad60e01bdd5a9b841b042",
+      "format": "xlsx",
+      "lang_hint": "ar",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 102532,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_defined_names": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "4ba671b0f1aabff3f57e36754fafbc7d7449f4f63271f9cd99baf77f21fba27a",
+      "format": "docx",
+      "lang_hint": "es",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 1861402,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 3,
+        "custom_xml_parts": 8,
+        "docx_headers_footers": 6,
+        "docx_footnotes_endnotes": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "b77847ff9aeda084e6911a62f76919ffe628a73dc11808650d56cb47eb1da442",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 321521,
+      "router_exit": 0,
+      "router_flags": [],
+      "channels": {
+        "doc_props_xml": 2
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "41d65fd50530afc5afb8984d904d2fc50574562c58fbcb0ad77b86680485facf",
+      "format": "xlsx",
+      "lang_hint": "id",
+      "lang_group": "baseline_14",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 763131,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_sheet_hidden": 1,
+        "xlsx_defined_names": 6,
+        "xlsx_hidden_cols_sheets": 1,
+        "xlsx_formula_sheets": 1,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    },
+    {
+      "sha256": "119f3fdeabe99d92ab1eac23526b87b0bfe3d5f31fecc8f23a0c5d36e855df81",
+      "format": "xlsx",
+      "lang_hint": "sw",
+      "lang_group": "peripheral",
+      "domain_category": "disaster_safety",
+      "source_api": "hdx_ckan",
+      "size_bytes": 13173,
+      "router_exit": 0,
+      "router_flags": [
+        "FLAG_EXTERNAL_HYPERLINK_HTTP"
+      ],
+      "channels": {
+        "doc_props_xml": 2,
+        "xlsx_white_font_style": 1
+      },
+      "visible_m3": [],
+      "hidden_m3": [],
+      "lang_strict_exit": 0,
+      "lang_strict_codes": [],
+      "lang_mhlw14_exit": 0,
+      "lang_mhlw14_codes": []
+    }
+  ]
+}
