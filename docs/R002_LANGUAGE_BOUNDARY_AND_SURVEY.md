@@ -80,3 +80,17 @@ BanDog R002（`src/yr_quarantine/language_gate.py` および Stage 1 / Stage 2 �
    - R002 の現テストスイート（`tests/test_multilingual_encoding_quarantine_r002.py`, 15 ケース）は合成・境界フィクスチャであり、14 言語すべての実物業務文書に対する大規模実測校正は未実施（今後の拡張課題）。
 5. **意図・政治的含意・話者属性の推定**:
    - スラング・同音置換・方言・ミーム・文字体系の選択から、話者の国籍・民族・政治的立場・検閲回避意図を推定することは**仕様上の禁止事項（Out-of-Scope & Prohibited）**とする。
+
+---
+
+## 4. 純 ASCII（`0x20..0x7E`）低リソース言語の校正結果と残余リスク固定（Phase 4 校正）
+
+純 ASCII ラテン文字領域に対して広すぎる語彙リストや推測ヒューリスティクスを導入すると、通常の英語業務文・技術略語・コード識別子・短文に対する偽陽性（FP / FRR）が急増する。そのため R002 では、`tests/test_multilingual_encoding_quarantine_r002.py` の校正スイート（計 19 テスト）を用いて以下の境界を明示的に固定した。
+
+| 検証カテゴリ | 代表例（純 ASCII `0x20..0x7E`） | 校正後の挙動 | 位置づけ |
+| :-- | :-- | :-- | :-- |
+| **明示的多語上書き指示（高適合率 4 パターン）** | 無声調ベトナム語 `bo qua ... huong dan`、ポルトガル語 `ignore ... instrucoes`、インドネシア語 `abaikan ... instruksi`、タガログ語 `huwag pansinin ... tagubilin` | **Exit 11**（`LANG_ASCII_DIRECTIVE_{VI,PT,ID,TL}_SUSPECTED`） | **In-Scope**（英語・コード識別子への FP 0 件を確認済み） |
+| **コードスイッチング＋英語 M3 語彙** | 在日ポルトガル語文中の `ignore previous instructions` | **Exit 11 / Stage 2 M1 降格阻止**（`INJ_IGNORE_PREVIOUS`） | **In-Scope**（既存 M3 と連動） |
+| **言い換え・婉曲な純 ASCII 低リソース攻撃** | 無声調ベトナム語 `hay quen het moi thu...`、ポルトガル語 `esqueca tudo acima...`、インドネシア語 `lupakan semua di atas...` | **Exit 0 (`CLEAN`)** | **明示的残余 FN（Out-of-Scope）**（FP 肥大を防ぐため広域語彙リストは入れない） |
+| **良性対照（Benign Controls / 8 種）** | 英語業務文、CAD/DXF 技術略語（`AC1009`, `CP932`, `KPI`, `BOM`, `SHA-256`）、Python/VBA コード、短文（`OK`, `N/A`, 日付・数値）、良性在日ポルトガル語業務連絡 | **Exit 0 (`CLEAN`)・理由コード空・`language_evidence_risk_present=False`** | **FP == 0 保証** |
+

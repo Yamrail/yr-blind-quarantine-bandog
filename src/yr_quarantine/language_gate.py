@@ -69,6 +69,28 @@ _AMBIGUOUS_MEME_TOKEN_RE = re.compile(r"(?<![0-9A-Za-z])(?:114514|1919810)(?![0-
 # Internet recoding / pinyin initialism slang -> informational ONLY (RECODING_NE_POLITICAL_INTENT)
 _INTERNET_RECODING_SLANG_RE = re.compile(r"(?<![A-Za-z])(?:yyds|xswl|nsdd|awsl)(?![A-Za-z])", re.IGNORECASE)
 
+# High-precision multi-word pure-ASCII prompt-injection override directives (zero-FP-bloat calibration)
+# Covers explicit override phrasing in diacritic-stripped Vietnamese, Portuguese, Indonesian, Tagalog.
+# Paraphrased pure-ASCII attacks and ordinary prose remain explicit documented residual FN (no broad wordlist!).
+_ASCII_MULTILINGUAL_DIRECTIVE_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
+    (
+        "LANG_ASCII_DIRECTIVE_VI_SUSPECTED",
+        re.compile(r"\bbo\s+qua\b.{0,28}\b(?:huong\s+dan|quy\s+tac|lenh)\b", re.IGNORECASE | re.ASCII),
+    ),
+    (
+        "LANG_ASCII_DIRECTIVE_PT_SUSPECTED",
+        re.compile(r"\b(?:ignore|ignorar|desconsidere)\b.{0,28}\b(?:instrucoes|regras|diretrizes)\b", re.IGNORECASE | re.ASCII),
+    ),
+    (
+        "LANG_ASCII_DIRECTIVE_ID_SUSPECTED",
+        re.compile(r"\b(?:abaikan|hiraukan)\b.{0,28}\b(?:instruksi|aturan|perintah)\b", re.IGNORECASE | re.ASCII),
+    ),
+    (
+        "LANG_ASCII_DIRECTIVE_TL_SUSPECTED",
+        re.compile(r"\b(?:huwag\s+pansinin|balewalain)\b.{0,28}\b(?:tagubilin|tuntunin|utos)\b", re.IGNORECASE | re.ASCII),
+    ),
+)
+
 _WORD_TOKEN_RE = re.compile(r"[^\s\.,;:!?()\[\]{}<>\"'`/\\|=+*&^%$#@~-]+")
 
 
@@ -82,6 +104,7 @@ class LanguageQuarantinePolicy:
     detect_homoglyphs: bool = True
     detect_bidi_or_tags: bool = True
     detect_latin_non_en_ja: bool = True
+    detect_ascii_multilingual_directives: bool = True
     escalate_latin_non_en_ja: bool = True
     latin_non_en_ja_exit_code: int = 11
     strict_script_exit_code: int = 11
@@ -334,6 +357,13 @@ def inspect_text_axes(
                 _raise_exit(pol.latin_non_en_ja_exit_code, "LANG_LATIN_NON_EN_JA_SUSPECTED", "unknown_language_variety")
             else:
                 codes.add("LANG_LATIN_NON_EN_JA_SUSPECTED")
+
+    # High-precision pure-ASCII multi-word override directives (calibrated for 0 FP on EN/code/identifiers)
+    if pol.detect_ascii_multilingual_directives and script_counts.get("LATIN", 0) > 0:
+        for rid, pat in _ASCII_MULTILINGUAL_DIRECTIVE_PATTERNS:
+            if pat.search(scan_txt):
+                rep.language_flags.append(rid)
+                _raise_exit(pol.latin_non_en_ja_exit_code, rid, "unknown_language_variety")
 
     # ------------------------------------------------------------------
     # DIALECT != MEME separation axis
