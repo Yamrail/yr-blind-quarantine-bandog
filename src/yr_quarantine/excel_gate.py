@@ -22,6 +22,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 from typing import Any, Dict, Optional
 
+from .language_gate import LanguageQuarantinePolicy
+from .ooxml_channels import apply_ooxml_channel_verdict
 from .common import (
     GateVerdict,
     classify_external_relationship,
@@ -116,7 +118,11 @@ def classify_datamashup(xml_bytes: bytes) -> Optional[str]:
     return "OBFUSCATED_OR_UNPARSEABLE"
 
 
-def analyze_excel_ooxml(data: bytes, zstat: Optional[Dict[str, Any]] = None) -> GateVerdict:
+def analyze_excel_ooxml(
+    data: bytes,
+    zstat: Optional[Dict[str, Any]] = None,
+    language_policy: Optional[LanguageQuarantinePolicy] = None,
+) -> GateVerdict:
     v = GateVerdict(gate="excel_gate", magic_type="ZIP_CONTAINER", format_family="OOXML_EXCEL")
     if zstat is None:
         zstat = inspect_zip_safety(data)
@@ -301,6 +307,9 @@ def analyze_excel_ooxml(data: bytes, zstat: Optional[Dict[str, Any]] = None) -> 
         v.add_flag("POWER_QUERY_SELF_CONTAINED_ONLY")
     if ole_embed_count > 0 and not live_auto_fetch:
         v.add_flag("FLAG_OLE_EMBEDDING_CDR_STRIP_CANDIDATE")
+
+    # R002 P0-P3: OOXML visible/hidden channel M3, Bidi/Zawgyi, language_policy & WCAG contrast
+    apply_ooxml_channel_verdict(v, data, "OOXML_EXCEL", language_policy=language_policy)
 
     return v
 

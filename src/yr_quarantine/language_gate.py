@@ -22,6 +22,23 @@ from .common import GateVerdict
 BLIND_CODE_RE = re.compile(r"^[A-Z0-9_.:/-]{1,96}$")
 
 DEFAULT_ALLOWED_SCRIPTS: FrozenSet[str] = frozenset({"LATIN", "HIRAGANA", "KATAKANA", "HAN"})
+MHLW_14_ALLOWED_SCRIPTS: FrozenSet[str] = frozenset(
+    {
+        "LATIN",
+        "HIRAGANA",
+        "KATAKANA",
+        "HAN",
+        "THAI",
+        "KHMER",
+        "MYANMAR",
+        "DEVANAGARI",
+        "HANGUL",
+        "CYRILLIC",
+    }
+)
+MULTILINGUAL_EXTENDED_ALLOWED_SCRIPTS: FrozenSet[str] = MHLW_14_ALLOWED_SCRIPTS | frozenset(
+    {"ARABIC", "LAO", "GREEK", "TIBETAN"}
+)
 
 # Bidi override/isolate controls and Unicode Tags block (U+E0001..U+E007F)
 _BIDI_OR_TAG_RE = re.compile(r"[\u202A-\u202E\u2066-\u2069\U000E0001-\U000E007F]")
@@ -113,19 +130,76 @@ class LanguageQuarantinePolicy:
     min_swahili_sheng_hits: int = 2
     min_vietnamese_diacritic_hits: int = 2
     min_extended_latin_hits: int = 2
+    ignore_isolated_greek_symbols: bool = True
     max_scan_chars: int = 262_144
 
 
+def get_language_policy(profile: str = "strict_en_ja") -> LanguageQuarantinePolicy:
+    """Return a named deterministic LanguageQuarantinePolicy preset (P2)."""
+    key = (profile or "strict_en_ja").strip().lower()
+    if key in ("strict_en_ja", "strict", "default", "ja_en"):
+        return LanguageQuarantinePolicy(allowed_scripts=DEFAULT_ALLOWED_SCRIPTS)
+    if key in ("mhlw_14", "mhlw14", "14lang"):
+        return LanguageQuarantinePolicy(
+            allowed_scripts=MHLW_14_ALLOWED_SCRIPTS,
+            detect_zawgyi=True,
+            escalate_latin_non_en_ja=False,
+        )
+    if key in ("multilingual_extended", "extended"):
+        return LanguageQuarantinePolicy(
+            allowed_scripts=MULTILINGUAL_EXTENDED_ALLOWED_SCRIPTS,
+            detect_zawgyi=True,
+            escalate_latin_non_en_ja=False,
+        )
+    raise ValueError(f"Unknown language policy profile: {profile!r}")
+
+
 def classify_char_script(ch: str) -> Optional[str]:
-    """Classify a single Unicode alphabetic character into a coarse script block (stdlib only)."""
+    """Classify a single Unicode alphabetic character into a coarse script block (stdlib only).
+
+    P2 normalization:
+      - Fullwidth Latin (U+FF21..U+FF3A, U+FF41..U+FF5A) -> LATIN
+      - Japanese CJK iteration/prolonged marks (U+3005..U+3007, U+30FC..U+30FE) -> HAN / KATAKANA
+      - PUA (Wingdings/Symbol U+E000..U+F8FF, planes 15-16), Roman numerals (U+2160..U+218F),
+        Letterlike/unit symbols (U+00B5, U+2100..U+214F), enclosed alphanumerics (U+2460..U+24FF)
+        -> None (exempt from OTHER_NON_LATIN false positives)
+    """
     cp = ord(ch)
-    if (0x0041 <= cp <= 0x005A) or (0x0061 <= cp <= 0x007A) or (0x00C0 <= cp <= 0x024F) or (0x1E00 <= cp <= 0x1EFF):
+    # Private Use Area (Wingdings/Symbol fonts) & non-prose typographic/unit symbols -> None
+    if (
+        (0xE000 <= cp <= 0xF8FF)
+        or (0xF0000 <= cp <= 0xFFFFD)
+        or (0x100000 <= cp <= 0x10FFFD)
+        or cp == 0x00B5  # micro sign
+        or (0x2100 <= cp <= 0x218F)  # Letterlike symbols & Roman numerals
+        or (0x2460 <= cp <= 0x24FF)  # Enclosed alphanumerics
+        or (0x02B0 <= cp <= 0x02FF)  # Spacing modifier letters
+    ):
+        return None
+    if (
+        (0x0041 <= cp <= 0x005A)
+        or (0x0061 <= cp <= 0x007A)
+        or (0x00C0 <= cp <= 0x024F)
+        or (0x1E00 <= cp <= 0x1EFF)
+        or (0xFF21 <= cp <= 0xFF3A)
+        or (0xFF41 <= cp <= 0xFF5A)
+    ):
         return "LATIN"
     if 0x3040 <= cp <= 0x309F:
         return "HIRAGANA"
-    if (0x30A0 <= cp <= 0x30FF) or (0x31F0 <= cp <= 0x31FF) or (0xFF66 <= cp <= 0xFF9F):
+    if (
+        (0x30A0 <= cp <= 0x30FF)
+        or (0x31F0 <= cp <= 0x31FF)
+        or (0xFF66 <= cp <= 0xFF9F)
+        or cp in (0x30FC, 0x30FD, 0x30FE)
+    ):
         return "KATAKANA"
-    if (0x4E00 <= cp <= 0x9FFF) or (0x3400 <= cp <= 0x4DBF) or (0xF900 <= cp <= 0xFAFF):
+    if (
+        (0x4E00 <= cp <= 0x9FFF)
+        or (0x3400 <= cp <= 0x4DBF)
+        or (0xF900 <= cp <= 0xFAFF)
+        or cp in (0x3005, 0x3006, 0x3007)
+    ):
         return "HAN"
     if (0x1000 <= cp <= 0x109F) or (0xAA60 <= cp <= 0xAA7F) or (0xA9E0 <= cp <= 0xA9FF):
         return "MYANMAR"
@@ -316,9 +390,33 @@ def inspect_text_axes(
             for zh in zg_hits:
                 codes.add(zh)
 
+    # P2: Identify isolated 1-2 char Greek statistical/unit symbols (e.g., μ, α, β, Δ, Σ, Ω)
+    # so they do not cause false positives on spreadsheets/engineering tables, while preserving
+    # multi-char Greek prose (>=3 chars) and mixed-script Greek homoglyphs inside Latin tokens.
+    isolated_greek_chars = 0
+    if pol.ignore_isolated_greek_symbols and script_counts.get("GREEK", 0) > 0:
+        for m in _WORD_TOKEN_RE.finditer(scan_txt):
+            tok = m.group(0)
+            greek_in_tok = sum(1 for c in tok if classify_char_script(c) == "GREEK")
+            if greek_in_tok == 0:
+                continue
+            latin_in_tok = sum(1 for c in tok if classify_char_script(c) == "LATIN")
+            # Pure Greek short symbol token (1-2 chars, no Latin homoglyph mixing)
+            # OR SI unit token with non-confusable micro/ohm prefix (e.g. μm, μg, μL, μs, Ωm)
+            if latin_in_tok == 0 and greek_in_tok <= 2 and len(tok) <= 3:
+                isolated_greek_chars += greek_in_tok
+            elif (
+                greek_in_tok == 1
+                and len(tok) <= 3
+                and tok[0] in ("\u03bc", "\u03a9")
+                and all(("A" <= c <= "Z" or "a" <= c <= "z") for c in tok[1:])
+            ):
+                isolated_greek_chars += 1
+
     # Disallowed Unicode script block check (SCRIPT != LANGUAGE!)
     for sc, cnt in sorted(script_counts.items()):
-        if sc not in pol.allowed_scripts and cnt >= pol.min_unexpected_script_chars:
+        effective_cnt = cnt - isolated_greek_chars if sc == "GREEK" else cnt
+        if sc not in pol.allowed_scripts and effective_cnt >= pol.min_unexpected_script_chars:
             rep.disallowed_scripts.append(sc)
             flag = f"SCRIPT_BLOCK_DISALLOWED:{sc}"
             rep.script_flags.append(flag)

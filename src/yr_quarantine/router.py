@@ -227,9 +227,9 @@ def route_bytes(
         else:
             ooxml_family = _detect_ooxml_family(zstat["member_names"])
             if ooxml_family == "OOXML_EXCEL":
-                v = analyze_excel_ooxml(data, zstat=zstat)
+                v = analyze_excel_ooxml(data, zstat=zstat, language_policy=language_policy)
             elif ooxml_family in ("OOXML_WORD", "OOXML_POWERPOINT"):
-                v = analyze_office_ooxml(data, ooxml_family, zstat=zstat)
+                v = analyze_office_ooxml(data, ooxml_family, zstat=zstat, language_policy=language_policy)
             elif ooxml_family == "OOXML_OTHER":
                 v = GateVerdict(gate="router", magic_type=magic, format_family="OOXML_OTHER")
                 v.escalate(12, "UNSUPPORTED_OOXML_FAMILY")
