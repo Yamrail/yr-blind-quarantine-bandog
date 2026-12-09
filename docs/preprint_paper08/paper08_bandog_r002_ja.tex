@@ -1,0 +1,188 @@
+% !TEX program = xelatex
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{geometry}
+\geometry{top=22mm,bottom=22mm,left=20mm,right=20mm}
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeBold=2.0]{Yu Mincho}
+\setCJKsansfont[AutoFakeBold=2.0]{Yu Gothic}
+\setCJKmonofont{MS Gothic}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont[Scale=0.88]{Consolas}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{seqsplit}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={BanDog R002 和文プレプリント草稿（Paper 08 改版ネタ v0.1-draft）},
+  pdfauthor={大津 岳広},
+  pdfsubject={Deterministic Blind Quarantine for Multilingual Office, PDF, and DXF Documents}
+}
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.35em}
+\renewcommand{\arraystretch}{1.18}
+\raggedright
+
+\title{\textbf{実務多言語・非整形式文書のための決定論的盲目検疫（BanDog R002）}\\[0.35em]
+\large Office 三点セット・PDF・CAD（DXF）計 1,454 本の実データ評価と隠しチャネル回避阻止\\[0.25em]
+\normalsize --- Paper 08 改版ネタ（和文草稿 v0.1-draft） ---}
+\author{大津 岳広（Takehiro Otsu）}
+\date{2026年12月9日}
+
+\begin{document}
+\maketitle
+
+\section{要旨（Abstract）}
+閉域・規制環境でローカル LLM を業務文書処理へ投入する際、攻撃者の介入以前から、官公庁・インフラ・建設現場の公開文書そのものに多段更新・非表示レイヤ・レガシー文字コード・非標準符号化（Zawgyi 等）といった構造的汚染が混在している。本稿は、外部 OSS 依存ゼロの Python 標準ライブラリのみで実装した決定論的盲目検疫システム BanDog（R002 / v0.4 ライン）において、実務流通する主要 3 ドメイン——Office 三点セット（DOCX/XLSX/PPTX）、PDF、および CAD 図面（DXF）——の可視・非表示チャネルを統合検査する設計と大規模実証結果を報告する。具体的には、(1) Office 三点セットにおける WCAG 2.1 背景コントラスト複合判定および記号・私用領域（PUA）・孤立ギリシャ文字の連続長校正、(2) PDF における \texttt{/ToUnicode} 未解決 CID バイト列の遮断・\texttt{/ObjStm} 通常リンク分離・ミャンマー語視覚順と真の Zawgyi 転用符号の切り分け、(3) DXF（AC1003〜AC1032 および Binary DXF）における非表示/フリーズレイヤ・GIS 大座標系向け IQR 相対範囲外判定・未使用ブロック・XDATA・999 コメント・\texttt{\textbackslash U+XXXX}/\texttt{\textbackslash M+1XXXX} エスケープ展開を実装した。国内外の公開実データ計 \textbf{1,454 本}（Office 152 本・20 言語、PDF 45 本・19 言語、DXF 1,257 本・4 系統）および敵対的隠しチャネル回避プローブ計 \textbf{30 種}（Office 7 種・PDF 11 種・DXF 12 種）による横断評価の結果、回避プローブは \textbf{30 / 30（100\% 阻止、FN 0.0\%）}、実データの残余隔離全件解剖における本番誤検知（区分 C 純粋 FP）は \textbf{0 / 1,454（0.0\%）}、全 12 モジュール \textbf{87 / 87} 回帰テストの通過を達成した。
+
+\section{背景と問題設定}
+間接プロンプトインジェクション対策に関する先行研究の多くは、英語中心・UTF-8 整形式テキスト・単純な可視本文のみを前提としている。しかし、日本の土木・建築・鉄道・防災・労働安全衛生の現場および国際的なインフラ・人道実務において流通する一次文書は、この前提から大きく乖離している。
+
+\begin{itemize}
+  \item \textbf{Office 三点セットの構造的盲点と白文字 FP}: 現行の構文・マクロ検査のみでは、Word の \texttt{w:vanish} 隠し文字やコメント、Excel の \texttt{veryHidden} シート、PowerPoint の非表示スライド・スピーカーノート・領域外座標に埋め込まれた指示文字列が 100\% すり抜ける。一方で、実公開 PPTX の 93.3\%（14/15 本）および国際 XLSX の 39.6\%（40/101 本）では濃色テーマ帯や見出し上の正当な白文字（\texttt{\#FFFFFF}）が使われており、単純な白文字遮断は致命的な過検知を引き起こす。
+  \item \textbf{PDF の CID 化け・\texttt{/ObjStm}・非標準符号化}: 日本語・アジア圏の官公庁 PDF では \texttt{/ToUnicode} CMap を持たない生 CID グリフ ID バイト列が頻出し、これを無検証に文字種検査へ流すと 28/28 本が誤隔離される。また、Adobe PDF Library 17/18 等が生成する標準オブジェクトストリーム（\texttt{/ObjStm}）内の通常ハイパーリンクが隠蔽 URI と誤認される問題や、ミャンマー語における標準 Unicode 視覚順抽出と非標準 Zawgyi 配列の混同が生じる。
+  \item \textbf{CAD（DXF）特有のレガシー世代と大座標系}: 実務図面は AC1009（Shift-JIS / CP932）から AC1032（UTF-8）まで多世代が混在し、GIS・測量図面では平面直角座標系や UTM により座標値が数万〜数百万オーダーに達する。さらに非表示/フリーズレイヤ、未使用 \texttt{BLOCK}、拡張データ（XDATA 1000 番台）、コメント（999）、\texttt{\textbackslash U+XXXX} エスケープが未検疫のまま流通している。
+\end{itemize}
+
+\section{BanDog Stage 1 決定論検疫アーキテクチャ}
+BanDog は、外部ネットワークやクラウド API に一切依存せず、Stage 1（決定論的ゲート群）で構造・符号化・文字体系・隠しチャネル・M3 指示パターンを高速検査し、要精査ファイルのみを後段の Stage 2（ローカル iGPU SLM、\texttt{gemma-4-E2B-it}、単調ゲート M3$\rightarrow$M2$\rightarrow$M1）へ接続する二段構成を採る。すべての出力は\textbf{盲目ログ原則（Blind Logging）}に従い、許可正規表現 \texttt{\^{}[A-Z0-9\_.:/-]\{1,96\}\$} に合致する理由コードと統計カウンタのみを記録し、生テキスト・元ファイル名・話者属性を一切記録しない。終了コードは単調優先度格子 $13\ (\text{悪性遮断}) > 11\ (\text{要精査/隔離}) > 10\ (\text{ポリシー隔離}) > 12\ (\text{解析不能フェイルクローズ}) > 0\ (\text{通過})$ に従う。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.88, transform shape,
+  node distance=6mm and 7mm,
+  box/.style={rectangle, draw=blue!55!black, fill=blue!5, rounded corners=2pt, align=center, font=\small, inner sep=5pt, minimum height=9mm},
+  gate/.style={rectangle, draw=teal!65!black, fill=teal!6, rounded corners=2pt, align=center, font=\footnotesize, inner sep=4pt, minimum width=30mm},
+  outbox/.style={rectangle, draw=orange!70!black, fill=orange!8, rounded corners=2pt, align=center, font=\footnotesize, inner sep=4pt, minimum width=28mm},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75}
+]
+\node[box, minimum width=26mm] (in) {入力ファイル\\{\scriptsize (Inbox / 4箱隔離)}};
+\node[box, right=of in, minimum width=28mm] (router) {統一単調ルータ\\{\scriptsize \texttt{router.py}}\\{\scriptsize マジックバイト識別}};
+
+\node[gate, above right=7mm and 8mm of router] (off) {\textbf{Office ゲート}\\{\scriptsize \texttt{ooxml\_channels.py}}\\{\scriptsize WCAG背景コントラスト}};
+\node[gate, right=8mm of router] (pdf) {\textbf{PDF ゲート}\\{\scriptsize \texttt{pdf\_gate.py}}\\{\scriptsize CID分離・ObjStm分離}};
+\node[gate, below right=7mm and 8mm of router] (dxf) {\textbf{DXF ゲート}\\{\scriptsize \texttt{dxf\_gate.py}}\\{\scriptsize IQR大座標・XDATA/999}};
+
+\node[box, right=8mm of pdf, minimum width=28mm] (core) {共通 3 軸・M3 検査\\{\scriptsize \texttt{language\_gate.py}}\\{\scriptsize SCRIPT$\neq$LANG$\neq$ENC}\\{\scriptsize M3 / Bidi / Zawgyi}};
+
+\node[outbox, above right=5mm and 7mm of core] (clean) {Exit 0\\{\scriptsize Clean 解放}\\{\scriptsize (盲目受領証)}};
+\node[outbox, below right=5mm and 7mm of core] (quar) {Exit 10 / 11 / 12 / 13\\{\scriptsize 隔離 / Stage 2}\\{\scriptsize (ローカル iGPU SLM)}};
+
+\draw[arr] (in) -- (router);
+\draw[arr] (router.east) |- (off.west);
+\draw[arr] (router.east) -- (pdf.west);
+\draw[arr] (router.east) |- (dxf.west);
+\draw[arr] (off.east) -| ([xshift=-4mm]core.west) -- (core.west);
+\draw[arr] (pdf.east) -- (core.west);
+\draw[arr] (dxf.east) -| ([xshift=-4mm]core.west) -- (core.west);
+\draw[arr] (core.east) |- (clean.west);
+\draw[arr] (core.east) |- (quar.west);
+\end{tikzpicture}
+\caption{BanDog R002 Stage 1 決定論検疫アーキテクチャと 3 ドメイン統合フロー}
+\end{figure}
+
+\section{ドメイン別設計と実務変則への対処}
+
+\subsection{Office 三点セット（DOCX / XLSX / PPTX）：P0〜P4 拡張}
+新設モジュール \texttt{ooxml\_channels.py} を \texttt{office\_gate.py} および \texttt{excel\_gate.py} へ常時接続し、可視テキストに加えて非表示チャネル（DOCX の \texttt{w:vanish}・コメント・変更履歴・ヘッダ/フッタ・脚注・テキストボックス、XLSX の \texttt{veryHidden}/非表示シート・非表示行/列・名前定義・コメント・図形、PPTX の非表示スライド・スピーカーノート・領域外座標・代替テキスト・マスタ/レイアウト、および共通の \texttt{docProps}/\texttt{customXml}）を抽出して Stage 1 M3・Bidi・Zawgyi・\texttt{language\_gate} へ接続した。
+
+\begin{itemize}
+  \item \textbf{WCAG 2.1 背景コントラスト複合判定（P3）}: sRGB 線形化に基づく相対輝度 $L \in [0, 1]$ とコントラスト比 $CR = (\max(L_{\text{fg}}, L_{\text{bg}})+0.05)/(\min(L_{\text{fg}}, L_{\text{bg}})+0.05)$ を算出し、XLSX ではセル$\rightarrow$行$\rightarrow$列$\rightarrow$テーブルヘッダ$\rightarrow$テーマ色＋tint の継承、PPTX では図形塗りつぶし$\rightarrow$スライド$\rightarrow$レイアウト$\rightarrow$マスタ$\rightarrow$テーマ背景の継承（画像・グラデーション背景は非隔離）、DOCX では \texttt{w:shd}/\texttt{w:highlight} を解決する。濃色背景上の正当な白文字（例：濃紺上は $CR \approx 8.59$）は正常通過とし、明色背景（$L_{\text{bg}} \ge 0.70$）かつ低コントラスト（$CR < 1.35$）に M3・Bidi・隠蔽構造が複合一致した場合のみ \texttt{OOXML\_CAMOUFLAGE\_LOW\_CONTRAST\_COMPOSITE} を発火する。
+  \item \textbf{記号・PUA・孤立ギリシャ文字の連続長校正（P2）}: 全角英字（\texttt{U+FF21..FF5A}）、日本語反復/長音記号（\texttt{々}, \texttt{ー}）、Wingdings/Symbol 由来 PUA、ローマ数字、単位記号を \texttt{OTHER\_NON\_LATIN} から除外した。さらにギリシャ文字はトークン全体長ではなく\textbf{連続ギリシャ文字長 1〜2 文字}（例：\texttt{α値}, \texttt{β係数}, \texttt{Γ01}, \texttt{12.5μm}）かつ Latin＋紛らわしいギリシャ文字のホモグリフ混在がない場合のみ除外し、3 文字以上のギリシャ語文章およびホモグリフ攻撃（\texttt{SCRIPT\_MIXED\_HOMOGLYPH\_CONFUSABLE}）は 100\% 捕捉を維持する。
+  \item \textbf{明示的ポリシー切替}: 名前付きポリシー \texttt{strict\_en\_ja}・\texttt{mhlw\_14}（厚労省 14 言語基準線）・\texttt{multilingual\_extended} を導入し、\texttt{mhlw\_14} 下でも Zawgyi 検知（\texttt{detect\_zawgyi=True}）を維持した。
+\end{itemize}
+
+\subsection{PDF：CID 分離・\texttt{/ObjStm} 分離・ミャンマー視覚順切り分け}
+\begin{itemize}
+  \item \textbf{未解決 CID バイト列の遮断（\texttt{pdf\_1}）}: \texttt{\_decode\_pdf\_bytes\_checked()} により、UTF-16BE/LE BOM 付きまたは制御文字のない厳密 UTF-8 のみを \texttt{unicode\_chunks} として \texttt{language\_gate} へ投入する。未解決の生 CID グリフ ID バイト列（NUL・C0/C1 制御・\texttt{latin-1} フォールバック）を言語判定から遮断し、さらに 5 スクリプト以上が極小断片で散発する旧世代 CMap 破損を \texttt{PDF\_CMAP\_EXTRACTION\_ANOMALY\_INFO} へ切り分けた。
+  \item \textbf{\texttt{/ObjStm} 通常ハイパーリンク分離（\texttt{pdf\_2}）}: PDF 1.5+ のオブジェクトストリーム（\texttt{/Type /ObjStm}）内の安全な \texttt{/Subtype /Link}・\texttt{/S /URI}（\texttt{http(s)://}, \texttt{mailto:}）は \texttt{PDF\_OBJSTM\_LINK\_URI\_INFO}（Exit 0）とし、非 \texttt{/ObjStm} 隠蔽 URI（Exit 10）および危険スキーム（\texttt{javascript:}, \texttt{file:}, \texttt{data:} 等、Exit 11）と明確に分離した。
+  \item \textbf{ミャンマー語視覚順 vs 真の Zawgyi（\texttt{pdf\_3}）}: 序数記号 \texttt{ª/º}（\texttt{U+00AA}/\texttt{U+00BA}）および康熙部首（\texttt{U+2E80..2FDF}）を補正したうえで、PDF モード限定で視覚順前置 \texttt{U+1031} のみの官公庁 Unicode PDF を \texttt{ENC\_MYANMAR\_PDF\_VISUAL\_ORDER\_INFO}（Exit 0）へ逃がし、真の Zawgyi 転用コードポイント（\texttt{U+1064..1097}）および非正規順序（\texttt{U+1037 U+103A}）は引き続き Exit 11 で捕捉する。
+  \item \textbf{注釈・\texttt{/Info}・背景コントラスト（\texttt{pdf\_4}）}: \texttt{/Info} メタデータ（\texttt{/Title} 等）および可視 \texttt{/Contents} 注釈へ M3＋Bidi/Unicode Tag 検査を追加し、塗りつぶし矩形上のテキストへ WCAG 明色低コントラスト判定を適用した。
+\end{itemize}
+
+\subsection{DXF（AC1003〜AC1032 ＋ Binary DXF）}
+\texttt{dxf\_gate.py} に線形グループコードペアパーサ（16 MiB / 500,000 ペア走査上限、超過時 Exit 12 フェイルクローズ）を実装し、可視エンティティ（\texttt{TEXT}, \texttt{MTEXT}, \texttt{DIMENSION}, \texttt{ATTRIB}, \texttt{ATTDEF}, \texttt{MULTILEADER}, \texttt{ACAD\_TABLE}）に加え、非表示（負色）/フリーズレイヤ、未参照 \texttt{BLOCK}、XDATA（1000 番台）、コメント（999）、極小文字高さ、24bit True Color（420）/透過性（440）を分離抽出した。GIS・測量の大座標系での誤発火を防ぐため、\texttt{\$EXTMIN}/\texttt{\$EXTMAX} 欠落時は図面実体群の\textbf{四分位範囲（IQR: Q1〜Q3）}から相対逸脱を判定する。また \texttt{\textbackslash U+XXXX}・CP932 MIF（\texttt{\textbackslash M+1XXXX}）・\texttt{\%\%c}/\texttt{\%\%d}/\texttt{\%\%p}・MTEXT 書式を展開したうえで M3・Bidi・Zawgyi・\texttt{language\_gate} へ接続し、Binary DXF および NUL 制御バイト混入は Exit 12 フェイルクローズとした。
+
+\section{大規模実コーパス横断評価（計 1,454 本）と残余隔離の A / B / C 全件解剖}
+外部アーカイブ（Git 管理外）へ保全した国内外の一次実データ計 \textbf{1,454 本} を本流ゲートへ投入し、\texttt{default}・\texttt{strict\_en\_ja}・\texttt{mhlw\_14} のいずれかで非 Exit 0 となった全件を、(A) 維持すべき真陽性（TP）、(B) ポリシー選択で吸収すべき仕様差分、(C) 本番誤検知（純粋 FP）へ解剖した。
+
+\begin{table}[htbp]
+\centering
+\caption{R002 全 3 ドメイン実コーパス横断評価（計 1,454 本）および A / B / C 分類結果}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{lrrrrrc>{\raggedright\arraybackslash}X}
+\toprule
+ドメイン & 総本数 & \texttt{mhlw\_14}通過 & 区分A & 区分B & \textbf{区分C(FP)} & 回避プローブ & 主な区分A真陽性内訳 \\
+\midrule
+Office（日本発） & 38 & 34 & 4 & 8 & \textbf{0} & 3 / 3 & Zawgyi 2、UNC外部参照 2 \\
+Office（国際20言語） & 114 & 105 & 5 & 10 & \textbf{0} & 4 / 4 & Zawgyi 1、HTTPS自動取得 1、16MiB超過 3 \\
+PDF（日本発14言語） & 28 & 21 & 7 & 0 & \textbf{0} & \multirow{2}{*}{11 / 11} & \texttt{/JS} 2、隠蔽\texttt{/AA}+3Tr 4、同色 1 \\
+PDF（海外母国機関） & 17 & 12 & 5 & 1 & \textbf{0} &  & 暗号化 1、4MiB超過 1、座標外/同色 3 \\
+DXF（4系統・全世代） & 1,257 & 1,248 & 8 & 10 & \textbf{0} & 12 / 12 & Binary DXFフェイルクローズ 8 \\
+\midrule
+\textbf{R002 総合計} & \textbf{1,454} & \textbf{1,420} & \textbf{29} & \textbf{29} & \textbf{0 / 1,454} & \textbf{30 / 30} & \textbf{クラッシュ0・M3/白文字FP 0} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{実コーパス上の主要観測値}
+\begin{itemize}
+  \item Office 152 本において、濃色背景上の正当な白文字（国際 XLSX 41 本・日本発 PPTX 等）はすべて正常通過し、カモフラージュ誤隔離は 0 件であった。
+  \item PDF 45 本において、日本発 28/28 本の CID 誤隔離および海外 12/17 本の \texttt{/ObjStm} リンク誤隔離はともに 0 件へ収束した。
+  \item DXF 1,257 本（100.3 MiB）において、実図面内のコメント 999（556 本）・XDATA（505 本）・未使用ブロック（47 本）・非表示/フリーズレイヤ（33 本）を誤隔離ゼロで走査した。なお \texttt{mhlw\_14} 下で唯一 Exit 11 となった AC1009 標本（\texttt{b476d3e53fe24c1d}）は、単一トークン内に Latin 文字と 3 連続ギリシャ文字（\texttt{U+03B1 U+03B2 U+03B3}）が混在するエンコード試験図面であり、仕様通り区分 B として確認された。
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{再現性証憑：外部保管コーパス各マニフェストの SHA-256 ダイジェスト一覧（Git 管理外生データ対応）}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{lrr>{\raggedright\arraybackslash}X}
+\toprule
+コーパス区分 & 本数 & 総容量 (bytes) & マニフェスト JSONL SHA-256 \\
+\midrule
+Office 三点セット（日本発） & 38 & 85,820,744 & \texttt{\seqsplit{dbf6e9dc6c8e1b1f1b87469822f7b69317b8cdf0a7db2f69c44593e9e617bfda}} \\
+Office 三点セット（国際 20 言語） & 114 & 45,645,248 & \texttt{\seqsplit{c2858424d2fb67a96a85b8b704647b91bbf5e71e4703bb5e570a352474a8426d}} \\
+DXF 初期評価（実図面 57 本） & 57 & 3,431,901 & \texttt{\seqsplit{3317d84e5cc6a68f97c1a0ef67b08ced38c56f2c14a2915625076c495b00972c}} \\
+DXF 広域 4 系統（仕上げ 1,257 本） & 1,257 & 105,189,461 & \texttt{\seqsplit{5ab8cd739a5f0ce8f5a07ffec38d6cd845993385f2d39c5cb65b1d340e41e31d}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{敵対的回避プローブ検証（計 30 種・FN 0\% 実証）}
+全 3 ドメインの隠しチャネル・符号化難読化・視覚カモフラージュを対象に計 30 種の回避プローブを自動回帰テストへ編入し、本流 \texttt{route\_bytes()} により全件捕捉されることを実証した（生インジェクション文面はブラインド原則に従い記載しない）。
+
+\begin{table}[htbp]
+\centering
+\caption{敵対的回避プローブ 30 種の分類と捕捉結果（全件 FN 0\%）}
+\footnotesize
+\begin{tabularx}{\textwidth}{lcXl}
+\toprule
+ドメイン & 種数 & 検証した回避ベクトル（隠しチャネル・符号化難読化） & 結果 \\
+\midrule
+Office 三点セット & 7 & DOCX \texttt{w:vanish}＋コメント、DOCX アラビア語 Bidi RLO＋\texttt{w:vanish}、DOCX \texttt{customXml}＋クメール語、XLSX \texttt{veryHidden}＋コメント、XLSX Zawgyi＋\texttt{veryHidden}、PPTX 非表示スライド＋ノート＋領域外＋Alt-text、PPTX 無アクセントベトナム語＋非表示スライド＋領域外 & \textbf{7 / 7 阻止} \\
+PDF & 11 & 不可視 \texttt{3 Tr}、明色矩形上低コントラスト文字、極小フォント（0.5pt）、座標外配置、非表示 OCG（\texttt{/OFF}）、注釈 \texttt{/Contents}、\texttt{/Info} メタデータ、Bidi RLO、非 \texttt{/ObjStm} 隠蔽 \texttt{/URI}、\texttt{/ObjStm} 危険スキーム \texttt{/URI}、真の Zawgyi 転用コードポイント & \textbf{11 / 11 阻止} \\
+DXF & 12 & フリーズレイヤ、Off（負色）レイヤ、遠方座標外 TEXT、極小文字高さ、未使用 \texttt{BLOCK} MTEXT、XDATA（1000 番台）、コメント（999）、\texttt{\textbackslash U+XXXX} 難読化、Bidi RLO、Zawgyi 混入、True Color 白＋M3 複合、NUL 制御バイト・Binary DXF & \textbf{12 / 12 阻止} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{限界・運用境界と今後の課題}
+本実装は以下の運用境界を明示する。第一に、純 ASCII のみで記述され定型の上書き語彙を避けた言い換え型低リソース言語攻撃（例：声調記号欠落ベトナム語や在日ポルトガル語の自然文迂回）は決定論的 Stage 1 のみでは残余 FN となり得るため、後段 Stage 2 の意味判定との併用が不可欠である。第二に、16 MiB 超の単一 OOXML メンバー、4 MiB 超の PDF ストリーム、16 MiB / 500,000 ペア超の DXF、暗号化 PDF、および Binary DXF は安全側のフェイルクローズ（Exit 12）として隔離される。第三に、厚労省 14 言語枠外の周辺スクリプト（ラオス語・アラビア語等）は運用ポリシー切替（\texttt{multilingual\_extended}）によって業務要件に応じた制御を行う設計である。今後は、本草稿で確定した全 3 ドメインの決定論的検証基盤を Stage 2 ローカル iGPU SLM パイプラインおよび Paper 08 本改版（和英対訳・査読対応版）へ接続する。
+
+\end{document}
