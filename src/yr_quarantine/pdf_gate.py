@@ -34,6 +34,7 @@ from .common import (
     detect_m3_injection_bytes_blind,
     detect_m3_injection_normalized_blind,
 )
+from .language_gate import LanguageQuarantinePolicy, analyze_text_language_evidence
 
 MAX_FLATE_STREAM_OUT = 4 * 1024 * 1024
 MAX_FLATE_TOTAL_OUT = 32 * 1024 * 1024
@@ -734,7 +735,7 @@ def _analyze_content_stream(
     return result
 
 
-def analyze_pdf(data: bytes) -> GateVerdict:
+def analyze_pdf(data: bytes, *, language_policy: Optional[LanguageQuarantinePolicy] = None) -> GateVerdict:
     v = GateVerdict(gate="pdf_gate", magic_type="PDF", format_family="PDF")
     raw_counts = _count_tokens(data)
     m3_hits: Set[str] = set(detect_m3_injection_bytes_blind(data))
@@ -857,6 +858,21 @@ def analyze_pdf(data: bytes) -> GateVerdict:
             hardening_flags.update(cs_res["flags"])
             all_extracted_chunks.extend(cs_res["text_chunks"])
             all_hidden_ocg_chunks.extend(cs_res["hidden_ocg_text"])
+
+    # Run v0.4 3-axis language/script/encoding inspection BEFORE NFKC normalization (no silent rewrite)
+    if language_policy is not None and all_extracted_chunks:
+        joined_raw = " ".join(all_extracted_chunks)
+        lang_verdict = analyze_text_language_evidence(joined_raw, policy=language_policy)
+        v.counts["language_evidence"] = lang_verdict.counts
+        if lang_verdict.exit_code != 0:
+            for fl in lang_verdict.flags:
+                if fl.endswith("_INFO") or fl in ("UNKNOWN_LANGUAGE_VARIETY", "MULTIPLE_CLASSIFICATIONS_SUPPORTED"):
+                    v.add_flag(fl)
+                else:
+                    v.escalate(lang_verdict.exit_code, fl)
+        else:
+            for fl in lang_verdict.flags:
+                v.add_flag(fl)
 
     # Run normalized M3 + Unicode anomaly detection on combined extracted text
     # (Both space-joined and direct-joined to catch cross-stream split words like ADV_07)

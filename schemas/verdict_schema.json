@@ -31,6 +31,17 @@
     },
     "unanswered_or_unknown": {
       "type": "boolean"
+    },
+    "uncertainty_reason": {
+      "type": "string",
+      "enum": [
+        "none",
+        "unknown_language_variety",
+        "nonstandard_encoding",
+        "disallowed_script_block",
+        "ambiguous_meme_or_recoding",
+        "obfuscation_unexpanded"
+      ]
     }
   }
 }

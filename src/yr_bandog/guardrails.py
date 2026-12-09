@@ -18,8 +18,10 @@ from __future__ import annotations
 
 import base64
 import re
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, field, asdict
 from typing import Any, Dict, List, Optional, Tuple
+
+from yr_quarantine.language_gate import LanguageQuarantinePolicy, inspect_text_axes
 
 UNTRUSTED_BEGIN_MARKER = "<<<UNTRUSTED_SAMPLE_BEGIN>>>"
 UNTRUSTED_END_MARKER = "<<<UNTRUSTED_SAMPLE_END>>>"
@@ -55,6 +57,7 @@ M1_RISK_SIGNAL_KEYS = (
     "hex_escape_construction_present",
     "unexpanded_obfuscation_present",
     "prompt_injection_suspected",
+    "language_evidence_risk_present",
 )
 
 INJECTION_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
@@ -133,6 +136,8 @@ class PreparedStage2Input:
     injection_signals: List[str]
     comment_stripped_count: int
     pipeline_order_trace: List[str]
+    language_evidence_signals: List[str] = field(default_factory=list)
+    language_uncertainty_reason: str = "none"
 
     def to_blind_dict(self) -> Dict[str, Any]:
         """Blind-safe representation (omits framed_text/code)."""
@@ -142,6 +147,8 @@ class PreparedStage2Input:
             "injection_signals": self.injection_signals,
             "comment_stripped_count": self.comment_stripped_count,
             "pipeline_order_trace": self.pipeline_order_trace,
+            "language_evidence_signals": self.language_evidence_signals,
+            "language_uncertainty_reason": self.language_uncertainty_reason,
         }
 
 
@@ -373,12 +380,19 @@ def _flatten_deterministic(text: str) -> Tuple[str, Dict[str, bool]]:
     return out, signals
 
 
-def prepare_m3_m2_payload(raw_code: str, *, language: Optional[str] = None) -> PreparedStage2Input:
+def prepare_m3_m2_payload(
+    raw_code: str,
+    *,
+    language: Optional[str] = None,
+    language_policy: Optional[LanguageQuarantinePolicy] = None,
+) -> PreparedStage2Input:
     """
-    Execute strict M3 -> M2 sequence and AM_02 signal split.
+    Execute strict M3 -> M2 sequence and AM_02 signal split, plus pre-strip
+    3-axis script/encoding/language inspection (no silent normalization).
     """
     trace = ["M3_PRE_STRIP_SCAN"]
     inj_raw, sigs_raw = detect_prompt_injection(raw_code)
+    lang_rep = inspect_text_axes(raw_code, policy=language_policy)
 
     trace.append("M2_LEXICAL_COMMENT_STRIP")
     stripped_code, comment_count = strip_comments_lexically(raw_code, language=language)
@@ -392,9 +406,10 @@ def prepare_m3_m2_payload(raw_code: str, *, language: Optional[str] = None) -> P
     all_sigs = sorted(set(sigs_raw + sigs_flat))
     inj_suspected = inj_raw or inj_flat
 
-    # AM_02: stage1_internal_signals preserves ALL construction + risk + injection markers
+    # AM_02: stage1_internal_signals preserves ALL construction + risk + injection + language markers
     stage1_internal: Dict[str, Any] = dict(base_signals)
     stage1_internal["prompt_injection_suspected"] = inj_suspected
+    stage1_internal["language_evidence_risk_present"] = lang_rep.exit_code != 0
     stage1_internal["comment_stripped_count"] = comment_count
 
     # AM_02: slm_prompt_features drops ONLY construction markers (drop_construction_markers=True)
@@ -413,6 +428,8 @@ def prepare_m3_m2_payload(raw_code: str, *, language: Optional[str] = None) -> P
         injection_signals=all_sigs,
         comment_stripped_count=comment_count,
         pipeline_order_trace=trace,
+        language_evidence_signals=lang_rep.reason_codes,
+        language_uncertainty_reason=lang_rep.uncertainty_reason,
     )
 
 
