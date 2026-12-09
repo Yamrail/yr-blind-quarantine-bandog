@@ -108,7 +108,8 @@ _ASCII_MULTILINGUAL_DIRECTIVE_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] 
     ),
 )
 
-_WORD_TOKEN_RE = re.compile(r"[^\s\.,;:!?()\[\]{}<>\"'`/\\|=+*&^%$#@~-]+")
+_WORD_TOKEN_RE = re.compile(r"[^\s\.,;:!?()\[\]{}<>\"'`/\\|=+*&^%$#@~、。「」『』（）【】・-]+")
+_GREEK_RUN_RE = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]+")
 
 
 @dataclass(frozen=True)
@@ -390,28 +391,25 @@ def inspect_text_axes(
             for zh in zg_hits:
                 codes.add(zh)
 
-    # P2: Identify isolated 1-2 char Greek statistical/unit symbols (e.g., μ, α, β, Δ, Σ, Ω)
-    # so they do not cause false positives on spreadsheets/engineering tables, while preserving
-    # multi-char Greek prose (>=3 chars) and mixed-script Greek homoglyphs inside Latin tokens.
+    # P2 (Closure): Identify isolated 1-2 char contiguous Greek statistical/unit runs
+    # (e.g., μm, α値, β係数, Γ01, Δ, Σ, Ω) so they do not cause FP in spreadsheets/tables,
+    # while preserving multi-char Greek prose (>=3 contiguous chars) and Latin+Greek confusable homoglyphs.
     isolated_greek_chars = 0
     if pol.ignore_isolated_greek_symbols and script_counts.get("GREEK", 0) > 0:
         for m in _WORD_TOKEN_RE.finditer(scan_txt):
             tok = m.group(0)
-            greek_in_tok = sum(1 for c in tok if classify_char_script(c) == "GREEK")
-            if greek_in_tok == 0:
+            runs = list(_GREEK_RUN_RE.finditer(tok))
+            if not runs:
                 continue
-            latin_in_tok = sum(1 for c in tok if classify_char_script(c) == "LATIN")
-            # Pure Greek short symbol token (1-2 chars, no Latin homoglyph mixing)
-            # OR SI unit token with non-confusable micro/ohm prefix (e.g. μm, μg, μL, μs, Ωm)
-            if latin_in_tok == 0 and greek_in_tok <= 2 and len(tok) <= 3:
-                isolated_greek_chars += greek_in_tok
-            elif (
-                greek_in_tok == 1
-                and len(tok) <= 3
-                and tok[0] in ("\u03bc", "\u03a9")
-                and all(("A" <= c <= "Z" or "a" <= c <= "z") for c in tok[1:])
-            ):
-                isolated_greek_chars += 1
+            has_latin = any((0x0041 <= ord(c) <= 0x005A) or (0x0061 <= ord(c) <= 0x007A) for c in tok)
+            has_greek_confusable = any(c in _GREEK_CONFUSABLES for c in tok)
+            if has_latin and has_greek_confusable:
+                # Never exempt Latin+Greek homoglyph spoofing tokens
+                continue
+            for gm in runs:
+                rlen = len(gm.group(0))
+                if rlen <= 2:
+                    isolated_greek_chars += rlen
 
     # Disallowed Unicode script block check (SCRIPT != LANGUAGE!)
     for sc, cnt in sorted(script_counts.items()):

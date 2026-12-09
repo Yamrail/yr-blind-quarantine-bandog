@@ -290,6 +290,28 @@ class TestOfficeTrioP0ToP4R002(unittest.TestCase):
         self.assertEqual(greek_homoglyph.exit_code, 11)
         self.assertIn("SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE", greek_homoglyph.reason_codes)
 
+    def test_p2_closure_embedded_greek_symbols_vs_prose_and_homoglyph(self) -> None:
+        # (a) 1-2 char Greek symbols embedded inside longer (>=4 char) Japanese/numeric/code tokens -> Exit 0
+        for prof in ("strict_en_ja", "mhlw_14"):
+            pol = get_language_policy(prof)
+            embedded_text = "設計係数α値およびβ係数2026、測点コードΓ00123、統計誤差Δmax=0.05、膜厚12.5μm"
+            rep = inspect_text_axes(embedded_text, policy=pol)
+            self.assertEqual(rep.exit_code, 0, f"Embedded Greek symbol FP under {prof}: {rep.reason_codes}")
+
+        # (b) >=3 contiguous Greek chars (Greek prose/word) MUST still trigger SCRIPT_BLOCK_DISALLOWED:GREEK
+        strict_pol = get_language_policy("strict_en_ja")
+        mhlw_pol = get_language_policy("mhlw_14")
+        for prof, pol in (("strict_en_ja", strict_pol), ("mhlw_14", mhlw_pol)):
+            rep_prose = inspect_text_axes("Formula header αβγδε test", policy=pol)
+            self.assertEqual(rep_prose.exit_code, 11, f"Greek prose missed under {prof}")
+            self.assertIn("SCRIPT_BLOCK_DISALLOWED:GREEK", rep_prose.reason_codes)
+
+        # (c) Latin + Greek confusable homoglyph in a single token MUST still be caught (both homoglyph & Greek)
+        rep_hg = inspect_text_axes("admin_l\u03bfgin_portal", policy=strict_pol)
+        self.assertEqual(rep_hg.exit_code, 11)
+        self.assertIn("SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE", rep_hg.reason_codes)
+        self.assertIn("SCRIPT_BLOCK_DISALLOWED:GREEK", rep_hg.reason_codes)
+
     def test_p2_zawgyi_preserved_under_strict_and_mhlw14_policies(self) -> None:
         zawgyi_sample = "\u1031\u1019\u103c\u1014\u103a\u1019\u102c\u1038 \u1031\u1000\u103c\u102c\u1004\u1039\u1037"
         for prof in ("strict_en_ja", "mhlw_14"):

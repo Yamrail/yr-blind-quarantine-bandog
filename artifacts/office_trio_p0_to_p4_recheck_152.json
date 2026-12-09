@@ -8,13 +8,13 @@
     },
     "strict_en_ja_exits": {
       "0": 26,
-      "11": 11,
-      "10": 1
+      "11": 10,
+      "10": 2
     },
     "mhlw_14_exits": {
       "0": 34,
-      "11": 3,
-      "10": 1
+      "11": 2,
+      "10": 2
     },
     "m3_fp_count": 0,
     "camouflage_composite_fp_count": 0,
@@ -28,14 +28,14 @@
       "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 6,
       "LANG_LATIN_NON_EN_JA_SUSPECTED": 4,
       "UNKNOWN_LANGUAGE_VARIETY": 4,
-      "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED": 3,
+      "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED": 2,
       "ENC_ZAWGYI_NONCANONICAL_ORDER": 2,
       "ENC_ZAWGYI_SUSPECTED": 2,
       "ENC_ZAWGYI_VISUAL_ORDER": 2,
       "LIVE_EXTERNAL_RELATIONSHIP": 2,
       "LEGACY_EXTERNAL_REF_SHAPED": 2,
       "MULTIPLE_CLASSIFICATIONS_SUPPORTED": 2,
-      "SCRIPT_BLOCK_DISALLOWED:GREEK": 1
+      "OOXML_LOW_CONTRAST_TEXT_INFO": 1
     }
   },
   "intl_114": {
@@ -46,14 +46,14 @@
       "10": 1
     },
     "strict_en_ja_exits": {
-      "0": 97,
-      "11": 14,
+      "0": 99,
+      "11": 12,
       "12": 3
     },
     "mhlw_14_exits": {
-      "0": 105,
+      "0": 107,
       "12": 3,
-      "11": 5,
+      "11": 3,
       "10": 1
     },
     "m3_fp_count": 0,
@@ -65,16 +65,16 @@
     "top_mhlw_flags": {
       "OOXML_HIDDEN_CHANNEL_PRESENT_INFO": 114,
       "FLAG_EXTERNAL_HYPERLINK_HTTP": 55,
-      "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED": 5,
       "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 4,
       "FLAG_DEAD_LOCAL_PATH_CDR_STRIP": 4,
       "OOXML_OVERSIZED_MEMBER_UNSCANNED": 3,
+      "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED": 3,
       "LEGACY_EXTERNAL_REF_SHAPED": 3,
       "SCRIPT_BLOCK_DISALLOWED:LAO": 2,
-      "SCRIPT_BLOCK_DISALLOWED:GREEK": 2,
       "LANG_LATIN_NON_EN_JA_SUSPECTED": 2,
       "UNKNOWN_LANGUAGE_VARIETY": 2,
-      "ENC_ZAWGYI_NONCANONICAL_ORDER": 1
+      "ENC_ZAWGYI_NONCANONICAL_ORDER": 1,
+      "ENC_ZAWGYI_SUSPECTED": 1
     }
   }
 }
