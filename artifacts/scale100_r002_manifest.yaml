@@ -1,0 +1,64 @@
+# BanDog R002 Scale-100 Broad-Domain Corpus Manifest Summary (YAML)
+schema_id: "yr.bandog.r002_scale100_broad_manifest.v1"
+started_at_jst: "2026-12-09T20:36:48+09:00"
+completed_at_jst: "2026-12-09T20:40:38+09:00"
+archive_location_note: "G:\\マイドライブ\\BanDog_Corpus_Archive\\corpus_multilingual_r002_scale100 (Outside Git)"
+target_per_language: 100
+total_files: 196
+total_bytes: 484591297
+duplicates_skipped_sha256: 0
+manifest_jsonl_sha256: "7edbf054e684ed83554db81a200c24862e0ca78558e04447b256edee4d6c262a"
+per_language_counts:
+  ar: 9
+  bn: 11
+  en: 13
+  es: 9
+  fr: 9
+  hi: 6
+  id: 10
+  ja: 12
+  km: 8
+  ko: 8
+  lo: 0
+  mn: 4
+  ms: 0
+  my: 11
+  ne: 9
+  pt: 10
+  ru: 7
+  sw: 7
+  th: 6
+  tl: 12
+  uk: 11
+  vi: 12
+  zh: 12
+per_domain_counts:
+  disaster_climate_safety: 2
+  infrastructure_transport_energy: 4
+  occupational_safety: 11
+  public_admin_law_procurement: 125
+  statistics_macro_other: 54
+worldbank_api_total_available_by_lang:
+  ar: 2916
+  bn: 29
+  en: 509766
+  es: 9535
+  fr: 15073
+  hi: 96
+  id: 20
+  ja: 363
+  km: 206
+  ko: 30
+  lo: 0
+  mn: 166
+  ms: 0
+  my: 94
+  ne: 28
+  pt: 2544
+  ru: 2155
+  sw: 31
+  th: 130
+  tl: 3
+  uk: 163
+  vi: 851
+  zh: 2198
