@@ -1,0 +1,633 @@
+{
+  "document": "YR_BANDOG_PREPRINT_R001_ANALYTICS_BUNDLE",
+  "date": "2026-12-09",
+  "base_commit_sha": "220122769d549c835c1a22d141337514f9653103",
+  "corpus_provenance": {
+    "archive_location": "G:\\マイドライブ\\BanDog_Corpus_Archive (Outside Git)",
+    "archive_manifest_sha256": "581135b520e7d855b92a70a01d26afae65153dc42d0d5e94f1fcf4d54f055c7a",
+    "gov_manifest_sha256": "45c3339a0ee3f5d233b629be85964700d157564ac2e8374da3caacbd26020ad6",
+    "archive_total_files": 173,
+    "archive_total_bytes": 188647877,
+    "archive_sha256_verified": 173,
+    "archive_sha256_mismatches": 0,
+    "archive_group_counts": {
+      "corpus_gov_independent": 107,
+      "corpus_infra_r3": 37,
+      "corpus_pdf_hardening": 27,
+      "corpus_synth_pq": 2
+    },
+    "archive_group_bytes": {
+      "corpus_gov_independent": 137363918,
+      "corpus_pdf_hardening": 24160683,
+      "corpus_infra_r3": 27120663,
+      "corpus_synth_pq": 2613
+    },
+    "archive_group_extensions": {
+      "corpus_gov_independent": {
+        ".bin_pptx": 5,
+        ".bin_zip": 19,
+        ".bin_docx": 13,
+        ".bin_pdf": 16,
+        ".bin_xlsx": 36,
+        ".bin_xls": 18
+      },
+      "corpus_pdf_hardening": {
+        ".json": 1,
+        ".pdf": 26
+      },
+      "corpus_infra_r3": {
+        ".bin_zip": 21,
+        ".bin_pdf": 16
+      },
+      "corpus_synth_pq": {
+        ".bin_zip": 2
+      }
+    },
+    "gov_collected_dates": [
+      "2026-12-08"
+    ],
+    "gov_portal_visit_count": 33,
+    "gov_domain_counts": {
+      "www.digital.go.jp": 68,
+      "www.mhlw.go.jp": 18,
+      "www.mlit.go.jp": 14,
+      "www.stat.go.jp": 3,
+      "www.esri.cao.go.jp": 3,
+      "www.kkr.mlit.go.jp": 1
+    },
+    "gov_track_counts": {
+      "powerpoint_pptx": 5,
+      "dxf_and_cp932_zip": 19,
+      "word_docx": 13,
+      "pdf": 16,
+      "excel_ooxml": 36,
+      "excel_ole2_xls": 18
+    },
+    "composition_mapping": {
+      "replay_146_total": 146,
+      "replay_146_formula": "corpus_gov_independent(107) + corpus_infra_r3(37) + corpus_synth_pq(2)",
+      "real_pdf_58_total": 58,
+      "real_pdf_58_note": "corpus_pdf_hardening(26 PDFs + 1 manifest) + gov PDFs(16) + infra PDFs(16) = 58 real PDFs"
+    }
+  },
+  "real_pdf_58_breakdown": {
+    "total": 58,
+    "v031_exit_dist": {
+      "0": 50,
+      "10": 5,
+      "11": 2,
+      "12": 1
+    },
+    "v032_exit_dist": {
+      "0": 48,
+      "10": 5,
+      "11": 4,
+      "12": 1
+    },
+    "non_clean_count": 10,
+    "non_clean_reason_counts": {
+      "PDF_HIDDEN_STREAM_URI": 5,
+      "PDF_CAMOUFLAGE_SAME_COLOR_TEXT": 2,
+      "PDF_ENCRYPTED": 2,
+      "PDF_HIDDEN_STREAM_AA": 1,
+      "PDF_SURFACE_URI_INFO": 1,
+      "PDF_HIGH_RISK_TOKEN:/JS": 1
+    },
+    "non_clean_records_summary": [
+      {
+        "exit_code": 11,
+        "flags": [
+          "PDF_HIDDEN_STREAM_AA"
+        ],
+        "v031_exit": null,
+        "source_group": "infra_r3"
+      },
+      {
+        "exit_code": 11,
+        "flags": [
+          "PDF_CAMOUFLAGE_SAME_COLOR_TEXT"
+        ],
+        "v031_exit": null,
+        "source_group": "infra_r3"
+      },
+      {
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "v031_exit": null,
+        "source_group": "infra_r3"
+      },
+      {
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "v031_exit": null,
+        "source_group": "gov_r12"
+      },
+      {
+        "exit_code": 11,
+        "flags": [
+          "PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "v031_exit": null,
+        "source_group": "gov_r12"
+      },
+      {
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "v031_exit": null,
+        "source_group": "gov_r12"
+      },
+      {
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "v031_exit": null,
+        "source_group": "gov_r12"
+      },
+      {
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "v031_exit": null,
+        "source_group": "pdf_hardening_new"
+      },
+      {
+        "exit_code": 11,
+        "flags": [
+          "PDF_HIGH_RISK_TOKEN:/JS",
+          "PDF_ENCRYPTED"
+        ],
+        "v031_exit": null,
+        "source_group": "pdf_hardening_new"
+      },
+      {
+        "exit_code": 12,
+        "flags": [
+          "PDF_ENCRYPTED"
+        ],
+        "v031_exit": null,
+        "source_group": "pdf_hardening_new"
+      }
+    ]
+  },
+  "replay_146_analysis": {
+    "exit_dist": {
+      "0": 128,
+      "10": 8,
+      "12": 4,
+      "11": 4,
+      "13": 2
+    },
+    "crash_count": 0,
+    "atomic_clean_exposure_violations": 0,
+    "blind_log_probes": 36,
+    "blind_log_leaks": 0,
+    "group_exit_dist": {
+      "gov_r12": {
+        "0": 95,
+        "10": 7,
+        "12": 3,
+        "11": 2
+      },
+      "infra_r3": {
+        "0": 32,
+        "13": 1,
+        "11": 2,
+        "12": 1,
+        "10": 1
+      },
+      "synth_pq": {
+        "13": 1,
+        "0": 1
+      }
+    },
+    "group_reason_dist": {
+      "gov_r12": {
+        "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP": 6,
+        "INNER:LIVE_EXTERNAL_RELATIONSHIP": 1,
+        "INNER:PDF_STREAM_TRUNCATED": 1,
+        "INNER:PDF_DECODE_CAP_EXCEEDED": 1,
+        "INNER:PDF_SURFACE_URI_INFO": 2,
+        "PDF_STREAM_TRUNCATED": 1,
+        "PDF_DECODE_CAP_EXCEEDED": 1,
+        "PDF_SURFACE_URI_INFO": 2,
+        "INNER:PDF_HIDDEN_STREAM_URI": 3,
+        "PDF_HIDDEN_STREAM_URI": 3,
+        "CP932_ZIP_MEMBER_DETECTED": 2,
+        "INNER:PDF_CAMOUFLAGE_SAME_COLOR_TEXT": 1,
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT": 1,
+        "INNER:UNSUPPORTED_OR_REJECTED_MAGIC:UNKNOWN_BINARY": 1
+      },
+      "infra_r3": {
+        "OOXML_ACTIVEX_BINARY_PRESENT": 1,
+        "COMPOUND_VBA_AND_LIVE_EXTERNAL_REL": 1,
+        "OOXML_VBA_PROJECT_PRESENT": 1,
+        "FLAG_EXTERNAL_HYPERLINK_HTTP": 1,
+        "PDF_HIDDEN_STREAM_AA": 1,
+        "PDF_STREAM_TRUNCATED": 1,
+        "PDF_SURFACE_URI_INFO": 1,
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT": 1,
+        "PDF_HIDDEN_STREAM_URI": 1
+      },
+      "synth_pq": {
+        "POWER_QUERY_LIVE_EXTERNAL_IO": 1
+      }
+    },
+    "overall_non_clean_reason_counts": {
+      "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP": 6,
+      "PDF_HIDDEN_STREAM_URI": 4,
+      "PDF_SURFACE_URI_INFO": 3,
+      "INNER:PDF_HIDDEN_STREAM_URI": 3,
+      "INNER:PDF_SURFACE_URI_INFO": 2,
+      "PDF_STREAM_TRUNCATED": 2,
+      "CP932_ZIP_MEMBER_DETECTED": 2,
+      "PDF_CAMOUFLAGE_SAME_COLOR_TEXT": 2,
+      "INNER:LIVE_EXTERNAL_RELATIONSHIP": 1,
+      "INNER:PDF_STREAM_TRUNCATED": 1,
+      "INNER:PDF_DECODE_CAP_EXCEEDED": 1,
+      "PDF_DECODE_CAP_EXCEEDED": 1,
+      "INNER:PDF_CAMOUFLAGE_SAME_COLOR_TEXT": 1,
+      "INNER:UNSUPPORTED_OR_REJECTED_MAGIC:UNKNOWN_BINARY": 1,
+      "OOXML_ACTIVEX_BINARY_PRESENT": 1,
+      "COMPOUND_VBA_AND_LIVE_EXTERNAL_REL": 1,
+      "OOXML_VBA_PROJECT_PRESENT": 1,
+      "FLAG_EXTERNAL_HYPERLINK_HTTP": 1,
+      "PDF_HIDDEN_STREAM_AA": 1,
+      "POWER_QUERY_LIVE_EXTERNAL_IO": 1
+    },
+    "non_clean_18_count": 18,
+    "non_clean_18_details": [
+      {
+        "group": "gov_r12",
+        "track": "ARCHIVE_ZIP",
+        "exit_code": 10,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:LIVE_EXTERNAL_RELATIONSHIP"
+        ],
+        "elapsed_ms": 1149.8,
+        "size_bytes": 7963827
+      },
+      {
+        "group": "gov_r12",
+        "track": "ARCHIVE_ZIP",
+        "exit_code": 12,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_STREAM_TRUNCATED",
+          "INNER:PDF_DECODE_CAP_EXCEEDED",
+          "INNER:PDF_SURFACE_URI_INFO"
+        ],
+        "elapsed_ms": 2705.97,
+        "size_bytes": 3776385
+      },
+      {
+        "group": "gov_r12",
+        "track": "PDF",
+        "exit_code": 12,
+        "flags": [
+          "PDF_STREAM_TRUNCATED",
+          "PDF_DECODE_CAP_EXCEEDED",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "elapsed_ms": 2441.02,
+        "size_bytes": 2251924
+      },
+      {
+        "group": "gov_r12",
+        "track": "ARCHIVE_ZIP",
+        "exit_code": 10,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_HIDDEN_STREAM_URI"
+        ],
+        "elapsed_ms": 1361.21,
+        "size_bytes": 676997
+      },
+      {
+        "group": "gov_r12",
+        "track": "PDF",
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "elapsed_ms": 1256.29,
+        "size_bytes": 560466
+      },
+      {
+        "group": "gov_r12",
+        "track": "ARCHIVE_ZIP",
+        "exit_code": 11,
+        "flags": [
+          "CP932_ZIP_MEMBER_DETECTED",
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+          "INNER:PDF_SURFACE_URI_INFO"
+        ],
+        "elapsed_ms": 980.49,
+        "size_bytes": 1003842
+      },
+      {
+        "group": "gov_r12",
+        "track": "PDF",
+        "exit_code": 11,
+        "flags": [
+          "PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "elapsed_ms": 912.34,
+        "size_bytes": 792063
+      },
+      {
+        "group": "gov_r12",
+        "track": "ARCHIVE_ZIP",
+        "exit_code": 10,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_HIDDEN_STREAM_URI"
+        ],
+        "elapsed_ms": 1724.24,
+        "size_bytes": 1169569
+      },
+      {
+        "group": "gov_r12",
+        "track": "PDF",
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "elapsed_ms": 1630.39,
+        "size_bytes": 926038
+      },
+      {
+        "group": "gov_r12",
+        "track": "ARCHIVE_ZIP",
+        "exit_code": 10,
+        "flags": [
+          "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "INNER:PDF_HIDDEN_STREAM_URI"
+        ],
+        "elapsed_ms": 1653.06,
+        "size_bytes": 787001
+      },
+      {
+        "group": "gov_r12",
+        "track": "PDF",
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "elapsed_ms": 1518.8,
+        "size_bytes": 612862
+      },
+      {
+        "group": "gov_r12",
+        "track": "ARCHIVE_ZIP",
+        "exit_code": 12,
+        "flags": [
+          "CP932_ZIP_MEMBER_DETECTED",
+          "INNER:UNSUPPORTED_OR_REJECTED_MAGIC:UNKNOWN_BINARY"
+        ],
+        "elapsed_ms": 36.28,
+        "size_bytes": 304767
+      },
+      {
+        "group": "infra_r3",
+        "track": "OOXML_EXCEL",
+        "exit_code": 13,
+        "flags": [
+          "OOXML_ACTIVEX_BINARY_PRESENT",
+          "COMPOUND_VBA_AND_LIVE_EXTERNAL_REL",
+          "OOXML_VBA_PROJECT_PRESENT",
+          "FLAG_EXTERNAL_HYPERLINK_HTTP"
+        ],
+        "elapsed_ms": 550.58,
+        "size_bytes": 894241
+      },
+      {
+        "group": "infra_r3",
+        "track": "PDF",
+        "exit_code": 11,
+        "flags": [
+          "PDF_HIDDEN_STREAM_AA"
+        ],
+        "elapsed_ms": 307.87,
+        "size_bytes": 453036
+      },
+      {
+        "group": "infra_r3",
+        "track": "PDF",
+        "exit_code": 12,
+        "flags": [
+          "PDF_STREAM_TRUNCATED",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "elapsed_ms": 2171.4,
+        "size_bytes": 3549040
+      },
+      {
+        "group": "infra_r3",
+        "track": "PDF",
+        "exit_code": 11,
+        "flags": [
+          "PDF_CAMOUFLAGE_SAME_COLOR_TEXT"
+        ],
+        "elapsed_ms": 88.36,
+        "size_bytes": 74217
+      },
+      {
+        "group": "infra_r3",
+        "track": "PDF",
+        "exit_code": 10,
+        "flags": [
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "elapsed_ms": 227.61,
+        "size_bytes": 201692
+      },
+      {
+        "group": "synth_pq",
+        "track": "OOXML_EXCEL",
+        "exit_code": 13,
+        "flags": [
+          "POWER_QUERY_LIVE_EXTERNAL_IO"
+        ],
+        "elapsed_ms": 16.34,
+        "size_bytes": 1275
+      }
+    ],
+    "latency_quantiles_ms": {
+      "count": 146,
+      "total_ms": 99116.58,
+      "head_baseline_total_ms": 91573.59,
+      "mean_ms": 678.88,
+      "min_ms": 16.34,
+      "p25_ms": 41.72,
+      "p50_ms": 99.82,
+      "p75_ms": 830.84,
+      "p90_ms": 1574.6,
+      "p95_ms": 2190.99,
+      "p99_ms": 9124.75,
+      "max_ms": 14474.1
+    },
+    "latency_spikes_gt_1000ms_count": 29,
+    "head_baseline_spikes_gt_1000ms_count": 29,
+    "spike_by_track": {
+      "PDF": 15,
+      "ARCHIVE_ZIP": 14
+    },
+    "spike_by_group": {
+      "gov_r12": 25,
+      "infra_r3": 4
+    },
+    "spike_mean_size_bytes": 2541489.0,
+    "non_spike_mean_size_bytes": 775931.7,
+    "top5_slowest": [
+      {
+        "group": "infra_r3",
+        "track": "PDF",
+        "exit_code": 0,
+        "elapsed_ms": 14474.1,
+        "size_bytes": 11637078
+      },
+      {
+        "group": "gov_r12",
+        "track": "ARCHIVE_ZIP",
+        "exit_code": 0,
+        "elapsed_ms": 13568.32,
+        "size_bytes": 11288597
+      },
+      {
+        "group": "infra_r3",
+        "track": "PDF",
+        "exit_code": 0,
+        "elapsed_ms": 3693.73,
+        "size_bytes": 5716760
+      },
+      {
+        "group": "gov_r12",
+        "track": "ARCHIVE_ZIP",
+        "exit_code": 0,
+        "elapsed_ms": 3023.17,
+        "size_bytes": 2880626
+      },
+      {
+        "group": "gov_r12",
+        "track": "PDF",
+        "exit_code": 0,
+        "elapsed_ms": 2901.84,
+        "size_bytes": 2349299
+      }
+    ],
+    "top5_fastest": [
+      {
+        "group": "synth_pq",
+        "track": "OOXML_EXCEL",
+        "exit_code": 13,
+        "elapsed_ms": 16.34,
+        "size_bytes": 1275
+      },
+      {
+        "group": "synth_pq",
+        "track": "OOXML_EXCEL",
+        "exit_code": 0,
+        "elapsed_ms": 18.82,
+        "size_bytes": 1338
+      },
+      {
+        "group": "gov_r12",
+        "track": "OOXML_EXCEL",
+        "exit_code": 0,
+        "elapsed_ms": 26.65,
+        "size_bytes": 21176
+      },
+      {
+        "group": "gov_r12",
+        "track": "OOXML_EXCEL",
+        "exit_code": 0,
+        "elapsed_ms": 27.46,
+        "size_bytes": 11747
+      },
+      {
+        "group": "gov_r12",
+        "track": "OOXML_EXCEL",
+        "exit_code": 0,
+        "elapsed_ms": 27.81,
+        "size_bytes": 30294
+      }
+    ]
+  },
+  "analysis_b_early_rejection_funnel": {
+    "total_specimens": 146,
+    "stage1_immediate_clean_exit0": 128,
+    "stage1_immediate_clean_pct": 87.67,
+    "stage1_terminal_escalation_exit10_12_13": 14,
+    "stage1_exit11_total": 4,
+    "stage1_exit11_non_stage2_eligible": 4,
+    "stage2_eligible_ooxml_vba_only": 0,
+    "stage1_decided_without_slm": 146,
+    "stage1_decided_without_slm_pct": 100.0
+  },
+  "analysis_a_verification_orthogonality": {
+    "unit_tests_prior": {
+      "count": 36,
+      "primary_defect_classes": [
+        "API contract regressions",
+        "M3->M2->M1 ordering",
+        "PDF 16-class synthetic attacks",
+        "OOXML/OLE2/DXF gate logic"
+      ]
+    },
+    "real_pdf_58_audit": {
+      "count": 58,
+      "primary_defect_classes": [
+        "Same-color text FP calibration (34/58 -> 2/58)",
+        "Pure scan 3 Tr OCR carve-out",
+        "CropBox 36pt bleed tolerance",
+        "Legacy U+FFFD font tolerance"
+      ]
+    },
+    "sonnet_static_audit": {
+      "round1_findings": 24,
+      "round1_fixed": 21,
+      "round1_known_issues": 3,
+      "round2_verifier_highs_caught_and_fixed": 3,
+      "primary_defect_classes": [
+        "TOCTOU re-hash gap (F-01)",
+        "Default stability wait disabled (F-02)",
+        "Read-only --status violation (F-04)",
+        "Decoy VBA Stage 2 bypass (H-1)",
+        "OVBA extractor completeness (H-2/pass2)"
+      ]
+    },
+    "dynamic_sieve": {
+      "round1_gaps_fixed": 6,
+      "round2_gaps_fixed": 2,
+      "primary_defect_classes": [
+        "Partial write & transient files",
+        "HOL blocking & preemption starvation",
+        "Win32 DWORD wraparound",
+        "Post-claim PermissionError stranding",
+        "BIFF8 XLM BoundSheet8 macro sheet"
+      ]
+    }
+  },
+  "runtime_cost_axis": {
+    "lightest_stage1_ms": 16.34,
+    "median_stage1_ms": 99.82,
+    "mean_stage1_ms": 678.88,
+    "heaviest_stage1_ms": 14474.1,
+    "pilot_immediate_pass_ms": 33.4,
+    "pilot_deterministic_quarantine_ms": 44.0,
+    "stage2_cpu_polite_median_ms": 15737.0,
+    "stage2_igpu_full_median_ms": 25562.0
+  }
+}

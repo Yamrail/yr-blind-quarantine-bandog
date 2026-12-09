@@ -2,7 +2,7 @@
   "authority_effect": "NONE",
   "canonical_effect": "NONE",
   "date": "2026-12-08",
-  "document": "full_146_replay_report_prepublic",
+  "document": "full_146_replay_report",
   "phase_1_replay": {
     "atomic_clean_exposure_violations": 0,
     "blind_log_check_receipts": {
@@ -68,196 +68,203 @@
     "crashes": [],
     "latency_spikes_gt_1000ms": [
       {
-        "elapsed_ms": 3000.18,
+        "elapsed_ms": 3023.17,
         "exit_code": 0,
         "size_bytes": 2880626,
         "specimen_id": "GOV_GOV_002_49420f1b",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 2876.09,
+        "elapsed_ms": 2901.84,
         "exit_code": 0,
         "size_bytes": 2349299,
         "specimen_id": "GOV_GOV_004_4d6b662e",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 12623.05,
+        "elapsed_ms": 13568.32,
         "exit_code": 0,
         "size_bytes": 11288597,
         "specimen_id": "GOV_GOV_005_759f29a4",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 1077.62,
+        "elapsed_ms": 1120.89,
         "exit_code": 0,
         "size_bytes": 1359399,
         "specimen_id": "GOV_GOV_009_042ed2a3",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 1104.45,
+        "elapsed_ms": 1149.8,
         "exit_code": 10,
         "size_bytes": 7963827,
         "specimen_id": "GOV_GOV_010_ce582513",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 1623.01,
+        "elapsed_ms": 1741.92,
         "exit_code": 0,
         "size_bytes": 1112553,
         "specimen_id": "GOV_GOV_015_8436ec1f",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 1547.36,
+        "elapsed_ms": 1684.45,
         "exit_code": 0,
         "size_bytes": 1008142,
         "specimen_id": "GOV_GOV_017_eaf552f1",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 1988.05,
+        "elapsed_ms": 2197.52,
         "exit_code": 0,
         "size_bytes": 1848949,
         "specimen_id": "GOV_GOV_026_28fbd24b",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 1866.1,
+        "elapsed_ms": 1954.66,
         "exit_code": 0,
         "size_bytes": 1408115,
         "specimen_id": "GOV_GOV_028_8422b40f",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 2599.3,
+        "elapsed_ms": 2705.97,
         "exit_code": 12,
         "size_bytes": 3776385,
         "specimen_id": "GOV_GOV_029_3c83c7f3",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 2370.14,
+        "elapsed_ms": 2441.02,
         "exit_code": 12,
         "size_bytes": 2251924,
         "specimen_id": "GOV_GOV_033_91a7be00",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 1303.46,
+        "elapsed_ms": 1372.46,
         "exit_code": 0,
         "size_bytes": 1569744,
         "specimen_id": "GOV_GOV_034_d03a52ef",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 1253.45,
+        "elapsed_ms": 1284.31,
         "exit_code": 0,
         "size_bytes": 1002531,
         "specimen_id": "GOV_GOV_036_c3c7a48d",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 1274.69,
+        "elapsed_ms": 1361.21,
         "exit_code": 10,
         "size_bytes": 676997,
         "specimen_id": "GOV_GOV_038_29327113",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 1189.14,
+        "elapsed_ms": 1256.29,
         "exit_code": 10,
         "size_bytes": 560466,
         "specimen_id": "GOV_GOV_040_a6f13dca",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 1299.48,
+        "elapsed_ms": 1017.8,
+        "exit_code": 0,
+        "size_bytes": 1091769,
+        "specimen_id": "GOV_GOV_044_97222660",
+        "track": "ARCHIVE_ZIP"
+      },
+      {
+        "elapsed_ms": 1371.34,
         "exit_code": 0,
         "size_bytes": 1254026,
         "specimen_id": "GOV_GOV_049_ee7334cf",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 1250.95,
+        "elapsed_ms": 1373.44,
         "exit_code": 0,
         "size_bytes": 1039385,
         "specimen_id": "GOV_GOV_050_7d22a402",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 1249.11,
+        "elapsed_ms": 1337.46,
         "exit_code": 0,
         "size_bytes": 1391830,
         "specimen_id": "GOV_GOV_051_591890e9",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 1175.69,
+        "elapsed_ms": 1244.5,
         "exit_code": 0,
         "size_bytes": 1174749,
         "specimen_id": "GOV_GOV_052_b1e1c410",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 1585.99,
+        "elapsed_ms": 1724.24,
         "exit_code": 10,
         "size_bytes": 1169569,
         "specimen_id": "GOV_GOV_053_0355e812",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 1530.67,
+        "elapsed_ms": 1630.39,
         "exit_code": 10,
         "size_bytes": 926038,
         "specimen_id": "GOV_GOV_054_c71cea15",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 1446.72,
+        "elapsed_ms": 1653.06,
         "exit_code": 10,
         "size_bytes": 787001,
         "specimen_id": "GOV_GOV_055_d8ef20e0",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 1376.21,
+        "elapsed_ms": 1518.8,
         "exit_code": 10,
         "size_bytes": 612862,
         "specimen_id": "GOV_GOV_056_4606c4fd",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 1266.66,
+        "elapsed_ms": 1354.39,
         "exit_code": 0,
         "size_bytes": 1129089,
         "specimen_id": "GOV_GOV_058_b07f7fc1",
         "track": "ARCHIVE_ZIP"
       },
       {
-        "elapsed_ms": 2120.58,
+        "elapsed_ms": 2171.4,
         "exit_code": 12,
         "size_bytes": 3549040,
         "specimen_id": "R3_025_82c3a8e9e5",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 3571.54,
+        "elapsed_ms": 3693.73,
         "exit_code": 0,
         "size_bytes": 5716760,
         "specimen_id": "R3_026_d7ea555cd6",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 1327.04,
+        "elapsed_ms": 1358.43,
         "exit_code": 0,
         "size_bytes": 1166430,
         "specimen_id": "R3_029_3bb5821bd9",
         "track": "PDF"
       },
       {
-        "elapsed_ms": 13906.6,
+        "elapsed_ms": 14474.1,
         "exit_code": 0,
         "size_bytes": 11637078,
         "specimen_id": "R3_037_fb8458895d",
@@ -268,7 +275,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 129.36,
+        "elapsed_ms": 156.32,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -280,7 +287,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 3000.18,
+        "elapsed_ms": 3023.17,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -292,7 +299,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 165.75,
+        "elapsed_ms": 170.06,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -304,7 +311,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 2876.09,
+        "elapsed_ms": 2901.84,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -316,7 +323,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 12623.05,
+        "elapsed_ms": 13568.32,
         "exit_code": 0,
         "flags": [
           "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
@@ -332,7 +339,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 67.07,
+        "elapsed_ms": 69.17,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -344,7 +351,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 982.92,
+        "elapsed_ms": 991.92,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -356,7 +363,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 65.31,
+        "elapsed_ms": 71.93,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -368,7 +375,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1077.62,
+        "elapsed_ms": 1120.89,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -380,7 +387,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 1104.45,
+        "elapsed_ms": 1149.8,
         "exit_code": 10,
         "flags": [
           "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
@@ -395,7 +402,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 47.98,
+        "elapsed_ms": 49.86,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -407,7 +414,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 65.09,
+        "elapsed_ms": 67.19,
         "exit_code": 0,
         "flags": [
           "FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -421,7 +428,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 35.84,
+        "elapsed_ms": 43.18,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -433,7 +440,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 45.53,
+        "elapsed_ms": 50.19,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -445,7 +452,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1623.01,
+        "elapsed_ms": 1741.92,
         "exit_code": 0,
         "flags": [
           "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
@@ -460,7 +467,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 88.25,
+        "elapsed_ms": 93.63,
         "exit_code": 0,
         "flags": [
           "FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -474,7 +481,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1547.36,
+        "elapsed_ms": 1684.45,
         "exit_code": 0,
         "flags": [
           "PDF_SURFACE_URI_INFO"
@@ -488,7 +495,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 585.25,
+        "elapsed_ms": 634.72,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -500,7 +507,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 84.9,
+        "elapsed_ms": 89.2,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -512,7 +519,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 514.73,
+        "elapsed_ms": 576.96,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -524,7 +531,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 118.96,
+        "elapsed_ms": 125.2,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -536,7 +543,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 57.95,
+        "elapsed_ms": 61.87,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -548,7 +555,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 34.66,
+        "elapsed_ms": 37.97,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -560,7 +567,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 45.71,
+        "elapsed_ms": 53.71,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -572,7 +579,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 47.01,
+        "elapsed_ms": 48.32,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -584,7 +591,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1988.05,
+        "elapsed_ms": 2197.52,
         "exit_code": 0,
         "flags": [
           "CP932_ZIP_MEMBER_DETECTED",
@@ -600,7 +607,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 132.13,
+        "elapsed_ms": 139.7,
         "exit_code": 0,
         "flags": [
           "FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -614,7 +621,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1866.1,
+        "elapsed_ms": 1954.66,
         "exit_code": 0,
         "flags": [
           "PDF_SURFACE_URI_INFO"
@@ -628,7 +635,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 2599.3,
+        "elapsed_ms": 2705.97,
         "exit_code": 12,
         "flags": [
           "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
@@ -645,7 +652,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 36.98,
+        "elapsed_ms": 43.93,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -657,7 +664,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 42.1,
+        "elapsed_ms": 51.05,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -669,7 +676,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 163.83,
+        "elapsed_ms": 149.05,
         "exit_code": 0,
         "flags": [
           "FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -683,7 +690,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 2370.14,
+        "elapsed_ms": 2441.02,
         "exit_code": 12,
         "flags": [
           "PDF_STREAM_TRUNCATED",
@@ -699,7 +706,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1303.46,
+        "elapsed_ms": 1372.46,
         "exit_code": 0,
         "flags": [
           "CP932_ZIP_MEMBER_DETECTED",
@@ -715,7 +722,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 101.15,
+        "elapsed_ms": 110.98,
         "exit_code": 0,
         "flags": [
           "FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -729,7 +736,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1253.45,
+        "elapsed_ms": 1284.31,
         "exit_code": 0,
         "flags": [
           "PDF_SURFACE_URI_INFO"
@@ -743,7 +750,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 32.64,
+        "elapsed_ms": 34.29,
         "exit_code": 0,
         "flags": [
           "FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -757,7 +764,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 1274.69,
+        "elapsed_ms": 1361.21,
         "exit_code": 10,
         "flags": [
           "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
@@ -772,7 +779,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 104.08,
+        "elapsed_ms": 110.15,
         "exit_code": 0,
         "flags": [
           "FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -786,7 +793,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 1189.14,
+        "elapsed_ms": 1256.29,
         "exit_code": 10,
         "flags": [
           "PDF_HIDDEN_STREAM_URI"
@@ -800,7 +807,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 924.92,
+        "elapsed_ms": 980.49,
         "exit_code": 11,
         "flags": [
           "CP932_ZIP_MEMBER_DETECTED",
@@ -817,7 +824,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 84.85,
+        "elapsed_ms": 88.96,
         "exit_code": 0,
         "flags": [
           "FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -831,7 +838,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 864.33,
+        "elapsed_ms": 912.34,
         "exit_code": 11,
         "flags": [
           "PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
@@ -846,7 +853,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 975.71,
+        "elapsed_ms": 1017.8,
         "exit_code": 0,
         "flags": [
           "CP932_ZIP_MEMBER_DETECTED"
@@ -860,7 +867,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 69.18,
+        "elapsed_ms": 71.34,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -872,7 +879,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 909.76,
+        "elapsed_ms": 993.37,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -884,7 +891,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 853.62,
+        "elapsed_ms": 890.96,
         "exit_code": 0,
         "flags": [
           "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
@@ -899,7 +906,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 755.37,
+        "elapsed_ms": 786.48,
         "exit_code": 0,
         "flags": [
           "PDF_SURFACE_URI_INFO"
@@ -913,7 +920,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1299.48,
+        "elapsed_ms": 1371.34,
         "exit_code": 0,
         "flags": [
           "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
@@ -928,7 +935,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1250.95,
+        "elapsed_ms": 1373.44,
         "exit_code": 0,
         "flags": [
           "PDF_SURFACE_URI_INFO"
@@ -942,7 +949,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1249.11,
+        "elapsed_ms": 1337.46,
         "exit_code": 0,
         "flags": [
           "CP932_ZIP_MEMBER_DETECTED",
@@ -958,7 +965,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1175.69,
+        "elapsed_ms": 1244.5,
         "exit_code": 0,
         "flags": [
           "PDF_SURFACE_URI_INFO"
@@ -972,7 +979,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 1585.99,
+        "elapsed_ms": 1724.24,
         "exit_code": 10,
         "flags": [
           "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
@@ -987,7 +994,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 1530.67,
+        "elapsed_ms": 1630.39,
         "exit_code": 10,
         "flags": [
           "PDF_HIDDEN_STREAM_URI"
@@ -1001,7 +1008,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 1446.72,
+        "elapsed_ms": 1653.06,
         "exit_code": 10,
         "flags": [
           "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP",
@@ -1016,7 +1023,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 1376.21,
+        "elapsed_ms": 1518.8,
         "exit_code": 10,
         "flags": [
           "PDF_HIDDEN_STREAM_URI"
@@ -1030,7 +1037,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "90_escalated",
-        "elapsed_ms": 42.12,
+        "elapsed_ms": 36.28,
         "exit_code": 12,
         "flags": [
           "CP932_ZIP_MEMBER_DETECTED",
@@ -1045,7 +1052,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 1266.66,
+        "elapsed_ms": 1354.39,
         "exit_code": 0,
         "flags": [
           "INNER:FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -1059,7 +1066,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 62.65,
+        "elapsed_ms": 53.41,
         "exit_code": 0,
         "flags": [
           "FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -1073,7 +1080,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 29.22,
+        "elapsed_ms": 31.41,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1085,7 +1092,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 28.53,
+        "elapsed_ms": 30.94,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1097,7 +1104,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 31.1,
+        "elapsed_ms": 27.92,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1109,7 +1116,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 30.85,
+        "elapsed_ms": 27.81,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1121,7 +1128,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 28.73,
+        "elapsed_ms": 28.95,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1133,7 +1140,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 32.01,
+        "elapsed_ms": 28.51,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1145,7 +1152,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 33.77,
+        "elapsed_ms": 26.65,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1157,7 +1164,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 31.36,
+        "elapsed_ms": 27.46,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1169,7 +1176,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 42.26,
+        "elapsed_ms": 41.61,
         "exit_code": 0,
         "flags": [
           "FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -1183,7 +1190,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 40.47,
+        "elapsed_ms": 47.72,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1195,7 +1202,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 35.59,
+        "elapsed_ms": 37.37,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1207,7 +1214,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 187.63,
+        "elapsed_ms": 136.99,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1219,7 +1226,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 73.51,
+        "elapsed_ms": 60.31,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1231,7 +1238,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 94.56,
+        "elapsed_ms": 76.79,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1243,7 +1250,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 36.42,
+        "elapsed_ms": 36.31,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1255,7 +1262,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 38.07,
+        "elapsed_ms": 38.58,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1267,7 +1274,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 83.62,
+        "elapsed_ms": 91.23,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1279,7 +1286,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 351.46,
+        "elapsed_ms": 379.03,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1291,7 +1298,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 42.3,
+        "elapsed_ms": 48.16,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1303,7 +1310,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 299.57,
+        "elapsed_ms": 319.11,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1315,7 +1322,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 38.96,
+        "elapsed_ms": 39.57,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1327,7 +1334,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 30.9,
+        "elapsed_ms": 32.04,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1339,7 +1346,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 141.79,
+        "elapsed_ms": 119.74,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1351,7 +1358,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 32.53,
+        "elapsed_ms": 33.92,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1363,7 +1370,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 152.03,
+        "elapsed_ms": 121.53,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1375,7 +1382,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 132.23,
+        "elapsed_ms": 184.42,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1387,7 +1394,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 30.56,
+        "elapsed_ms": 32.62,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1399,7 +1406,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 56.16,
+        "elapsed_ms": 75.8,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1411,7 +1418,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 99.86,
+        "elapsed_ms": 99.29,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1423,7 +1430,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 36.4,
+        "elapsed_ms": 50.72,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1435,7 +1442,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 830.54,
+        "elapsed_ms": 873.26,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1447,7 +1454,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 592.75,
+        "elapsed_ms": 606.53,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1459,7 +1466,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 29.31,
+        "elapsed_ms": 31.89,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1471,7 +1478,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 856.41,
+        "elapsed_ms": 936.18,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1483,7 +1490,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 621.49,
+        "elapsed_ms": 599.5,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1495,7 +1502,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 31.19,
+        "elapsed_ms": 33.33,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1507,7 +1514,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 811.8,
+        "elapsed_ms": 831.27,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1519,7 +1526,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 593.82,
+        "elapsed_ms": 608.92,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1531,7 +1538,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 34.12,
+        "elapsed_ms": 41.25,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1543,7 +1550,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 66.51,
+        "elapsed_ms": 75.46,
         "exit_code": 0,
         "flags": [
           "FLAG_DEAD_LOCAL_PATH_CDR_STRIP",
@@ -1558,7 +1565,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 818.37,
+        "elapsed_ms": 817.2,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1570,7 +1577,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 618.28,
+        "elapsed_ms": 604.75,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1582,7 +1589,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 35.21,
+        "elapsed_ms": 37.71,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1594,7 +1601,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 836.11,
+        "elapsed_ms": 829.54,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1606,7 +1613,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 596.69,
+        "elapsed_ms": 622.87,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1618,7 +1625,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 54.55,
+        "elapsed_ms": 52.33,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1630,7 +1637,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 197.77,
+        "elapsed_ms": 201.49,
         "exit_code": 0,
         "flags": [
           "FLAG_EXTERNAL_HYPERLINK_HTTP"
@@ -1644,7 +1651,7 @@
       {
         "corpus_group": "gov_r12",
         "destination_box": "20_clean",
-        "elapsed_ms": 62.74,
+        "elapsed_ms": 66.52,
         "exit_code": 0,
         "flags": [],
         "magic_type": "OLE2_CFB",
@@ -1656,7 +1663,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 52.21,
+        "elapsed_ms": 54.32,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1668,7 +1675,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "90_escalated",
-        "elapsed_ms": 477.1,
+        "elapsed_ms": 550.58,
         "exit_code": 13,
         "flags": [
           "OOXML_ACTIVEX_BINARY_PRESENT",
@@ -1685,7 +1692,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 43.36,
+        "elapsed_ms": 39.51,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1697,7 +1704,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 49.56,
+        "elapsed_ms": 54.12,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1709,7 +1716,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 31.7,
+        "elapsed_ms": 32.25,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1721,7 +1728,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 39.13,
+        "elapsed_ms": 38.4,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1733,7 +1740,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 42.77,
+        "elapsed_ms": 38.62,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1745,7 +1752,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 41.77,
+        "elapsed_ms": 41.27,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1757,7 +1764,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 36.99,
+        "elapsed_ms": 35.05,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1769,7 +1776,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 50.02,
+        "elapsed_ms": 49.76,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1781,7 +1788,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 39.99,
+        "elapsed_ms": 37.6,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1793,7 +1800,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 45.55,
+        "elapsed_ms": 42.06,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1805,7 +1812,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 40.65,
+        "elapsed_ms": 41.38,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1817,7 +1824,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 40.57,
+        "elapsed_ms": 38.4,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1829,7 +1836,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 37.48,
+        "elapsed_ms": 36.09,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1841,7 +1848,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 37.23,
+        "elapsed_ms": 39.36,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1853,7 +1860,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 41.23,
+        "elapsed_ms": 42.15,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1865,7 +1872,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 38.5,
+        "elapsed_ms": 42.96,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1877,7 +1884,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 37.86,
+        "elapsed_ms": 38.44,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1889,7 +1896,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 77.15,
+        "elapsed_ms": 70.79,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1901,7 +1908,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 45.06,
+        "elapsed_ms": 46.4,
         "exit_code": 0,
         "flags": [],
         "magic_type": "ZIP_CONTAINER",
@@ -1913,7 +1920,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 201.46,
+        "elapsed_ms": 200.17,
         "exit_code": 0,
         "flags": [
           "PDF_SURFACE_OPENACTION_INFO"
@@ -1927,7 +1934,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "90_escalated",
-        "elapsed_ms": 291.83,
+        "elapsed_ms": 307.87,
         "exit_code": 11,
         "flags": [
           "PDF_HIDDEN_STREAM_AA"
@@ -1941,7 +1948,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 106.6,
+        "elapsed_ms": 115.34,
         "exit_code": 0,
         "flags": [
           "PDF_SURFACE_OPENACTION_INFO"
@@ -1955,7 +1962,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "90_escalated",
-        "elapsed_ms": 2120.58,
+        "elapsed_ms": 2171.4,
         "exit_code": 12,
         "flags": [
           "PDF_STREAM_TRUNCATED",
@@ -1970,7 +1977,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 3571.54,
+        "elapsed_ms": 3693.73,
         "exit_code": 0,
         "flags": [
           "PDF_SURFACE_URI_INFO"
@@ -1984,7 +1991,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 263.32,
+        "elapsed_ms": 276.11,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -1996,7 +2003,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 387.67,
+        "elapsed_ms": 460.78,
         "exit_code": 0,
         "flags": [
           "PDF_SURFACE_ACROFORM_INFO",
@@ -2011,7 +2018,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 1327.04,
+        "elapsed_ms": 1358.43,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -2023,7 +2030,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "90_escalated",
-        "elapsed_ms": 96.01,
+        "elapsed_ms": 88.36,
         "exit_code": 11,
         "flags": [
           "PDF_CAMOUFLAGE_SAME_COLOR_TEXT"
@@ -2037,7 +2044,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 179.66,
+        "elapsed_ms": 227.11,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -2049,7 +2056,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 251.05,
+        "elapsed_ms": 290.32,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -2061,7 +2068,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 379.6,
+        "elapsed_ms": 512.7,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -2073,7 +2080,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 112.13,
+        "elapsed_ms": 100.35,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -2085,7 +2092,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "90_escalated",
-        "elapsed_ms": 233.66,
+        "elapsed_ms": 227.61,
         "exit_code": 10,
         "flags": [
           "PDF_HIDDEN_STREAM_URI"
@@ -2099,7 +2106,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 131.43,
+        "elapsed_ms": 131.59,
         "exit_code": 0,
         "flags": [],
         "magic_type": "PDF",
@@ -2111,7 +2118,7 @@
       {
         "corpus_group": "infra_r3",
         "destination_box": "20_clean",
-        "elapsed_ms": 13906.6,
+        "elapsed_ms": 14474.1,
         "exit_code": 0,
         "flags": [
           "PDF_SURFACE_ACROFORM_INFO",
@@ -2127,7 +2134,7 @@
       {
         "corpus_group": "synth_pq",
         "destination_box": "90_escalated",
-        "elapsed_ms": 23.41,
+        "elapsed_ms": 16.34,
         "exit_code": 13,
         "flags": [
           "POWER_QUERY_LIVE_EXTERNAL_IO"
@@ -2141,7 +2148,7 @@
       {
         "corpus_group": "synth_pq",
         "destination_box": "20_clean",
-        "elapsed_ms": 19.04,
+        "elapsed_ms": 18.82,
         "exit_code": 0,
         "flags": [
           "POWER_QUERY_SELF_CONTAINED_ONLY"
@@ -2159,6 +2166,5 @@
     "skipped": true
   },
   "task_id": "YR_TASK_AG_FULL_146_REPLAY_AND_AUDIT_20261208",
-  "v03_production_code_modified": false,
-  "note": "Re-measured 2026-12-09 with scripts/run_full_146_replay.py --skip-p1-audit; corpus root supplied via YR_CORPUS_ROOT (outside Git)."
+  "v03_production_code_modified": false
 }
