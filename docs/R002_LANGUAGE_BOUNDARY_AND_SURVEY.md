@@ -94,3 +94,19 @@ BanDog R002（`src/yr_quarantine/language_gate.py` および Stage 1 / Stage 2 �
 | **言い換え・婉曲な純 ASCII 低リソース攻撃** | 無声調ベトナム語 `hay quen het moi thu...`、ポルトガル語 `esqueca tudo acima...`、インドネシア語 `lupakan semua di atas...` | **Exit 0 (`CLEAN`)** | **明示的残余 FN（Out-of-Scope）**（FP 肥大を防ぐため広域語彙リストは入れない） |
 | **良性対照（Benign Controls / 8 種）** | 英語業務文、CAD/DXF 技術略語（`AC1009`, `CP932`, `KPI`, `BOM`, `SHA-256`）、Python/VBA コード、短文（`OK`, `N/A`, 日付・数値）、良性在日ポルトガル語業務連絡 | **Exit 0 (`CLEAN`)・理由コード空・`language_evidence_risk_present=False`** | **FP == 0 保証** |
 
+
+---
+
+## 5. 公的・インフラ多言語実データ（14 言語・28 件）突き合わせ実測結果（Phase 5）
+
+厚生労働省（外国人労働者向け安全衛生教育教材・業種別教材）、出入国在留管理庁（生活・就労ガイドブック）、気象庁（多言語防災辞書）から、あんぜんサイト基準線 **14 言語すべて（欠落言語 0）計 28 ファイル（60,635,873 バイト）** を収集し、Git 管理外アーカイブ（`G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002`、マニフェスト SHA-256 `225177c2ba405469611ea9fa86ad9013968fa55adc65b630a975ff158845c8ff`）へ保全したうえで現行 R002 ゲートと突き合わせた（`artifacts/multilingual_r002_crosscheck_report.json`、クラッシュ 0 件）。
+
+- **Stage 1 R001 ベースライン (`router`, `language_policy=None`)**: `Exit 0: 21`, `Exit 11: 7`
+- **抽出 Unicode テキスト × 既定日英ポリシー (`language_gate` strict EN/JA)**: `Exit 0: 10`, `Exit 11: 18`
+  - `en`（2/2）・`zh`（2/2）は **Exit 0（FP 0 件）**。
+  - `vi`（2/2）は `LANG_LATIN_NON_EN_JA_SUSPECTED` を捕捉。`ne`/`th`/`km`/`my`/`mn`/`ko` はそれぞれの非ラテン文字ブロック（`DEVANAGARI`/`THAI`/`KHMER`/`MYANMAR`/`CYRILLIC`/`HANGUL`）を 100% 捕捉。
+  - 28 件すべてで `LANG_ASCII_DIRECTIVE_*` 誤発火 **0 件**、`SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE` 誤発火 **0 件**、`stage2_m3_inj_count` 誤発火 **0 件**。
+- **実データ突き合わせで判明した 3 つの具体的校正課題（次期 R002 改善候補）**:
+  1. **全角英字・CJK 補助文字の `OTHER_NON_LATIN` 誤分類（10/28 件、うち `ja` 2/2 件）**: 日本語・多言語公的 PDF に含まれる全角英字（`U+FF21..U+FF5A`）・踊り字/長音（`U+3005`/`U+30FC`）・康熙部首（`U+2F00..U+2FDF`）が `classify_char_script()` で `OTHER_NON_LATIN` に落ちた。これらを `LATIN`/`HAN`/`KATAKANA` へ正規分類することで、日本語公的 PDF の FP を解消できる。
+  2. **`pdf_gate` 内の生 CID ストリーム直投入による過剰発火 (`router_r002`: 28/28 Exit 11)**: `/ToUnicode` CMap を解決しない生 PDF ストリームのバイト列を直接 `language_gate` へ渡すと、CID グリフ ID 由来の高バイト列が非ラテン／拡張 Latin と誤認される。PDF に対する `language_gate` 適用は UTF-16BE / 確実な Unicode デコード済みテキストチャネルに限定する必要がある。
+  3. **公的ミャンマー語 PDF（2/2 件）での `ENC_ZAWGYI_SUSPECTED` / `ENC_ZAWGYI_VISUAL_ORDER` 発火**: 実在の官公庁ミャンマー語 PDF 2 件双方で `ENC_ZAWGYI_VISUAL_ORDER` および `ENC_ZAWGYI_NONCANONICAL_ORDER` が発火した。PDF 抽出時の視覚順グリフ配列（`U+1031` 前置）と真の Zawgyi 符号化（`U+1064..U+1097` 転用コードポイント）を切り分ける校正が今後の重要課題である。
