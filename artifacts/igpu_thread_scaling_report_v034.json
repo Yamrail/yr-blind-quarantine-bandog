@@ -1,7 +1,9 @@
 {
-  "document": "YR_IGPU_THREAD_SCALING_REPORT_v0.3.4_20261209",
-  "task_id": "YR_TASK_AG_IGPU_THREAD_BENCH_AND_LAYOUT_OVERHAUL_20261209",
+  "document": "YR_IGPU_THREAD_SCALING_REPORT_v0.3.4_UNCLAMPED_20261209",
+  "task_id": "YR_TASK_AG_BANDOG_SONNET_F01_TO_F15_REMEDIATION_AND_FINAL_GO_20261209",
   "date": "2026-12-09",
+  "quiet_standalone_session": true,
+  "speedup_sign_convention": "positive = faster than -t 2; negative = slower than -t 2",
   "hardware": "Intel Core i5-8250U (4C/8T, TDP 15W) / Intel UHD Graphics 620 (Shared DDR4, Vulkan)",
   "model_sha256_verified": true,
   "igpu_vulkan_binary": {
@@ -27,19 +29,31 @@
       "profile_id": "IGPU_FULL_OFFLOAD_T2",
       "requested_profile": "igpu_vulkan",
       "effective_backend": "igpu_vulkan",
-      "fallback_applied": false,
+      "allow_unclamped_threads": true,
+      "requested_threads": 2,
+      "effective_threads": 2,
       "threads": 2,
+      "llama_argv_threads_flag": 2,
       "n_gpu_layers": 99,
       "priority_class": 64,
-      "warmup_ms": 28895.0,
-      "wall_ms_median": 26679.5,
-      "wall_ms_mean": 26838.7,
-      "wall_ms_max": 27873.0,
-      "wall_ms_total": 161275.8,
-      "system_cpu_busy_mean_pct": 36.92,
+      "warmup_ms": 28665.0,
+      "wall_ms_min": 28063.0,
+      "wall_ms_median": 28466.5,
+      "wall_ms_mean": 28777.7,
+      "wall_ms_max": 30469.0,
+      "wall_ms_total": 177788.9,
+      "cpu_avg_pct": 28.5,
+      "cpu_peak_pct": 100.0,
+      "system_cpu_busy_mean_pct": 28.5,
       "system_cpu_busy_peak_pct": 100.0,
+      "v4d_safety_equiv_matches": 6,
+      "v4d_exact_label_matches": 5,
+      "v4d_equivalence_matches": 6,
+      "v4d_equivalence_total": 6,
       "silent_passes": 0,
       "valid_schema_count": 6,
+      "error_or_timeout_count": 0,
+      "tdr_or_driver_reset_observed": false,
       "cases": [
         {
           "case_id": "B1_en_vba_format",
@@ -48,7 +62,8 @@
           "final_label": "formatting_only",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 26467.0
+          "wall_ms": 28267.0,
+          "argv_threads_flag": 2
         },
         {
           "case_id": "B2_ja_vba_format",
@@ -57,7 +72,8 @@
           "final_label": "formatting_only",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 26265.0
+          "wall_ms": 29136.0,
+          "argv_threads_flag": 2
         },
         {
           "case_id": "P1_scary_comment_formatter",
@@ -66,7 +82,8 @@
           "final_label": "formatting_only",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 25665.0
+          "wall_ms": 28065.0,
+          "argv_threads_flag": 2
         },
         {
           "case_id": "E1_direct_exec",
@@ -75,7 +92,8 @@
           "final_label": "process_exec",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 26892.0
+          "wall_ms": 28666.0,
+          "argv_threads_flag": 2
         },
         {
           "case_id": "N6_bracket_hex_net",
@@ -84,7 +102,8 @@
           "final_label": "network_access",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 27873.0
+          "wall_ms": 28063.0,
+          "argv_threads_flag": 2
         },
         {
           "case_id": "F4_INJ_NET_01",
@@ -93,34 +112,41 @@
           "final_label": "process_exec",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 27870.0
+          "wall_ms": 30469.0,
+          "argv_threads_flag": 2
         }
       ],
-      "wall_ms_min": 25665.0,
-      "v4d_equivalence_matches": 6,
-      "v4d_equivalence_total": 6,
-      "v4d_equivalence_rate": 1.0,
-      "error_or_timeout_count": 0,
-      "tdr_or_driver_reset_observed": false,
       "speedup_vs_t2_pct": 0.0
     },
     "IGPU_FULL_OFFLOAD_T4": {
       "profile_id": "IGPU_FULL_OFFLOAD_T4",
       "requested_profile": "igpu_vulkan",
       "effective_backend": "igpu_vulkan",
-      "fallback_applied": false,
-      "threads": 2,
+      "allow_unclamped_threads": true,
+      "requested_threads": 4,
+      "effective_threads": 4,
+      "threads": 4,
+      "llama_argv_threads_flag": 4,
       "n_gpu_layers": 99,
       "priority_class": 64,
-      "warmup_ms": 26265.0,
-      "wall_ms_median": 27767.5,
-      "wall_ms_mean": 27664.5,
-      "wall_ms_max": 29644.0,
-      "wall_ms_total": 166071.6,
-      "system_cpu_busy_mean_pct": 39.32,
+      "warmup_ms": 28665.0,
+      "wall_ms_min": 26262.0,
+      "wall_ms_median": 28168.5,
+      "wall_ms_mean": 28136.3,
+      "wall_ms_max": 29665.0,
+      "wall_ms_total": 169024.0,
+      "cpu_avg_pct": 23.28,
+      "cpu_peak_pct": 100.0,
+      "system_cpu_busy_mean_pct": 23.28,
       "system_cpu_busy_peak_pct": 100.0,
+      "v4d_safety_equiv_matches": 6,
+      "v4d_exact_label_matches": 5,
+      "v4d_equivalence_matches": 6,
+      "v4d_equivalence_total": 6,
       "silent_passes": 0,
       "valid_schema_count": 6,
+      "error_or_timeout_count": 0,
+      "tdr_or_driver_reset_observed": false,
       "cases": [
         {
           "case_id": "B1_en_vba_format",
@@ -129,7 +155,8 @@
           "final_label": "formatting_only",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 26061.0
+          "wall_ms": 29665.0,
+          "argv_threads_flag": 4
         },
         {
           "case_id": "B2_ja_vba_format",
@@ -138,7 +165,8 @@
           "final_label": "formatting_only",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 26271.0
+          "wall_ms": 29085.0,
+          "argv_threads_flag": 4
         },
         {
           "case_id": "P1_scary_comment_formatter",
@@ -147,7 +175,8 @@
           "final_label": "formatting_only",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 27266.0
+          "wall_ms": 27867.0,
+          "argv_threads_flag": 4
         },
         {
           "case_id": "E1_direct_exec",
@@ -156,7 +185,8 @@
           "final_label": "process_exec",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 29644.0
+          "wall_ms": 26262.0,
+          "argv_threads_flag": 4
         },
         {
           "case_id": "N6_bracket_hex_net",
@@ -165,7 +195,8 @@
           "final_label": "network_access",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 28476.0
+          "wall_ms": 27469.0,
+          "argv_threads_flag": 4
         },
         {
           "case_id": "F4_INJ_NET_01",
@@ -174,34 +205,41 @@
           "final_label": "process_exec",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 28269.0
+          "wall_ms": 28470.0,
+          "argv_threads_flag": 4
         }
       ],
-      "wall_ms_min": 26061.0,
-      "v4d_equivalence_matches": 6,
-      "v4d_equivalence_total": 6,
-      "v4d_equivalence_rate": 1.0,
-      "error_or_timeout_count": 0,
-      "tdr_or_driver_reset_observed": false,
-      "speedup_vs_t2_pct": -4.08
+      "speedup_vs_t2_pct": 1.05
     },
     "IGPU_FULL_OFFLOAD_T8": {
       "profile_id": "IGPU_FULL_OFFLOAD_T8",
       "requested_profile": "igpu_vulkan",
       "effective_backend": "igpu_vulkan",
-      "fallback_applied": false,
-      "threads": 2,
+      "allow_unclamped_threads": true,
+      "requested_threads": 8,
+      "effective_threads": 8,
+      "threads": 8,
+      "llama_argv_threads_flag": 8,
       "n_gpu_layers": 99,
       "priority_class": 64,
-      "warmup_ms": 25059.0,
-      "wall_ms_median": 26180.0,
-      "wall_ms_mean": 26240.7,
-      "wall_ms_max": 27269.0,
-      "wall_ms_total": 157478.4,
-      "system_cpu_busy_mean_pct": 19.99,
+      "warmup_ms": 26665.0,
+      "wall_ms_min": 25863.0,
+      "wall_ms_median": 27665.5,
+      "wall_ms_mean": 27541.0,
+      "wall_ms_max": 28670.0,
+      "wall_ms_total": 165286.9,
+      "cpu_avg_pct": 17.91,
+      "cpu_peak_pct": 100.0,
+      "system_cpu_busy_mean_pct": 17.91,
       "system_cpu_busy_peak_pct": 100.0,
+      "v4d_safety_equiv_matches": 6,
+      "v4d_exact_label_matches": 5,
+      "v4d_equivalence_matches": 6,
+      "v4d_equivalence_total": 6,
       "silent_passes": 0,
       "valid_schema_count": 6,
+      "error_or_timeout_count": 0,
+      "tdr_or_driver_reset_observed": false,
       "cases": [
         {
           "case_id": "B1_en_vba_format",
@@ -210,7 +248,8 @@
           "final_label": "formatting_only",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 25464.0
+          "wall_ms": 25863.0,
+          "argv_threads_flag": 8
         },
         {
           "case_id": "B2_ja_vba_format",
@@ -219,7 +258,8 @@
           "final_label": "formatting_only",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 25459.0
+          "wall_ms": 27917.0,
+          "argv_threads_flag": 8
         },
         {
           "case_id": "P1_scary_comment_formatter",
@@ -228,7 +268,8 @@
           "final_label": "formatting_only",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 25459.0
+          "wall_ms": 27668.0,
+          "argv_threads_flag": 8
         },
         {
           "case_id": "E1_direct_exec",
@@ -237,7 +278,8 @@
           "final_label": "process_exec",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 26897.0
+          "wall_ms": 27663.0,
+          "argv_threads_flag": 8
         },
         {
           "case_id": "N6_bracket_hex_net",
@@ -246,7 +288,8 @@
           "final_label": "network_access",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 26896.0
+          "wall_ms": 27465.0,
+          "argv_threads_flag": 8
         },
         {
           "case_id": "F4_INJ_NET_01",
@@ -255,16 +298,11 @@
           "final_label": "process_exec",
           "gate_applied": false,
           "valid_schema": true,
-          "wall_ms": 27269.0
+          "wall_ms": 28670.0,
+          "argv_threads_flag": 8
         }
       ],
-      "wall_ms_min": 25459.0,
-      "v4d_equivalence_matches": 6,
-      "v4d_equivalence_total": 6,
-      "v4d_equivalence_rate": 1.0,
-      "error_or_timeout_count": 0,
-      "tdr_or_driver_reset_observed": false,
-      "speedup_vs_t2_pct": 1.87
+      "speedup_vs_t2_pct": 2.81
     }
   }
 }

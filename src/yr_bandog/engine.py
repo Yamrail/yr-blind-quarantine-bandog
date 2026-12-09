@@ -242,6 +242,7 @@ class BanDogV4dEngine:
         priority_class: Optional[int] = None,
         igpu_bin: Optional[Path] = None,
         auto_discover_igpu: bool = True,
+        allow_unclamped_threads: bool = False,
     ) -> None:
         if backend_profile not in VALID_BACKEND_PROFILES:
             raise ValueError(f"Unsupported backend_profile: {backend_profile}")
@@ -250,6 +251,9 @@ class BanDogV4dEngine:
         self.model_path = model_path
         self.schema_path = schema_path
         self.requested_profile = backend_profile
+        self.requested_threads = int(threads)
+        self.allow_unclamped_threads = bool(allow_unclamped_threads)
+        self.last_argv_threads_flag: Optional[int] = None
         self.binary_selection_mode = "EXPLICIT_BINARY"
 
         if not self.llama_bin.is_file():
@@ -311,7 +315,7 @@ class BanDogV4dEngine:
         # Thread count, GPU layers, and Windows priority class (v0.3.4 empirical optimal: IGPU_FULL -ngl 99, -t 2, IDLE)
         if self.effective_backend in ("igpu_opencl", "igpu_vulkan"):
             self.n_gpu_layers = 99 if n_gpu_layers is None else int(n_gpu_layers)
-            self.threads = min(int(threads), 2)
+            self.threads = max(1, int(threads)) if self.allow_unclamped_threads else min(int(threads), 2)
             self.priority_class = IDLE_PRIORITY_CLASS if priority_class is None else int(priority_class)
         elif self.effective_backend == "cpu_polite":
             self.n_gpu_layers = 0
@@ -384,6 +388,8 @@ class BanDogV4dEngine:
             if sys.platform == "win32":
                 popen_kwargs["creationflags"] = self._build_creationflags()
 
+            t_idx = cmd.index("-t")
+            self.last_argv_threads_flag = int(cmd[t_idx + 1])
             t0 = time.perf_counter()
             proc = subprocess.Popen(cmd, **popen_kwargs)
             try:

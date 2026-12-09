@@ -151,6 +151,38 @@ class TestDaemonCliAndIgpuDiscoveryV034(unittest.TestCase):
             self.assertEqual(len(list(daemon.clean_dir.iterdir())), 1)
             self.assertEqual(len(list(daemon.quarantine_dir.iterdir())), 0)
 
+    def test_igpu_default_thread_clamp_and_explicit_unclamped_opt_in(self) -> None:
+        """F-01 regression: default iGPU clamps threads to <=2; explicit opt-in allows unclamped benchmark threads."""
+        igpu_bin = WORKSPACE / "tools" / "llama_igpu" / "llama-completion.exe"
+        model_path = WORKSPACE.parent / "bandog_runtime_local" / "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+        schema_path = WORKSPACE / "schemas" / "verdict_schema.json"
+        if not (igpu_bin.is_file() and model_path.is_file()):
+            self.skipTest("Local iGPU binary or GGUF weights not present")
+        eng_default = BanDogV4dEngine(
+            llama_bin=igpu_bin,
+            model_path=model_path,
+            schema_path=schema_path,
+            threads=8,
+            verify_weights=False,
+            backend_profile="igpu_vulkan",
+        )
+        self.assertEqual(eng_default.effective_backend, "igpu_vulkan")
+        self.assertEqual(eng_default.threads, 2)
+        self.assertFalse(eng_default.allow_unclamped_threads)
+
+        eng_unclamped = BanDogV4dEngine(
+            llama_bin=igpu_bin,
+            model_path=model_path,
+            schema_path=schema_path,
+            threads=8,
+            verify_weights=False,
+            backend_profile="igpu_vulkan",
+            allow_unclamped_threads=True,
+        )
+        self.assertEqual(eng_unclamped.effective_backend, "igpu_vulkan")
+        self.assertEqual(eng_unclamped.threads, 8)
+        self.assertTrue(eng_unclamped.allow_unclamped_threads)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

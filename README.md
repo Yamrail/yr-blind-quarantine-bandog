@@ -7,7 +7,7 @@ Non-executing, strictly blind-logging, 4-box atomic file quarantine daemon with 
 > "Dual-track" describes two adoption paths, not dual licensing: this repository has a single license (**GNU AGPL-3.0-only**, SPDX: `AGPL-3.0-only`).
 
 1. **Clean-Room Implementation Friendly (Regulated / Air-Gapped Environments)**:
-   Even in organizations or air-gapped terminals where importing external OSS libraries or prebuilt binaries is prohibited by policy, engineers can use the algorithms, state machines, mathematical formulas, and calibrated threshold tables published in our preprint (Japanese canonical text [`paper/BANDOG_JA_R001.md`](paper/BANDOG_JA_R001.md), English secondary copy [`paper/BANDOG_EN_R001.md`](paper/BANDOG_EN_R001.md), and the JA-EN alignment table [`paper/BANDOG_JA_EN_Alignment_R001.md`](paper/BANDOG_JA_EN_Alignment_R001.md); matching PDFs sit next to them) and specifications (`specs/`) as the basis of an independent implementation; these documents are a specification aid and not yet a byte-exact blueprint (see Known Issue #6).
+   Even in organizations or air-gapped terminals where importing external OSS libraries or prebuilt binaries is prohibited by policy, engineers can use the algorithms, state machines, mathematical formulas, Stage 1/Stage 2 M3 regexes, frozen v4d anchors, `llama.cpp` flags, `verdict_schema.json`, and calibrated threshold tables published in our preprint (Japanese canonical text [`paper/BANDOG_JA_R001.md`](paper/BANDOG_JA_R001.md), English secondary copy [`paper/BANDOG_EN_R001.md`](paper/BANDOG_EN_R001.md), and the JA-EN alignment table [`paper/BANDOG_JA_EN_Alignment_R001.md`](paper/BANDOG_JA_EN_Alignment_R001.md); matching PDFs sit next to them) and specifications (`specs/`) as a clean-room implementation specification. Known Issue #6 tracks providing a byte-exact automated generator for the Appendix B synthetic test bench.
 2. **GNU AGPL-3.0-only Reference Implementation (Open-Use Environments)**:
    Where external open-source software is permitted, this repository provides the complete Python 3.11+ standard-library reference implementation under the **GNU Affero General Public License v3.0 only** (SPDX: `AGPL-3.0-only`, see [`LICENSE`](LICENSE)).
 
@@ -85,7 +85,7 @@ Optional user-level Windows Task Scheduler registration (manual execution only; 
 
 ```powershell
 $env:PYTHONPATH = ".\src"
-python -B -m unittest tests.test_gates_v03 tests.test_gates_v031 tests.test_bandog_guardrails tests.test_daemon_and_e2e tests.test_pdf_hardening_adversarial tests.test_idle_daemon_and_preemption tests.test_daemon_cli_and_igpu_discovery tests.test_sonnet_audit_fixes tests.test_sieve_interactions_and_edges tests.test_sonnet_pre_public_fixes tests.test_sieve_round2_independent -v
+python -B -m unittest tests.test_gates_v03 tests.test_gates_v031 tests.test_bandog_guardrails tests.test_bandog_slm_smoke tests.test_daemon_and_e2e tests.test_pdf_hardening_adversarial tests.test_idle_daemon_and_preemption tests.test_daemon_cli_and_igpu_discovery tests.test_sonnet_audit_fixes tests.test_sieve_interactions_and_edges tests.test_sonnet_pre_public_fixes tests.test_sieve_round2_independent -v
 
 # Full 146-specimen regression replay against external corpus archive
 $env:YR_CORPUS_ROOT = "<path-to-BanDog_Corpus_Archive>"
@@ -109,7 +109,7 @@ python -B scripts\run_full_146_replay.py --skip-p1-audit
 ## License & Clean-Room Guide
 
 - **Reference implementation license**: Licensed under the **GNU Affero General Public License v3.0 only (SPDX: `AGPL-3.0-only`)** — see [`LICENSE`](LICENSE). Any modification or network-service deployment of this codebase is governed by `AGPL-3.0-only`.
-- **Clean-room re-implementation**: The design specifications (`specs/`), preprint paper (`paper/BANDOG_JA_R001.md` is canonical, `paper/BANDOG_EN_R001.md` is a secondary copy), calibrated thresholds, and synthetic benchmark recipes (Appendix B of the paper) describe the algorithms and thresholds in substantial detail. They are not yet byte-exact or complete (for example the v4d anchor texts and the full M3 pattern table; see Known Issue #6), so treat them as a specification aid rather than a drop-in blueprint.
+- **Clean-room re-implementation**: The design specifications (`specs/`) and preprint paper (`paper/BANDOG_JA_R001.md` is canonical, `paper/BANDOG_EN_R001.md` is a secondary copy) publish the deterministic gate algorithms, calibrated thresholds, Stage 1/Stage 2 M3 pattern tables, frozen v4d anchors, `llama.cpp` execution flags, `verdict_schema.json`, and Appendix B synthetic benchmark recipes. Known Issue #6 tracks packaging a byte-exact automated generator for Appendix B.
 - **Third-party components (not distributed here)**: `llama.cpp` (MIT) and the Llama 3.2 1B Instruct weights (Meta Llama 3.2 Community License, including its acceptable-use terms) must be obtained by the user from their upstream sources and are subject to their own terms. Government/corporate PDFs used for evaluation are third-party documents and are not redistributed. Product and organization names mentioned belong to their respective owners.
 - **Source-offer scope**: AGPL-3.0 section 13 requires offering corresponding source to users who interact with a *modified* version over a network; see `LICENSE` for the exact terms.
 

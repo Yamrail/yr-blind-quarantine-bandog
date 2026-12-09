@@ -67,7 +67,7 @@
       "replay_146_total": 146,
       "replay_146_formula": "corpus_gov_independent(107) + corpus_infra_r3(37) + corpus_synth_pq(2)",
       "real_pdf_58_total": 58,
-      "real_pdf_58_note": "corpus_pdf_hardening(26 PDFs + 1 manifest) + gov PDFs(16) + infra PDFs(16) = 58 real PDFs"
+      "real_pdf_58_note": "corpus_pdf_hardening(26 PDFs; 1 JSON manifest excluded from PDF count) + gov PDFs(16) + infra PDFs(16) = 58 real PDFs"
     }
   },
   "real_pdf_58_breakdown": {
