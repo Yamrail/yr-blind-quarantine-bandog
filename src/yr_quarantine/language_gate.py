@@ -132,6 +132,7 @@ class LanguageQuarantinePolicy:
     min_vietnamese_diacritic_hits: int = 2
     min_extended_latin_hits: int = 2
     ignore_isolated_greek_symbols: bool = True
+    tolerate_myanmar_pdf_visual_order: bool = False
     max_scan_chars: int = 262_144
 
 
@@ -180,6 +181,7 @@ def classify_char_script(ch: str) -> Optional[str]:
     if (
         (0x0041 <= cp <= 0x005A)
         or (0x0061 <= cp <= 0x007A)
+        or cp in (0x00AA, 0x00BA)  # Latin ordinal indicators ª / º
         or (0x00C0 <= cp <= 0x024F)
         or (0x1E00 <= cp <= 0x1EFF)
         or (0xFF21 <= cp <= 0xFF3A)
@@ -199,6 +201,7 @@ def classify_char_script(ch: str) -> Optional[str]:
         (0x4E00 <= cp <= 0x9FFF)
         or (0x3400 <= cp <= 0x4DBF)
         or (0xF900 <= cp <= 0xFAFF)
+        or (0x2E80 <= cp <= 0x2FDF)  # CJK Radicals Supplement & Kangxi Radicals
         or cp in (0x3005, 0x3006, 0x3007)
     ):
         return "HAN"
@@ -385,11 +388,18 @@ def inspect_text_axes(
     if pol.detect_zawgyi and script_counts.get("MYANMAR", 0) > 0:
         is_zg, zg_hits = _detect_zawgyi_signatures(scan_txt)
         if is_zg:
-            rep.encoding_flags.append("ENC_ZAWGYI_SUSPECTED")
-            rep.encoding_flags.extend(zg_hits)
-            _raise_exit(11, "ENC_ZAWGYI_SUSPECTED", "nonstandard_encoding")
-            for zh in zg_hits:
-                codes.add(zh)
+            # pdf_3: In official Unicode Myanmar PDFs, left-to-right glyph extraction can emit
+            # pre-base U+1031 before base consonant (visual order ONLY, without repurposed
+            # U+1064..U+1097 or non-canonical ordering). Tolerate visual-order-only in PDF mode.
+            if pol.tolerate_myanmar_pdf_visual_order and zg_hits == ["ENC_ZAWGYI_VISUAL_ORDER"]:
+                rep.encoding_flags.append("ENC_MYANMAR_PDF_VISUAL_ORDER_INFO")
+                codes.add("ENC_MYANMAR_PDF_VISUAL_ORDER_INFO")
+            else:
+                rep.encoding_flags.append("ENC_ZAWGYI_SUSPECTED")
+                rep.encoding_flags.extend(zg_hits)
+                _raise_exit(11, "ENC_ZAWGYI_SUSPECTED", "nonstandard_encoding")
+                for zh in zg_hits:
+                    codes.add(zh)
 
     # P2 (Closure): Identify isolated 1-2 char contiguous Greek statistical/unit runs
     # (e.g., μm, α値, β係数, Γ01, Δ, Σ, Ω) so they do not cause FP in spreadsheets/tables,

@@ -1,0 +1,368 @@
+{
+  "schema_id": "yr.bandog.r002_pdf_closure_recheck_45.v1",
+  "evaluated_at_jst": "2026-12-09T22:48:53+09:00",
+  "summary": {
+    "jp_14lang_28": {
+      "total_pdfs": 28,
+      "default_exits": {
+        "0": 21,
+        "11": 7
+      },
+      "strict_en_ja_exits": {
+        "0": 21,
+        "11": 7
+      },
+      "mhlw_14_exits": {
+        "0": 21,
+        "11": 7
+      },
+      "top_mhlw14_flags": {
+        "PDF_SURFACE_URI_INFO": 12,
+        "PDF_SURFACE_OPENACTION_INFO": 8,
+        "PDF_HIDDEN_STREAM_AA": 4,
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT": 2,
+        "PDF_DECODE_CAP_EXCEEDED": 2,
+        "PDF_HIGH_RISK_TOKEN:/JS": 2,
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT": 1
+      }
+    },
+    "intl_pan_17": {
+      "total_pdfs": 17,
+      "default_exits": {
+        "12": 2,
+        "0": 12,
+        "11": 3
+      },
+      "strict_en_ja_exits": {
+        "12": 2,
+        "0": 11,
+        "11": 4
+      },
+      "mhlw_14_exits": {
+        "12": 2,
+        "0": 12,
+        "11": 3
+      },
+      "top_mhlw14_flags": {
+        "PDF_OBJSTM_LINK_URI_INFO": 12,
+        "PDF_SURFACE_OPENACTION_INFO": 10,
+        "PDF_SURFACE_ACROFORM_INFO": 4,
+        "PDF_OUT_OF_BOUNDS_TEXT": 2,
+        "PDF_ENCRYPTED": 1,
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT": 1,
+        "PDF_STREAM_TRUNCATED": 1,
+        "LANG_LATIN_NON_EN_JA_SUSPECTED": 1,
+        "UNKNOWN_LANGUAGE_VARIETY": 1
+      }
+    }
+  },
+  "non_zero_cases_count": 13,
+  "non_zero_cases": [
+    {
+      "corpus": "jp_14lang_28",
+      "sha256_prefix": "15829e33b9721924",
+      "lang_hint": "corpus_multilingual_r002",
+      "size_bytes": 5016688,
+      "exits": {
+        "default": 11,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags_default": [
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT"
+      ],
+      "flags_strict": [
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT"
+      ],
+      "flags_mhlw14": [
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT"
+      ],
+      "info_flags_mhlw14": [
+        "PDF_SURFACE_URI_INFO"
+      ]
+    },
+    {
+      "corpus": "jp_14lang_28",
+      "sha256_prefix": "1eb3c926a4f5e40c",
+      "lang_hint": "corpus_multilingual_r002",
+      "size_bytes": 4198979,
+      "exits": {
+        "default": 11,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags_default": [
+        "PDF_HIGH_RISK_TOKEN:/JS"
+      ],
+      "flags_strict": [
+        "PDF_HIGH_RISK_TOKEN:/JS"
+      ],
+      "flags_mhlw14": [
+        "PDF_HIGH_RISK_TOKEN:/JS"
+      ],
+      "info_flags_mhlw14": [
+        "PDF_SURFACE_URI_INFO"
+      ]
+    },
+    {
+      "corpus": "jp_14lang_28",
+      "sha256_prefix": "6310930caf0d181e",
+      "lang_hint": "corpus_multilingual_r002",
+      "size_bytes": 4811252,
+      "exits": {
+        "default": 11,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags_default": [
+        "PDF_HIGH_RISK_TOKEN:/JS"
+      ],
+      "flags_strict": [
+        "PDF_HIGH_RISK_TOKEN:/JS"
+      ],
+      "flags_mhlw14": [
+        "PDF_HIGH_RISK_TOKEN:/JS"
+      ],
+      "info_flags_mhlw14": [
+        "PDF_SURFACE_URI_INFO"
+      ]
+    },
+    {
+      "corpus": "jp_14lang_28",
+      "sha256_prefix": "19a8b37e478ae273",
+      "lang_hint": "corpus_multilingual_r002",
+      "size_bytes": 3019680,
+      "exits": {
+        "default": 11,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags_default": [
+        "PDF_HIDDEN_STREAM_AA"
+      ],
+      "flags_strict": [
+        "PDF_HIDDEN_STREAM_AA"
+      ],
+      "flags_mhlw14": [
+        "PDF_HIDDEN_STREAM_AA"
+      ],
+      "info_flags_mhlw14": [
+        "PDF_SURFACE_URI_INFO"
+      ]
+    },
+    {
+      "corpus": "jp_14lang_28",
+      "sha256_prefix": "dbb4f50515b3ee44",
+      "lang_hint": "corpus_multilingual_r002",
+      "size_bytes": 3962637,
+      "exits": {
+        "default": 11,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags_default": [
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT"
+      ],
+      "flags_strict": [
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT"
+      ],
+      "flags_mhlw14": [
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT"
+      ],
+      "info_flags_mhlw14": [
+        "PDF_SURFACE_URI_INFO"
+      ]
+    },
+    {
+      "corpus": "jp_14lang_28",
+      "sha256_prefix": "9341783099024611",
+      "lang_hint": "corpus_multilingual_r002",
+      "size_bytes": 5011897,
+      "exits": {
+        "default": 11,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags_default": [
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT"
+      ],
+      "flags_strict": [
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT"
+      ],
+      "flags_mhlw14": [
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT"
+      ],
+      "info_flags_mhlw14": [
+        "PDF_SURFACE_URI_INFO"
+      ]
+    },
+    {
+      "corpus": "jp_14lang_28",
+      "sha256_prefix": "6acb161a86bf17b4",
+      "lang_hint": "corpus_multilingual_r002",
+      "size_bytes": 799531,
+      "exits": {
+        "default": 11,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags_default": [
+        "PDF_HIDDEN_STREAM_AA"
+      ],
+      "flags_strict": [
+        "PDF_HIDDEN_STREAM_AA"
+      ],
+      "flags_mhlw14": [
+        "PDF_HIDDEN_STREAM_AA"
+      ],
+      "info_flags_mhlw14": []
+    },
+    {
+      "corpus": "intl_pan_17",
+      "sha256_prefix": "d7462452843e7a92",
+      "lang_hint": "unknown",
+      "size_bytes": 2891423,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags_default": [
+        "PDF_ENCRYPTED"
+      ],
+      "flags_strict": [
+        "PDF_ENCRYPTED"
+      ],
+      "flags_mhlw14": [
+        "PDF_ENCRYPTED"
+      ],
+      "info_flags_mhlw14": []
+    },
+    {
+      "corpus": "intl_pan_17",
+      "sha256_prefix": "7be48743501e9de5",
+      "lang_hint": "unknown",
+      "size_bytes": 2317049,
+      "exits": {
+        "default": 11,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags_default": [
+        "PDF_OUT_OF_BOUNDS_TEXT"
+      ],
+      "flags_strict": [
+        "PDF_OUT_OF_BOUNDS_TEXT"
+      ],
+      "flags_mhlw14": [
+        "PDF_OUT_OF_BOUNDS_TEXT"
+      ],
+      "info_flags_mhlw14": [
+        "PDF_OBJSTM_LINK_URI_INFO"
+      ]
+    },
+    {
+      "corpus": "intl_pan_17",
+      "sha256_prefix": "87830d1c5ccab467",
+      "lang_hint": "unknown",
+      "size_bytes": 14635817,
+      "exits": {
+        "default": 11,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags_default": [
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT"
+      ],
+      "flags_strict": [
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT"
+      ],
+      "flags_mhlw14": [
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT"
+      ],
+      "info_flags_mhlw14": []
+    },
+    {
+      "corpus": "intl_pan_17",
+      "sha256_prefix": "d19f8361fed23765",
+      "lang_hint": "unknown",
+      "size_bytes": 485080,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags_default": [
+        "PDF_STREAM_TRUNCATED"
+      ],
+      "flags_strict": [
+        "PDF_STREAM_TRUNCATED"
+      ],
+      "flags_mhlw14": [
+        "PDF_STREAM_TRUNCATED"
+      ],
+      "info_flags_mhlw14": []
+    },
+    {
+      "corpus": "intl_pan_17",
+      "sha256_prefix": "7c3aeeb1574e38b0",
+      "lang_hint": "unknown",
+      "size_bytes": 444804,
+      "exits": {
+        "default": 11,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags_default": [
+        "PDF_OUT_OF_BOUNDS_TEXT"
+      ],
+      "flags_strict": [
+        "PDF_OUT_OF_BOUNDS_TEXT"
+      ],
+      "flags_mhlw14": [
+        "PDF_OUT_OF_BOUNDS_TEXT"
+      ],
+      "info_flags_mhlw14": [
+        "PDF_OBJSTM_LINK_URI_INFO",
+        "PDF_SURFACE_ACROFORM_INFO",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ]
+    },
+    {
+      "corpus": "intl_pan_17",
+      "sha256_prefix": "991e46fcde91c679",
+      "lang_hint": "unknown",
+      "size_bytes": 139843,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags_default": [],
+      "flags_strict": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "flags_mhlw14": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "info_flags_mhlw14": [
+        "PDF_OBJSTM_LINK_URI_INFO",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ]
+    }
+  ]
+}
