@@ -372,7 +372,7 @@ The SHA-256 values of the 36 frozen files (including the finalized code baseline
 | File | SHA-256 |
 | :-- | :-- |
 | `LICENSE` | `1aa87fff0d0a5174f43259c320b7082de75698c6628bd5cdaa9c9fff533e126f` |
-| `README.md` | `3a3bb4778f11fc333931f34c7a780607657638eab5292546bf0b3790168bd061` |
+| `README.md` | `3fededddfda3f811a9510d0edc5086ceb22357d3e08b16adb75163330ddf4985` |
 | `schemas/verdict_schema.json` | `5a1f8ed705540c8b480d07cc5e730ccad189b7c026a0ba20422da68b78f83500` |
 | `src/yr_bandog/__init__.py` | `06b1418b15faeae50f496d5f59d6259f4d4d7fb4dcadbd1e0d3928bb7d9d2b43` |
 | `src/yr_bandog/cli.py` | `0e2baf38e913e378a9c8f13272679797ad1e6fb28f9677ce1fc707f7928bab8d` |
@@ -381,9 +381,9 @@ The SHA-256 values of the 36 frozen files (including the finalized code baseline
 | `src/yr_quarantine/__init__.py` | `401d19ac165ab7dbe28e756959026aac3f8572669ab784d08575c40fc95ba4c0` |
 | `src/yr_quarantine/common.py` | `7120d9ac131388faf7e9da112e57d26fc46e03ba9854c034b6f9b3cb954c8026` |
 | `src/yr_quarantine/daemon.py` | `87d3302d6875d5faac44e101666ab7ad822751e7fcac540d61f63c214e6efcd6` |
-| `src/yr_quarantine/dxf_gate.py` | `c46a42ddd7fd0942ccbbe0d801728f27818d65c4d1e37e830c9ac0cac5bc1029` |
-| `src/yr_quarantine/excel_gate.py` | `e14f1dd0965d4ba1abbee8c88ce9ff7583809bdd1f2e4a652fa83b7e50359cf4` |
-| `src/yr_quarantine/office_gate.py` | `ac2084b84049fd57644c7b0c44bb1359cd3f0cacf23f710b681af8ef95cedf12` |
+| `src/yr_quarantine/dxf_gate.py` | `c75faf36328436cdaa338fb372e089327a960d7cccc7cd73205f5e864b7844a4` |
+| `src/yr_quarantine/excel_gate.py` | `fd29511ebe7abb372c5023c915ed197d5b4439c454d5653f92b96a9e76d0dc5d` |
+| `src/yr_quarantine/office_gate.py` | `7ae6c16ad8a2c7a9b3b4e4c92295af7cdb9118e7f93b08b82f623f8c86b83cb8` |
 | `src/yr_quarantine/override.py` | `0d5e295fcdc2883d0a39673746bd53183ae11487df43082128c1add573f8d050` |
 | `src/yr_quarantine/pdf_gate.py` | `8adb267764c824636e0c012fde90bf26a13b007c53b0cd5c80cbc31894c63d2a` |
 | `src/yr_quarantine/router.py` | `9b1758b4144f7cbeea62a5d590a1355e1a35ce1998f24573a793a9c5d2099dea` |
@@ -397,7 +397,7 @@ The SHA-256 values of the 36 frozen files (including the finalized code baseline
 | `scripts/run_full_146_replay.py` | `c9760a1c7b13842520ceb6eacbbf16760a56373eaa85bc7d7d82f621f0de356a` |
 | `tests/test_bandog_guardrails.py` | `35dd1f660aecf56c3368e0ab0b1ea960d6d4d0f6e883223ce37b1745a4c239b5` |
 | `tests/test_bandog_slm_smoke.py` | `3847ffb2f3860c0fb6164af6dfaca0de4f36db22579b93e8eb7ba97404c5cc27` |
-| `tests/test_daemon_and_e2e.py` | `00606a2c9512436db31e94ac09ad945ce21ddd9c8f0b3c304d2bb446a7b68654` |
+| `tests/test_daemon_and_e2e.py` | `be34ed5fb9442ce3fc276563eff5cf5b47021b6ce9604e37d5a047d4d79356ca` |
 | `tests/test_daemon_cli_and_igpu_discovery.py` | `c8155db5ac3540099d50282059b997b267b520e258920be803ca93d4451bd978` |
 | `tests/test_gates_v03.py` | `8dcf064694d64d93731ed558e5ce3c29ae009b4ee38ec347a5d738422d41b053` |
 | `tests/test_gates_v031.py` | `54b69abff1ca9eedf5b82004356233cf6c4ea424bb9de2f0816322533859498f` |
