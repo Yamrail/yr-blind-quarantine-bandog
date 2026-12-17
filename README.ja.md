@@ -51,7 +51,7 @@
    - GPU（推奨）: 公式 `ggml-org/llama.cpp` Windows x64 Vulkan リリース **`b13077`** を `tools/llama_igpu/` へ展開してください。
    - CPU フォールバック: 公式 `llama.cpp` Windows x64 CPU リリース **`b13045`** を `../bandog_runtime_local/llama_bin/` へ展開してください。
    - これ以降のビルドは未検証です。論文中の数値はこの 2 ビルドで実測しました。
-3. **退避済み回帰コーパス**: `corpus_gov_independent/`、`corpus_infra_r3/`、`corpus_synth_pq/` を格納するローカル／外部コーパス保管先（例: `G:\マイドライブ\BanDog_Corpus_Archive`、Git 管理外）を環境変数 `YR_CORPUS_ROOT`（または `--corpus-root <dir>`）で指定してください。
+3. **退避済み回帰コーパス**: `corpus_gov_independent/`、`corpus_infra_r3/`、`corpus_synth_pq/` を格納するローカル／外部コーパス保管先（例: `<EXTERNAL_CORPUS_ARCHIVE>`、Git 管理外）を環境変数 `YR_CORPUS_ROOT`（または `--corpus-root <dir>`）で指定してください。
 
 ---
 

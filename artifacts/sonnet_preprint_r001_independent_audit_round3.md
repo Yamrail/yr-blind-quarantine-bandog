@@ -18,7 +18,7 @@
 | 3d | `overfull_hbox` / `overfull_vbox` | **Not re-verified** | The `0 / 0` figure comes only from the summary's Tectonic log claim. No build logs were present and I did not rebuild. |
 | 3e | Self-quarantine (`pdf_gate` / `router`) | **Not re-verified** | The summary reports Exit 0 / Exit 0 for each PDF. I did not re-run the gate. |
 | 4a | Personal OS username leak | **PASS** | PDF raw bytes show 0 hits and PDF text shows 0 real hits. The only text match is "Re**sident** Daemon" (`EN.md:215`), a false positive. The only file hit in the repo is the untracked audit artifact `artifacts/sonnet_preprint_r001_independent_audit_round3.md`, which I did not open. It is not tracked and not part of the submission. |
-| 4b | Corpus path notation | **PASS** | `G:\マイドライブ\BanDog_Corpus_Archive` is marked Outside Git / Git 管理外 in JA and EN `:281`, in `[C69]` and in the Alignment file. |
+| 4b | Corpus path notation | **PASS** | `<EXTERNAL_CORPUS_ARCHIVE>` is marked Outside Git / Git 管理外 in JA and EN `:281`, in `[C69]` and in the Alignment file. |
 | 4c | License | **PASS** | `README.md:7` states GNU AGPL-3.0-only, and `LICENSE` is the AGPL text. |
 | 4d | `src/` untouched since `8fa8246` | **PASS** | `git diff --name-only 8fa8246 HEAD` lists no `src/` path. The diff covers only 3 `.md`, 3 `.pdf` and the gate summary. |
 | 4e | No-push human gate | **PASS** | The working tree is clean apart from the one untracked audit file. The paper describes the repository as private before release. I made no commits or pushes. |
