@@ -72,3 +72,29 @@ outer_rust_valve_v1_requirements:
     - "Prefix-forced function signatures to eliminate DEV_SIGNATURE_DRIFT at generation time."
     - "128k logit-mask banning of raw unescaped control characters (TAB/CR) inside Rust char/string literals."
     - "2-cycle oscillation detector (A -> B -> A) alongside consecutive identical-output LOOP_STALL."
+
+accepted_audit_hardening_v04:
+  A01_clean_box_provenance_labels:
+    rule: >
+      Separate provenance labels for artifacts released to `20_clean/`:
+      `STAGE1_CLEAN` denotes artifacts that passed deterministic Stage 1 gates directly (`Exit 0`)
+      with zero active content, whereas `STAGE2_POLICY_RELEASED` denotes artifacts that were
+      initially held (`Exit 11`) for an OOXML VBA project and subsequently released by opt-in
+      Stage 2 (`M3 -> M2 -> SLM -> M1`) with SHA-256 verification. Downstream consumers MUST NOT
+      treat `STAGE2_POLICY_RELEASED` as equivalent to deterministic `STAGE1_CLEAN`.
+  A06_crash_recovery_contract:
+    rule: >
+      On daemon startup after an abrupt crash or power loss, inspect `10_quarantine/` and
+      `10_quarantine/stage2_pending/` for orphaned in-flight files. Orphaned items MUST NEVER be
+      promoted to `20_clean/`; they are either deterministically re-evaluated from Stage 1 or
+      safely requeued/escalated to `90_escalated/` with a blind recovery receipt (`recovery_requeued`
+      or `recovery_escalated`) preserving atomic same-mount `os.replace` invariants.
+  B03_version_guarantee_scope_split:
+    rule: >
+      Explicitly separate guarantee scopes across versions:
+      (1) `R001 / v0.3.4` guarantees cover the frozen 146-specimen corpus, PDF v0.3.2 16-attack
+          hardening (`FN=0, FP=0`), and pinned v4d Stage 2 anchors.
+      (2) `R002 / v0.4-draft` extends coverage to multilingual encoding/hidden-channel quarantine,
+          DXF 1,257-file audit, and P005-P011 hardware coexistence / 128k tokenizer profile /
+          1B containment boundary specifications, while retaining all v0.3.4 fail-closed invariants.
+
