@@ -5,7 +5,7 @@ Python 3.11+ stdlib only. Non-executing, strictly blind-logging (zero raw text e
 
 Evaluates:
   1. All harvested international/multilingual DOCX / XLSX / PPTX files in
-     G:\\マイドライブ\\BanDog_Corpus_Archive\\corpus_multilingual_r002_office_trio_intl
+     <EXTERNAL_CORPUS_ARCHIVE>\\corpus_multilingual_r002_office_trio_intl
   2. 4 multilingual hidden-channel adversarial probes (Arabic RTL/Bidi, Myanmar Zawgyi,
      Vietnamese unaccented Latin, and CJK/SE-Asian customXml)
   3. Cross-comparison against the Japan-origin 38-file Office Trio baseline
@@ -159,7 +159,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="R002 International/Multilingual Office Trio Evaluator")
     ap.add_argument(
         "--archive-root",
-        default=r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio_intl",
+        default=r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio_intl",
     )
     ap.add_argument(
         "--out",

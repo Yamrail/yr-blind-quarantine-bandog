@@ -278,7 +278,7 @@ SIEVE は、機能の相互作用と境界条件を狙う独立検査である�
 
 ### 4.2 実データ出自証拠（173 件アーカイブ・58 実 PDF・146 標本）
 
-評価に用いた第三者文書は再配布せず、`G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）に保全した。アーカイブ全体は 173 ファイル（188,647,877 バイト、SHA-256 検証 173/173 一致・不一致 0 件、マニフェスト SHA-256 `581135b520e7d855b92a70a01d26afae65153dc42d0d5e94f1fcf4d54f055c7a`）であり、独立収集した官公庁 107 件（取得日 2026-12-08、33 ポータル巡回、`artifacts/gov_corpus_independent_manifest.json` SHA-256 `45c3339a0ee3f5d233b629be85964700d157564ac2e8374da3caacbd26020ad6`）、インフラ実務 37 件、合成 Power Query 2 件の計 146 件をリプレイ標本とし、強化収集 PDF 26 件（＋マニフェスト 1 件）と官公庁・インフラ PDF 32 件の計 58 件を実 PDF 監査対象とした [C78]。
+評価に用いた第三者文書は再配布せず、`<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）に保全した。アーカイブ全体は 173 ファイル（188,647,877 バイト、SHA-256 検証 173/173 一致・不一致 0 件、マニフェスト SHA-256 `581135b520e7d855b92a70a01d26afae65153dc42d0d5e94f1fcf4d54f055c7a`）であり、独立収集した官公庁 107 件（取得日 2026-12-08、33 ポータル巡回、`artifacts/gov_corpus_independent_manifest.json` SHA-256 `45c3339a0ee3f5d233b629be85964700d157564ac2e8374da3caacbd26020ad6`）、インフラ実務 37 件、合成 Power Query 2 件の計 146 件をリプレイ標本とし、強化収集 PDF 26 件（＋マニフェスト 1 件）と官公庁・インフラ PDF 32 件の計 58 件を実 PDF 監査対象とした [C78]。
 
 | コーパス区分 | 収録件数 | 容量 (bytes) | 主な公開元ドメイン・種別 | 評価上の役割 |
 | :-- | --: | --: | :-- | :-- |
@@ -349,7 +349,7 @@ Stage 2 の 6 件の推論ケースを、CPU と iGPU（Vulkan、Intel UHD Graph
 
 ### 6.1 生成 AI の利用範囲（Jxiv 投稿規約第 3 条 (2)d・(2)e に基づく開示）
 
-Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成での生成 AI の利用範囲を開示する。人間の著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。著者は人間の 1 名のみであり、生成 AI は著者ではない。
+Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成での生成 AI の利用範囲を開示する。人間の著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。著者は人間の 1 名のみであり、生成 AI は著者ではない。
 
 | 補助 AI ツール | 人間著者の明示的指示書（YAML）のもとで利用した作業 | 主張 |
 | :-- | :-- | :-- |
@@ -365,28 +365,28 @@ Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成�
 
 ### 6.3 再現可能性と凍結ファイル SHA-256
 
-リポジトリは https://github.com/Yamrail/yr-blind-quarantine-bandog （公開前は非公開）であり、コード基点の確定コミットは `8fa82466bc9152519a9b6078a0a390527e222e9e` である（本論文 R001 の 3 点セットはその直上のドキュメントコミットとして記録される）。全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。
+リポジトリは https://github.com/Yamrail/yr-blind-quarantine-bandog （公開前は非公開）であり、コード基点の確定コミットは `8fa82466bc9152519a9b6078a0a390527e222e9e` である（本論文 R001 の 3 点セットはその直上のドキュメントコミットとして記録される）。全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。評価コーパスの保管場所は `<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）である [C69]。
 
 次に、確定コミットおよび監査スクリプトを含む凍結ファイル 36 件の SHA-256 を示す [C70]。
 
 | ファイル | SHA-256 |
 | :-- | :-- |
 | `LICENSE` | `1aa87fff0d0a5174f43259c320b7082de75698c6628bd5cdaa9c9fff533e126f` |
-| `README.md` | `f44f367722f6a20848cf257ebf1dea419b6f51dc75f7125fff41bc2c8254d0b7` |
-| `schemas/verdict_schema.json` | `64c0f9b3a489314fa3b97322fc9347d7905833576e821b7d1f42f19506401fdd` |
+| `README.md` | `3a3bb4778f11fc333931f34c7a780607657638eab5292546bf0b3790168bd061` |
+| `schemas/verdict_schema.json` | `5a1f8ed705540c8b480d07cc5e730ccad189b7c026a0ba20422da68b78f83500` |
 | `src/yr_bandog/__init__.py` | `06b1418b15faeae50f496d5f59d6259f4d4d7fb4dcadbd1e0d3928bb7d9d2b43` |
 | `src/yr_bandog/cli.py` | `0e2baf38e913e378a9c8f13272679797ad1e6fb28f9677ce1fc707f7928bab8d` |
 | `src/yr_bandog/engine.py` | `f3d1b25aeab2725a5b6a0709bd6c9b03aa65ec49a2cbbd12b809d65931d239ce` |
-| `src/yr_bandog/guardrails.py` | `b748e86395c58919142144ab1fc4b3460db9d2a47908204ccb7d715faa6d240e` |
+| `src/yr_bandog/guardrails.py` | `75801e4d37200c29c0a1fc9cfd93fa1701db37b6b48d93bf1f62ef4b62eb5647` |
 | `src/yr_quarantine/__init__.py` | `401d19ac165ab7dbe28e756959026aac3f8572669ab784d08575c40fc95ba4c0` |
 | `src/yr_quarantine/common.py` | `7120d9ac131388faf7e9da112e57d26fc46e03ba9854c034b6f9b3cb954c8026` |
 | `src/yr_quarantine/daemon.py` | `87d3302d6875d5faac44e101666ab7ad822751e7fcac540d61f63c214e6efcd6` |
-| `src/yr_quarantine/dxf_gate.py` | `734280d37aa7c724081c2dc5931c92e8a970a27aef318b41dc21d2e66d7b483e` |
-| `src/yr_quarantine/excel_gate.py` | `79c6fa12a19bca0b7eb0fa3eb89984098f1ea1ee47992c7564b0b50e5c913108` |
-| `src/yr_quarantine/office_gate.py` | `aa04bc74e439a0cc0560b54b347b41978b1979d988c1baee322d466919fd8e99` |
+| `src/yr_quarantine/dxf_gate.py` | `c46a42ddd7fd0942ccbbe0d801728f27818d65c4d1e37e830c9ac0cac5bc1029` |
+| `src/yr_quarantine/excel_gate.py` | `e14f1dd0965d4ba1abbee8c88ce9ff7583809bdd1f2e4a652fa83b7e50359cf4` |
+| `src/yr_quarantine/office_gate.py` | `ac2084b84049fd57644c7b0c44bb1359cd3f0cacf23f710b681af8ef95cedf12` |
 | `src/yr_quarantine/override.py` | `0d5e295fcdc2883d0a39673746bd53183ae11487df43082128c1add573f8d050` |
-| `src/yr_quarantine/pdf_gate.py` | `795e6c6b9fb4a3140bde2146e52451d7cc06d7f8a269dc4e26ae07054c519260` |
-| `src/yr_quarantine/router.py` | `311217f32f6e635b50e6f1a99e0124f743465a411bcf4b18c39a63397c094602` |
+| `src/yr_quarantine/pdf_gate.py` | `8adb267764c824636e0c012fde90bf26a13b007c53b0cd5c80cbc31894c63d2a` |
+| `src/yr_quarantine/router.py` | `9b1758b4144f7cbeea62a5d590a1355e1a35ce1998f24573a793a9c5d2099dea` |
 | `src/yr_quarantine/scheduler.py` | `11fd602035be032fdba59201c927258bb5d37fe7445933336adeb5d9f283f1bb` |
 | `scripts/audit_pdf_layout.py` | `5690f30aa2b6158ac236010427394e1e60c7f9d7e5023441b6b98e6c9e7b47a3` |
 | `scripts/bench_bandog_igpu_opencl.py` | `f548504e0182d2eb08904c9d238abcedda5680dbd7aaaac28324b16d96c9c8ad` |
@@ -397,7 +397,7 @@ Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成�
 | `scripts/run_full_146_replay.py` | `c9760a1c7b13842520ceb6eacbbf16760a56373eaa85bc7d7d82f621f0de356a` |
 | `tests/test_bandog_guardrails.py` | `35dd1f660aecf56c3368e0ab0b1ea960d6d4d0f6e883223ce37b1745a4c239b5` |
 | `tests/test_bandog_slm_smoke.py` | `3847ffb2f3860c0fb6164af6dfaca0de4f36db22579b93e8eb7ba97404c5cc27` |
-| `tests/test_daemon_and_e2e.py` | `4ac43b7ffed248f1cdff25f6e5cd8e3fe40c1e1b77ca15714f7b7f0ebc2c66d7` |
+| `tests/test_daemon_and_e2e.py` | `00606a2c9512436db31e94ac09ad945ce21ddd9c8f0b3c304d2bb446a7b68654` |
 | `tests/test_daemon_cli_and_igpu_discovery.py` | `c8155db5ac3540099d50282059b997b267b520e258920be803ca93d4451bd978` |
 | `tests/test_gates_v03.py` | `8dcf064694d64d93731ed558e5ce3c29ae009b4ee38ec347a5d738422d41b053` |
 | `tests/test_gates_v031.py` | `54b69abff1ca9eedf5b82004356233cf6c4ea424bb9de2f0816322533859498f` |
@@ -517,14 +517,14 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C59] | 評価コーパスは第三者の文書であり再配布しないため、第三者は同種の文書を自分で集めて再測定する必要がある [C59]。 | Author's statement; `artifacts/gov_corpus_independent_manifest.json` | 著者記載 |
 | [C60] | なお v0.3.2 報告書および v0.3.4 ベンチマーク報告書（`real_igpu_benchmark_report_v034.json`）は 146 標本で Exit 0 を 131 件・Exit 12 を 1 件としているが、確定コミットの再測定では Exit 0 が 128 件・Exit 12 が 4 件であり、増えた 3 件はいずれも `PDF_STREAM_TRUNCATED` を含む [C60]。 | `artifacts/full_146_replay_report_prepublic.json` vs `artifacts/pdf_hardening_validation_report_v032.json` | 推論 |
 | [C61] | 上の 7 項目は、残る未解決の 7 件の Issue（#1～#6 および #8）と 1:1 に対応する [C61]。 | GitHub Issues #1-#6 and #8 (private repository) | 一致 |
-| [C62] | 人間の著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。 | Author's responsibility statement; [L06] | 著者記載 |
+| [C62] | 人間の著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。 | Author's responsibility statement; [L06] | 著者記載 |
 | [C63] | Claude Code（Anthropic Claude Sonnet） / 監査指摘の裏取り・修正コード実装・回帰テスト作成・数値集計・ドラフト整形補助 | Author's disclosure record (Claude Code / Anthropic Claude Sonnet) | 著者記載 |
 | [C64] | Anthropic Claude Sonnet（局所の `claude` CLI、`--model sonnet`） / 敵対的公開前監査（第 1 ラウンド 24 件）および独立検証（第 2 ラウンド 3 パス検証） | `artifacts/sonnet_pre_public_audit_round1.md`; `artifacts/sonnet_pre_public_audit_round2_verdict.md` | 一致 |
 | [C65] | Antigravity エージェント / 初期実装（v0.3 系列）・実測ベンチマーク・改訂 R001 ドラフトおよび PDF ビルド補助 | Task identifiers in `artifacts/*.json` (`YR_TASK_AG_*`) | 一致 |
 | [C66] | `git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、人間著者が自ら実行する運用とした [C66]。 | Work order constraint (no push, no public switch) | 設計上の位置づけ |
 | [C67] | 全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。 | Code base commit `8fa82466bc9152519a9b6078a0a390527e222e9e`; unittest (91/91) + 146-replay logs | 一致 |
 | [C68] | コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。 | `LICENSE`; `README.md` (`GNU AGPL-3.0-only`) | 一致 |
-| [C69] | 評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。 | Author's statement (corpus archive outside Git) | 著者記載 |
+| [C69] | 評価コーパスの保管場所は `<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）である [C69]。 | Author's statement (corpus archive outside Git) | 著者記載 |
 | [C70] | 次に、確定コミットおよび監査スクリプトを含む凍結ファイル 36 件の SHA-256 を示す [C70]。 | SHA-256 of 36 frozen files verified by `scripts/check_bilingual_invariants.py` | 派生値 |
 | [C71] | さらに実務上の動機として、攻撃者が到来する以前から、官公庁・インフラ事業者・取引先が日常的に配布する公開資料にも、増分更新による多段 `%%EOF`、不可視の `3 Tr` テキスト層、非表示 OCG レイヤ、CP932 符号化 ZIP、埋め込みマクロ・外部リンク、圧縮ストリーム異常といった非クリーン構造要素（真値未付与であり悪意と断定しない）が混入しうる [C71]。 | `artifacts/preprint_r001_analytics_bundle.json` (`real_pdf_58_breakdown`, `replay_146_analysis`) | 著者記載 |
 | [C72] | 間接プロンプトインジェクションの評価では、BIPIA [L11]、InjecAgent [L12]、AgentDojo [L13]、CyberSecEval 2 [L14] といったベンチマークが整備されつつあり、主に攻撃成功率（ASR: Attack Success Rate）と正常タスク完遂率（Utility）または誤拒否率（FRR: False Refusal Rate）のトレードオフで性能が議論される [C72]。 | [L11], [L12], [L13], [L14] verified primary papers | 外部文献 |

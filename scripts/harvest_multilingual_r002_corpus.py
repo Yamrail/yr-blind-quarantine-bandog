@@ -206,7 +206,7 @@ def main() -> int:
         "schema_id": "yr.bandog.r002_multilingual_corpus_manifest.v1",
         "started_at_jst": started_at,
         "completed_at_jst": dt.datetime.now(jst).isoformat(timespec="seconds"),
-        "archive_location_note": r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002 (Outside Git)",
+        "archive_location_note": r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002 (Outside Git)",
         "total_files": len(records),
         "total_bytes": sum(r["size_bytes"] for r in records),
         "per_language_counts": per_lang_counts,

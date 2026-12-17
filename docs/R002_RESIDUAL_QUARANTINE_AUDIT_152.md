@@ -7,8 +7,8 @@
   - 機械可読トリガー集計 JSON: `artifacts/office_trio_residual_audit_152.json`
   - 再検証サマリー: `artifacts/office_trio_p0_to_p4_recheck_152.json`
   - 対象アーカイブ（Git 管理外）:
-    - `G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio`（日本発 38 本）
-    - `G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio_intl`（国際 114 本）
+    - `<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio`（日本発 38 本）
+    - `<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio_intl`（国際 114 本）
 
 ---
 

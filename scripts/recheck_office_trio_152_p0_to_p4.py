@@ -17,8 +17,8 @@ from yr_quarantine.router import route_file
 
 def main() -> int:
     corpora = [
-        ("jp_38", pathlib.Path(r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio")),
-        ("intl_114", pathlib.Path(r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio_intl")),
+        ("jp_38", pathlib.Path(r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio")),
+        ("intl_114", pathlib.Path(r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio_intl")),
     ]
     pol_strict = get_language_policy("strict_en_ja")
     pol_mhlw = get_language_policy("mhlw_14")

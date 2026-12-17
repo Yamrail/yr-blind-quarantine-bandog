@@ -3,7 +3,7 @@
 - **Task ID**: `YR_TASK_AG_BANDOG_R002_OFFICE_TRIO_EXPANSION_20261209`
 - **Target Branch**: `feat/v0.4-multilingual-encoding-quarantine-r002`（R001 確定 `main` および 36 凍結ファイルは無改変維持）
 - **Evaluated At (JST)**: `2026-12-09T20:53:43+09:00`
-- **Git 外アーカイブ所在**: `G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio`（Git 管理外 / Outside Git）
+- **Git 外アーカイブ所在**: `<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio`（Git 管理外 / Outside Git）
 - **マニフェスト（リポジトリ内ブラインド写し）**:
   - `artifacts/office_trio_r002_manifest.jsonl`（SHA-256: `dbf6e9dc6c8e1b1f1b87469822f7b69317b8cdf0a7db2f69c44593e9e617bfda`）
   - `artifacts/office_trio_r002_manifest.yaml`
@@ -109,5 +109,5 @@
 ## 5. 安全ガード・衛生確認
 
 - R001 確定 `main` ブランチおよび 36 凍結ファイルの無改変を維持（作業は `feat/v0.4-multilingual-encoding-quarantine-r002` のみ）。
-- 生の第三者 Office バイナリ（38 本・約 81.84 MiB）は Git 管理外（`G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio`）に保全し、Git へはブラインドマニフェスト・評価 JSON・スクリプト・本レポートのみを格納。
+- 生の第三者 Office バイナリ（38 本・約 81.84 MiB）は Git 管理外（`<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio`）に保全し、Git へはブラインドマニフェスト・評価 JSON・スクリプト・本レポートのみを格納。
 - ブラインドログ原則（生テキスト・元ファイル名・個人ローカルパス非記録）および `No-Push` 制約を遵守。

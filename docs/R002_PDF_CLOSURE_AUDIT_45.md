@@ -5,8 +5,8 @@
 - **Evaluated At (JST)**: `2026-12-09T22:48:53+09:00`
 - **機械可読再検証証憑**: `artifacts/pdf_r002_closure_recheck_45.json`
 - **対象アーカイブ（Git 管理外）**:
-  - `G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002`（日本発 14 言語 PDF 28 本）
-  - `G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_pan_surface`（海外母国機関 PDF 17 本）
+  - `<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002`（日本発 14 言語 PDF 28 本）
+  - `<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_pan_surface`（海外母国機関 PDF 17 本）
 
 ---
 

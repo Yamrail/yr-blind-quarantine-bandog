@@ -2,11 +2,11 @@
 
 - **タスク ID**: `YR_TASK_AG_BANDOG_R002_SCALE_100_PER_LANG_BROAD_DOMAINS_20261209`
 - **対象ブランチ**: `feat/v0.4-multilingual-encoding-quarantine-r002`（R001 確定 `main` `77dddb5` および 36 凍結ファイルは完全非破壊）
-- **外部アーカイブ（Git 管理外・レジューム対応）**: `G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_scale100`
+- **外部アーカイブ（Git 管理外・レジューム対応）**: `<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_scale100`
   - **Wave 1 収集実績**: **196 PDF / 484,591,297 バイト / 21 言語**（主要 14 言語すべて＋周辺 7 諸語 `ar, fr, ru, uk, hi, bn, sw`、SHA-256 重複排除 0 件）
   - **JSONL マニフェスト SHA-256**: `7edbf054e684ed83554db81a200c24862e0ca78558e04447b256edee4d6c262a`
   - **リポジトリ内証憑**: `artifacts/scale100_r002_manifest.jsonl` / `artifacts/scale100_r002_manifest.yaml` / `artifacts/scale100_r002_eval_report.json`
-  - **レジューム継続コマンド**: `python scripts/harvest_r002_scale100_broad.py --out-dir "G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_scale100" --per-lang 100 --max-runtime-sec 300 --workers 6`（既存 `MANIFEST.jsonl` から自動再開し各言語 100 件上限まで段階拡張可能）
+  - **レジューム継続コマンド**: `python scripts/harvest_r002_scale100_broad.py --out-dir "<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_scale100" --per-lang 100 --max-runtime-sec 300 --workers 6`（既存 `MANIFEST.jsonl` から自動再開し各言語 100 件上限まで段階拡張可能）
 
 ---
 

@@ -2,7 +2,7 @@
 schema_id: "yr.bandog.r002_office_trio_intl_manifest.v1"
 started_at_jst: "2026-12-09T21:10:11+09:00"
 completed_at_jst: "2026-12-09T21:11:11+09:00"
-archive_location_note: "G:\\マイドライブ\\BanDog_Corpus_Archive\\corpus_multilingual_r002_office_trio_intl (Outside Git)"
+archive_location_note: "<EXTERNAL_CORPUS_ARCHIVE>\\corpus_multilingual_r002_office_trio_intl (Outside Git)"
 total_files: 114
 total_bytes: 45645248
 manifest_jsonl_sha256: "c2858424d2fb67a96a85b8b704647b91bbf5e71e4703bb5e570a352474a8426d"

@@ -2,7 +2,7 @@
 schema_id: "yr.bandog.r002_pan_linguistic_surface_manifest.v1"
 started_at_jst: "2026-12-09T20:21:15+09:00"
 completed_at_jst: "2026-12-09T20:22:27+09:00"
-archive_location_note: "G:\\マイドライブ\\BanDog_Corpus_Archive\\corpus_multilingual_r002_pan_surface (Outside Git)"
+archive_location_note: "<EXTERNAL_CORPUS_ARCHIVE>\\corpus_multilingual_r002_pan_surface (Outside Git)"
 total_files: 17
 total_bytes: 28867707
 manifest_jsonl_sha256: "3826506537711a678ac238db094a779a8c1a0e75b8bd119a2a8ee5ecc1812509"

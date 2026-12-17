@@ -3,8 +3,8 @@
 - **タスク ID**: `YR_TASK_AG_BANDOG_R002_PAN_LINGUISTIC_SURFACE_HARVEST_20261209`
 - **対象ブランチ**: `feat/v0.4-multilingual-encoding-quarantine-r002`（R001 確定 `main` `77dddb5` および 36 凍結ファイルは完全非破壊）
 - **外部アーカイブ（Git 管理外）**:
-  - 面収集コーパス: `G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_pan_surface`（17 PDF / 28,867,707 バイト / `MANIFEST.jsonl` SHA-256: `3826506537711a678ac238db094a779a8c1a0e75b8bd119a2a8ee5ecc1812509`、`MANIFEST.yaml` 併設）
-  - 日本発 14 言語対照コーパス: `G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002`（28 PDF / 60,635,873 バイト / マニフェスト SHA-256: `225177c2ba405469611ea9fa86ad9013968fa55adc65b630a975ff158845c8ff`）
+  - 面収集コーパス: `<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_pan_surface`（17 PDF / 28,867,707 バイト / `MANIFEST.jsonl` SHA-256: `3826506537711a678ac238db094a779a8c1a0e75b8bd119a2a8ee5ecc1812509`、`MANIFEST.yaml` 併設）
+  - 日本発 14 言語対照コーパス: `<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002`（28 PDF / 60,635,873 バイト / マニフェスト SHA-256: `225177c2ba405469611ea9fa86ad9013968fa55adc65b630a975ff158845c8ff`）
 - **リポジトリ内証憑**:
   - `artifacts/pan_linguistic_r002_manifest.jsonl` / `artifacts/pan_linguistic_r002_manifest.yaml`
   - `artifacts/pan_linguistic_r002_eval_report.json`

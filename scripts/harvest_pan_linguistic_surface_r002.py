@@ -6,7 +6,7 @@ Python 3.11+ stdlib only.
 Harvests native-origin and international public-agency official PDFs across the 14 R002
 primary languages PLUS adjacent & peripheral languages (Malay, Lao, Arabic/RTL, Hindi,
 Bengali, Sinhala, French, Ukrainian/Russian Cyrillic, Swahili, Polish), archives raw PDFs
-OUTSIDE Git (G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_pan_surface),
+OUTSIDE Git (<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_pan_surface),
 and writes both SHA-256 JSONL and YAML manifests preserving raw HTTP headers & source URLs.
 """
 
@@ -266,7 +266,7 @@ def main() -> int:
         "schema_id": "yr.bandog.r002_pan_linguistic_surface_manifest.v1",
         "started_at_jst": started_at,
         "completed_at_jst": dt.datetime.now(jst).isoformat(timespec="seconds"),
-        "archive_location_note": r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_pan_surface (Outside Git)",
+        "archive_location_note": r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_pan_surface (Outside Git)",
         "total_files": len(records),
         "total_bytes": sum(r["size_bytes"] for r in records),
         "manifest_jsonl_sha256": jsonl_sha,

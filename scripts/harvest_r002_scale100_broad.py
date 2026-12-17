@@ -6,7 +6,7 @@ Python 3.11+ stdlib only. Resumable, SHA-256 deduplicated, round-robin balanced 
 construction, transport, energy, disaster, health, education, law and statistics domains.
 
 Stores ALL raw PDFs OUTSIDE Git:
-  G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_scale100\
+  <EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_scale100\
 and emits SHA-256 JSONL + YAML manifests (plus blind copies in artifacts/).
 """
 
@@ -350,7 +350,7 @@ def main() -> int:
         "schema_id": "yr.bandog.r002_scale100_broad_manifest.v1",
         "started_at_jst": started_at,
         "completed_at_jst": dt.datetime.now(jst).isoformat(timespec="seconds"),
-        "archive_location_note": r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_scale100 (Outside Git)",
+        "archive_location_note": r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_scale100 (Outside Git)",
         "target_per_language": args.per_lang,
         "total_files": len(records),
         "total_bytes": sum(r["size_bytes"] for r in records),

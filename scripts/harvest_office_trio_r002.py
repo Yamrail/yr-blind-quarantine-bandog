@@ -7,7 +7,7 @@ Harvests real-world public / infrastructure / safety / statistical .docx, .xlsx,
 files from official government portals (.go.jp, .gov, .gov.uk), validates OOXML ZIP magic
 and internal structure ([Content_Types].xml + word/ / xl/ / ppt/), deduplicates by SHA-256,
 stores raw files OUTSIDE Git at:
-  G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio\
+  <EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio\
 and emits SHA-256 JSONL + YAML manifests (plus blind copies in artifacts/).
 """
 
@@ -262,7 +262,7 @@ def main() -> int:
         "schema_id": "yr.bandog.r002_office_trio_manifest.v1",
         "started_at_jst": started_at,
         "completed_at_jst": dt.datetime.now(jst).isoformat(timespec="seconds"),
-        "archive_location_note": r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio (Outside Git)",
+        "archive_location_note": r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio (Outside Git)",
         "total_files": len(records),
         "total_bytes": sum(r["size_bytes"] for r in records),
         "manifest_jsonl_sha256": jsonl_sha,

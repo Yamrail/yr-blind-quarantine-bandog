@@ -14,7 +14,7 @@ Supports:
   - Per-host rate limiting, 6-worker concurrency, connect/read timeouts, 120 MiB single archive cap
   - SHA-256 deduplication and resumable checkpointing every 50 files
   - Stores raw files OUTSIDE Git at:
-      G:\マイドライブ\BanDog_Corpus_Archive\corpus_r002_dxf_1000plus\
+      <EXTERNAL_CORPUS_ARCHIVE>\corpus_r002_dxf_1000plus\
 """
 
 from __future__ import annotations
@@ -324,7 +324,7 @@ def _write_checkpoint(archive_root: pathlib.Path, records: List[Dict[str, Any]],
         "schema_id": "yr.bandog.r002_dxf_1000plus_manifest.v1",
         "started_at_jst": started_at,
         "completed_at_jst": completed_at,
-        "archive_location_note": r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_r002_dxf_1000plus (Outside Git)",
+        "archive_location_note": r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_r002_dxf_1000plus (Outside Git)",
         "total_files": len(records),
         "total_bytes": sum(r["size_bytes"] for r in records),
         "manifest_jsonl_sha256": manifest_sha,
@@ -345,7 +345,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="R002 1,000+ Real DXF 4-Track Resumable Harvester")
     ap.add_argument(
         "--archive-root",
-        default=r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_r002_dxf_1000plus",
+        default=r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_r002_dxf_1000plus",
     )
     ap.add_argument("--target-cap", type=int, default=1600)
     ap.add_argument("--workers", type=int, default=6)
@@ -375,7 +375,7 @@ def main() -> int:
     print(f"[RESUME] Existing unique DXFs: {len(records)}", flush=True)
 
     # Seed from existing 57-DXF archive if present (instant, zero network!)
-    prior_57 = pathlib.Path(r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_r002_dxf\MANIFEST.jsonl")
+    prior_57 = pathlib.Path(r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_r002_dxf\MANIFEST.jsonl")
     if prior_57.exists() and len(records) < 50:
         for line in prior_57.read_text(encoding="utf-8").splitlines():
             if not line.strip():

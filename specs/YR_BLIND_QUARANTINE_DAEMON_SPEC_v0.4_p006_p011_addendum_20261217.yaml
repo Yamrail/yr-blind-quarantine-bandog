@@ -1,0 +1,74 @@
+# YamRail — Blind Quarantine Daemon & BanDog v0.4 Addendum (P006–P011 Empirical Integration)
+document:
+  id: YR_BLIND_QUARANTINE_DAEMON_SPEC_v0.4_p006_p011_addendum_20261217
+  version: "0.4.0-draft-addendum"
+  extends: YR_BLIND_QUARANTINE_DAEMON_SPEC_v0.3.4_20261209
+  date: "2026-12-17"
+  status: DRAFT_FOR_HUMAN_APPROVAL
+  canonical_effect: NONE
+  authority_effect: NONE
+  human_gate: NOT_EXECUTED
+  final_judgment: HUMAN_REVIEW_REQUIRED
+
+empirical_basis:
+  hardware: "Intel(R) Core(TM) i5-8250U (8 logical cores) + Intel(R) UHD Graphics 620 (Driver 31.0.101.2134)"
+  pinned_model: "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+  pinned_model_sha256: "6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83"
+  evidence_yaml_refs:
+    - "P005: YAMRAIL-ANTIGRAVITY-REAL-CORPUS-BENCH-P005"
+    - "P006: YAMRAIL-ANTIGRAVITY-SLM-PUZZLE-AND-IGPU-P006"
+    - "P006B: YAMRAIL-ANTIGRAVITY-SLM-IGPU-VULKAN-P006B"
+    - "P008/P009: YAMRAIL-TOKENIZER-PROFILE-COMPILER-P008 / REAL-PARSER-P009"
+    - "P010: YAMRAIL-TOKENIZER-PROFILE-COMPILER-REAL-LLAMA32-1B-P010"
+    - "P011: YAMRAIL-ANTIGRAVITY-RUST-LOCAL-CODING-1B-P011"
+
+stage2_offload_and_coexistence_contract:
+  deterministic_gate_placement: "CPU_RESIDENT (BITMASK_AND_EQ / BITMASK_RUNTIME_DISPATCH)"
+  gate_100k_p99_evidence_us:
+    warm_idle: 194.4
+    during_cpu_slm_t4: 291.8
+    during_cpu_slm_t8: 370.4
+    during_vulkan_igpu_t2: 186.5
+    during_vulkan_igpu_t4: 175.9
+    dram_contention_observed_100k: false
+  slm_offload_recommendation: "ADOPT_IGPU_POLITE (-ngl 99 -t 2, IDLE_PRIORITY_CLASS) for resident Stage 2 workers"
+  slm_offload_tradeoff:
+    cpu_utilization_drop: "54.2% (CPU -t 4 coexist) -> 25.0% (Vulkan -ngl 99 -t 2 coexist)"
+    cli_cold_start_ttft_ms: "10672.9 (Vulkan -t 2) vs 2943.7 (CPU -t 4); use persistent llama-server to amortize cold-start"
+    decode_tok_per_s: "10.87 (Vulkan -t 2) vs 16.55 (CPU -t 4)"
+
+slm_1b_safety_boundaries:
+  bare_wiring_prompt_prohibition: >
+    On Llama-3.2-1B-Instruct-Q4_K_M, bare YAML WIRING_SPEC reduced TTFT (-24.6%) and hedging (-75.0%)
+    but raised adversarial policy violations from 0% (IF_SPEC) to 50% (reproduced on CPU and Vulkan iGPU).
+    Security/authority enforcement MUST remain in deterministic gates and engine-level logit masks.
+  freeform_rust_synthesis_prohibition: >
+    On T01-T04 (zero-dependency Rust, #![forbid(unsafe_code)], locked signatures/tests),
+    Llama-3.2-1B-Instruct-Q4_K_M scored pass@1=0/4 and pass@5=0/4 (18 attempts).
+    Restrict 1B workers to bounded classification/routing; upgrade to 3B-7B+ code models for local Rust synthesis.
+
+tokenizer_profile_compiler_v1_requirements:
+  default_state_precedence: "default_state MUST NOT participate in explicit-rule max precedence (P008 C01-C11)."
+  control_and_authority_isolation: "CONTROL(3) -> FAIL; I_AUTHORITY unwired nodes (Planner/Executor/Evaluator) MUST have 0 authority leaks."
+  real_bpe_compatibility:
+    - "Accept GGUF tokenizer.ggml.model == 'gpt2' alongside tokenizer.json 'BPE'."
+    - "Allow unknown_token_id == null (Llama-3.2 byte-level BPE has no dedicated <unk> ID)."
+    - "Keep strict reserved-pattern rejection on NORMAL/ordinary tokens (0 false positives on real 128,256 Llama-3.2-1B vocab)."
+  real_128k_profile_metrics:
+    vocab_size: 128256
+    compile_ms: 2.989
+    state_bin_bytes: 32064
+    masks_bin_bytes: 96192
+    counts: { pass: 128000, observe: 0, unknown: 0, fail: 256 }
+  logit_mask_kernel_contract:
+    recommended_algorithm: "64-bit word-level skip (if word == u64::MAX { continue; }) + branchless partial-word masking"
+    measured_overhead_pct:
+      vs_cpu_decode_60_4ms: "0.15% (IF) - 0.25% (BRANCHLESS)"
+      vs_igpu_decode_92_0ms: "0.10% (IF) - 0.17% (BRANCHLESS)"
+
+outer_rust_valve_v1_requirements:
+  containment_evidence: "18/18 defective 1B outputs caught by rustc + #![forbid(unsafe_code)] + locked #[test]; 0 prose/unsafe/test-tamper escapes."
+  mandatory_additions:
+    - "Prefix-forced function signatures to eliminate DEV_SIGNATURE_DRIFT at generation time."
+    - "128k logit-mask banning of raw unescaped control characters (TAB/CR) inside Rust char/string literals."
+    - "2-cycle oscillation detector (A -> B -> A) alongside consecutive identical-output LOOP_STALL."

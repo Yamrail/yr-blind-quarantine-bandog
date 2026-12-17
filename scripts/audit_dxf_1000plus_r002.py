@@ -19,7 +19,7 @@ from yr_quarantine.router import route_file
 
 
 def main() -> int:
-    root = pathlib.Path(r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_r002_dxf_1000plus")
+    root = pathlib.Path(r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_r002_dxf_1000plus")
     manifest = root / "MANIFEST.jsonl"
     pol_st = get_language_policy("strict_en_ja")
     pol_mh = get_language_policy("mhlw_14")

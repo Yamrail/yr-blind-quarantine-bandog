@@ -2,7 +2,7 @@
 schema_id: "yr.bandog.r002_scale100_broad_manifest.v1"
 started_at_jst: "2026-12-09T20:36:48+09:00"
 completed_at_jst: "2026-12-09T20:40:38+09:00"
-archive_location_note: "G:\\マイドライブ\\BanDog_Corpus_Archive\\corpus_multilingual_r002_scale100 (Outside Git)"
+archive_location_note: "<EXTERNAL_CORPUS_ARCHIVE>\\corpus_multilingual_r002_scale100 (Outside Git)"
 target_per_language: 100
 total_files: 196
 total_bytes: 484591297

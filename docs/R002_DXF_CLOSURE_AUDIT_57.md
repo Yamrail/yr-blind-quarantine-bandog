@@ -3,7 +3,7 @@
 - **Task ID**: `YR_TASK_AG_BANDOG_R002_DXF_QUARANTINE_EXPANSION_20261209`
 - **Target Branch**: `feat/v0.4-multilingual-encoding-quarantine-r002`（R001 確定 `main` `77dddb55bda0c4c63347433c119d07328e2e418f` および 36 凍結ファイルは無改変維持）
 - **Evaluated At (JST)**: `2026-12-09T22:58:22+09:00`
-- **Git 外アーカイブ所在**: `G:\マイドライブ\BanDog_Corpus_Archive\corpus_r002_dxf`（Git 管理外 / Outside Git）
+- **Git 外アーカイブ所在**: `<EXTERNAL_CORPUS_ARCHIVE>\corpus_r002_dxf`（Git 管理外 / Outside Git）
 - **マニフェスト・評価証憑（リポジトリ内ブラインド写し）**:
   - `artifacts/dxf_r002_manifest.jsonl`（SHA-256: `3317d84e5cc6a68f97c1a0ef67b08ced38c56f2c14a2915625076c495b00972c`）
   - `artifacts/dxf_r002_manifest.yaml`

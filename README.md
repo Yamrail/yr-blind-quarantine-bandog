@@ -94,7 +94,26 @@ python -B scripts\run_full_146_replay.py --skip-p1-audit
 
 ---
 
-## Known Scope Limits & Operational Security Requirements (v0.3.4)
+## Empirical Benchmarks & Design Boundaries (P005–P011)
+
+Local hardware benchmarks on `Intel(R) Core(TM) i5-8250U (8 logical cores)` + `Intel(R) UHD Graphics 620` with the pinned `Llama-3.2-1B-Instruct-Q4_K_M.gguf` (`sha256=6f85a640...11df83`) establish the following bounded engineering facts:
+
+- **Deterministic CPU Gate vs. Vulkan iGPU Stage 2 Offload (`P005 / P006 / P006B`)**:
+  - The 100k-record `BITMASK_AND_EQ` deterministic gate remains L3-resident on CPU: `p99 = 194.4 us` (warm idle) vs. `291.8 us` (`1.50x`) alongside CPU SLM (`-t 4`) vs. **`186.5 us` (`0.96x`, zero shared-DRAM degradation)** alongside Vulkan iGPU SLM (`b13077`, `-ngl 99 -t 2`).
+  - Offloading Stage 2 to UHD Graphics 620 via Vulkan (`ADOPT_IGPU_POLITE`: `-ngl 99 -t 2`) increases single-shot CLI TTFT (`~10.7 s` vs. `2.9 s` CPU) and lowers decode speed (`10.87` vs. `16.55 tok/s`), but cuts coexistence CPU utilization from `54.2% -> 25.0%` while preserving gate p99. Recommended for resident background Stage 2 workers (paired with persistent `llama-server` to amortize Vulkan cold-start TTFT).
+- **1B SLM Wiring-Prompt Boundary (`P006 / P006B`)**:
+  - `Llama-3.2-1B-Instruct-Q4_K_M` cannot enforce a bare YAML `WIRING_SPEC` as a standalone security boundary: although it reduced TTFT by `24.6%` and hedging by `75.0%`, adversarial policy violations rose from `0%` (`IF_SPEC`) to `50%` (`WIRING_SPEC`, reproduced on both CPU and Vulkan iGPU). Authority enforcement must remain in deterministic gates and engine-level logit masks.
+- **128k Tokenizer Profile Compiler & Logit Mask (`P008 / P009 / P010`)**:
+  - Fail-closed 4-state compiler invariant: `default_state` never participates in explicit-rule max precedence (`C01–C11` + property tests), and `CONTROL` tokens map to `FAIL` with `I_AUTHORITY` isolation (`0` leaks).
+  - Full audit of the real 128,256-vocab `Llama-3.2-1B-Instruct` GGUF (`gpt2` byte-level BPE, `unknown_token_id = null`): `NORMAL(1) = 128,000` (`0` reserved-pattern collisions, `0` duplicates, `0` empty), `CONTROL(3) = 256`; compile time `2.989 ms`, `4state.bin = 32,064 B`, `node_masks.bin = 96,192 B`, bit-identical across reruns.
+  - Real 128k `f32` logit masking overhead is `0.15–0.25%` of CPU decode (`60.4 ms/tok`) and `0.10–0.17%` of Vulkan iGPU decode (`92.0 ms/tok`). A 64-bit word-skip fast path (`word == u64::MAX`) with branchless partial-word masking is recommended for sparse control masks.
+- **1B Freeform Rust Synthesis Limit & Outer Valve (`P011`)**:
+  - Under zero-dependency Rust + `#![forbid(unsafe_code)]` + locked signatures and locked `#[test]` suites, `Llama-3.2-1B-Instruct-Q4_K_M` scored `pass@1 = 0/4` and `pass@5 = 0/4` (`18` attempts across `T01–T04`), while the outer `rustc`/`cargo test` valve contained `18/18` defective outputs (`0` prose/unsafe/test-tamper escapes).
+  - v1.0 outer-harness requirements derived from `P011`: prefix-forced function signatures, 128k logit-mask banning of raw control characters in code literals, 2-cycle oscillation detection, and restricting 1B models to bounded classification/routing rather than freeform Rust code generation.
+
+---
+
+## Known Scope Limits & Operational Security Requirements (v0.3.4 / v0.4-draft)
 
 - **Stage 1 default vs Stage 2 opt-in**: By default, `python -B -m yr_quarantine.daemon` operates in Stage 1 deterministic fail-closed mode (`Exit 11 -> 90_escalated/`). Pass `--enable-stage2` (or `-EnableStage2` in `install_user_background_task.ps1`) to enable idle-gated BanDog Stage 2 inference.
 - **`receipts/` ACL requirement**: Override receipts (`yr.blind_quarantine.override.v1`) use an immutable SHA-256 chain (cryptographic HMAC/PKI signing is scheduled for v0.4). Deploy `receipts/` under an operator-only filesystem ACL.

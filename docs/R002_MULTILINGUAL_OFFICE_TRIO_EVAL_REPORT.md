@@ -3,7 +3,7 @@
 - **Task ID**: `YR_TASK_AG_BANDOG_R002_MULTILINGUAL_OFFICE_TRIO_20261209`
 - **Target Branch**: `feat/v0.4-multilingual-encoding-quarantine-r002`（R001 確定 `main` および 36 凍結ファイルは無改変維持）
 - **Evaluated At (JST)**: `2026-12-09T21:15:06+09:00`
-- **Git 外アーカイブ所在**: `G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio_intl`（Git 管理外 / Outside Git）
+- **Git 外アーカイブ所在**: `<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio_intl`（Git 管理外 / Outside Git）
 - **マニフェスト・評価証憑（リポジトリ内ブラインド写し）**:
   - `artifacts/office_trio_intl_r002_manifest.jsonl`（SHA-256: `c2858424d2fb67a96a85b8b704647b91bbf5e71e4703bb5e570a352474a8426d`）
   - `artifacts/office_trio_intl_r002_manifest.yaml`

@@ -2,7 +2,7 @@
 schema_id: "yr.bandog.r002_dxf_1000plus_manifest.v1"
 started_at_jst: "2026-12-09T23:29:37+09:00"
 completed_at_jst: "2026-12-09T23:31:09+09:00"
-archive_location_note: "G:\マイドライブ\BanDog_Corpus_Archive\corpus_r002_dxf_1000plus (Outside Git)"
+archive_location_note: "<EXTERNAL_CORPUS_ARCHIVE>\corpus_r002_dxf_1000plus (Outside Git)"
 total_files: 1257
 total_bytes: 105189461
 manifest_jsonl_sha256: "5ab8cd739a5f0ce8f5a07ffec38d6cd845993385f2d39c5cb65b1d340e41e31d"

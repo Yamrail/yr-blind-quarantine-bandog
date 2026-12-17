@@ -11,7 +11,7 @@ files across the 14 R002 baseline languages + peripheral/neighbor languages usin
 
 Validates OOXML ZIP magic + [Content_Types].xml + format root XML (word/ / xl/ / ppt/),
 deduplicates by SHA-256, stores raw files OUTSIDE Git at:
-  G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio_intl\
+  <EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio_intl\
 and emits SHA-256 JSONL + YAML manifests (plus blind copies in artifacts/).
 """
 
@@ -403,7 +403,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="R002 International/Multilingual Office Trio Live Harvester")
     ap.add_argument(
         "--archive-root",
-        default=r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio_intl",
+        default=r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio_intl",
         help="Git-external archive directory",
     )
     ap.add_argument("--per-lang-format-cap", type=int, default=3, help="Max files per (lang, format) bucket")
@@ -535,7 +535,7 @@ def main() -> int:
         "schema_id": "yr.bandog.r002_office_trio_intl_manifest.v1",
         "started_at_jst": started_at,
         "completed_at_jst": completed_at,
-        "archive_location_note": r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002_office_trio_intl (Outside Git)",
+        "archive_location_note": r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002_office_trio_intl (Outside Git)",
         "total_files": len(all_records),
         "total_bytes": sum(r["size_bytes"] for r in all_records),
         "manifest_jsonl_sha256": manifest_sha,

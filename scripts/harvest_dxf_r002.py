@@ -7,7 +7,7 @@ Harvests real ASCII .dxf drawings (AC1009..AC1032, architectural/civil/mechanica
 standards) from public open-source CAD repositories and official portals, validates ASCII DXF
 structure (SECTION + EOF), records $ACADVER & encoding (ASCII/UTF-8/CP932), deduplicates by
 SHA-256, stores raw files OUTSIDE Git at:
-  G:\マイドライブ\BanDog_Corpus_Archive\corpus_r002_dxf\
+  <EXTERNAL_CORPUS_ARCHIVE>\corpus_r002_dxf\
 and emits SHA-256 JSONL + YAML manifests (plus blind copies in artifacts/).
 """
 
@@ -130,7 +130,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="R002 Real-World DXF Corpus Harvester")
     ap.add_argument(
         "--archive-root",
-        default=r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_r002_dxf",
+        default=r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_r002_dxf",
     )
     ap.add_argument("--max-total", type=int, default=60)
     args = ap.parse_args()
@@ -202,7 +202,7 @@ def main() -> int:
         "schema_id": "yr.bandog.r002_dxf_manifest.v1",
         "started_at_jst": started_at,
         "completed_at_jst": completed_at,
-        "archive_location_note": r"G:\マイドライブ\BanDog_Corpus_Archive\corpus_r002_dxf (Outside Git)",
+        "archive_location_note": r"<EXTERNAL_CORPUS_ARCHIVE>\corpus_r002_dxf (Outside Git)",
         "total_files": len(all_records),
         "total_bytes": sum(r["size_bytes"] for r in all_records),
         "manifest_jsonl_sha256": manifest_sha,

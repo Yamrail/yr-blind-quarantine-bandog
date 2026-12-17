@@ -99,7 +99,7 @@ BanDog R002（`src/yr_quarantine/language_gate.py` および Stage 1 / Stage 2 �
 
 ## 5. 公的・インフラ多言語実データ（14 言語・28 件）突き合わせ実測結果（Phase 5）
 
-厚生労働省（外国人労働者向け安全衛生教育教材・業種別教材）、出入国在留管理庁（生活・就労ガイドブック）、気象庁（多言語防災辞書）から、あんぜんサイト基準線 **14 言語すべて（欠落言語 0）計 28 ファイル（60,635,873 バイト）** を収集し、Git 管理外アーカイブ（`G:\マイドライブ\BanDog_Corpus_Archive\corpus_multilingual_r002`、マニフェスト SHA-256 `225177c2ba405469611ea9fa86ad9013968fa55adc65b630a975ff158845c8ff`）へ保全したうえで現行 R002 ゲートと突き合わせた（`artifacts/multilingual_r002_crosscheck_report.json`、クラッシュ 0 件）。
+厚生労働省（外国人労働者向け安全衛生教育教材・業種別教材）、出入国在留管理庁（生活・就労ガイドブック）、気象庁（多言語防災辞書）から、あんぜんサイト基準線 **14 言語すべて（欠落言語 0）計 28 ファイル（60,635,873 バイト）** を収集し、Git 管理外アーカイブ（`<EXTERNAL_CORPUS_ARCHIVE>\corpus_multilingual_r002`、マニフェスト SHA-256 `225177c2ba405469611ea9fa86ad9013968fa55adc65b630a975ff158845c8ff`）へ保全したうえで現行 R002 ゲートと突き合わせた（`artifacts/multilingual_r002_crosscheck_report.json`、クラッシュ 0 件）。
 
 - **Stage 1 R001 ベースライン (`router`, `language_policy=None`)**: `Exit 0: 21`, `Exit 11: 7`
 - **抽出 Unicode テキスト × 既定日英ポリシー (`language_gate` strict EN/JA)**: `Exit 0: 10`, `Exit 11: 18`
