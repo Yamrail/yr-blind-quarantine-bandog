@@ -1,0 +1,3748 @@
+{
+  "schema_id": "yr.bandog.r002_residual_quarantine_audit_152.v1",
+  "audited_at_jst": "2026-12-09T22:30:23+09:00",
+  "mode_exit_summary": {
+    "jp_38": {
+      "default": {
+        "0": 35,
+        "10": 2,
+        "11": 1
+      },
+      "strict_en_ja": {
+        "0": 26,
+        "11": 10,
+        "10": 2
+      },
+      "mhlw_14": {
+        "0": 34,
+        "11": 2,
+        "10": 2
+      }
+    },
+    "intl_114": {
+      "default": {
+        "0": 110,
+        "12": 3,
+        "10": 1
+      },
+      "strict_en_ja": {
+        "0": 99,
+        "11": 12,
+        "12": 3
+      },
+      "mhlw_14": {
+        "0": 107,
+        "12": 3,
+        "11": 3,
+        "10": 1
+      }
+    }
+  },
+  "total_non_zero_cases_any_mode": 27,
+  "cases": [
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "3406514e017a06c5",
+      "format": "xlsx",
+      "lang_hint": "multi_14",
+      "domain_category": "disaster_meteorology",
+      "size_bytes": 1999457,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+          "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI",
+          "SCRIPT_BLOCK_DISALLOWED:HANGUL",
+          "SCRIPT_BLOCK_DISALLOWED:KHMER",
+          "SCRIPT_BLOCK_DISALLOWED:MYANMAR",
+          "SCRIPT_BLOCK_DISALLOWED:THAI",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "mhlw_14": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "ENC_ZAWGYI_NONCANONICAL_ORDER",
+            "ENC_ZAWGYI_SUSPECTED",
+            "ENC_ZAWGYI_VISUAL_ORDER",
+            "LANG_LATIN_NON_EN_JA_SUSPECTED",
+            "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+            "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI",
+            "SCRIPT_BLOCK_DISALLOWED:HANGUL",
+            "SCRIPT_BLOCK_DISALLOWED:KHMER",
+            "SCRIPT_BLOCK_DISALLOWED:MYANMAR",
+            "SCRIPT_BLOCK_DISALLOWED:THAI",
+            "UNKNOWN_LANGUAGE_VARIETY"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+103A",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR SIGN ASAT",
+              "unicode_category": "Mn",
+              "count": 764
+            },
+            {
+              "codepoint": "U+0430",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER A",
+              "unicode_category": "Ll",
+              "count": 656
+            },
+            {
+              "codepoint": "U+17B6",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER VOWEL SIGN AA",
+              "unicode_category": "Mc",
+              "count": 564
+            },
+            {
+              "codepoint": "U+17D2",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER SIGN COENG",
+              "unicode_category": "Mn",
+              "count": 543
+            },
+            {
+              "codepoint": "U+1038",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR SIGN VISARGA",
+              "unicode_category": "Mc",
+              "count": 487
+            },
+            {
+              "codepoint": "U+179A",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER RO",
+              "unicode_category": "Lo",
+              "count": 466
+            },
+            {
+              "codepoint": "U+1780",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER KA",
+              "unicode_category": "Lo",
+              "count": 446
+            },
+            {
+              "codepoint": "U+1031",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN E",
+              "unicode_category": "Mc",
+              "count": 421
+            },
+            {
+              "codepoint": "U+043D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EN",
+              "unicode_category": "Ll",
+              "count": 403
+            },
+            {
+              "codepoint": "U+093E",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI VOWEL SIGN AA",
+              "unicode_category": "Mc",
+              "count": 401
+            },
+            {
+              "codepoint": "U+1793",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER NO",
+              "unicode_category": "Lo",
+              "count": 380
+            },
+            {
+              "codepoint": "U+043B",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EL",
+              "unicode_category": "Ll",
+              "count": 355
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": [
+            "ENC_ZAWGYI_VISUAL_ORDER",
+            "ENC_ZAWGYI_NONCANONICAL_ORDER"
+          ]
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "xlsx_defined_names": 4,
+          "xlsx_formula_sheets": 11
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "be3677806baf55ec",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 144719,
+      "exits": {
+        "default": 10,
+        "strict_en_ja": 10,
+        "mhlw_14": 10
+      },
+      "flags": {
+        "default": [
+          "LEGACY_EXTERNAL_REF_SHAPED",
+          "LIVE_EXTERNAL_RELATIONSHIP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "LEGACY_EXTERNAL_REF_SHAPED",
+          "LIVE_EXTERNAL_RELATIONSHIP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "mhlw_14": [
+          "LEGACY_EXTERNAL_REF_SHAPED",
+          "LIVE_EXTERNAL_RELATIONSHIP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "xlsx_defined_names": 143,
+          "xlsx_drawings_textboxes": 9,
+          "xlsx_formula_sheets": 144,
+          "xlsx_hidden_rows_sheets": 4
+        },
+        "structural_exit10_rels": [
+          {
+            "rels_member": "xl/externalLinks/_rels/externalLink1.xml.rels",
+            "rel_type": "externalLinkPath",
+            "classification": "UNC_PATH",
+            "target_scheme": "file"
+          }
+        ],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "ca4f9ea87bc5c7c5",
+      "format": "xlsx",
+      "lang_hint": "ja",
+      "domain_category": "infrastructure_transport",
+      "size_bytes": 134456,
+      "exits": {
+        "default": 10,
+        "strict_en_ja": 10,
+        "mhlw_14": 10
+      },
+      "flags": {
+        "default": [
+          "LEGACY_EXTERNAL_REF_SHAPED",
+          "LIVE_EXTERNAL_RELATIONSHIP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "LEGACY_EXTERNAL_REF_SHAPED",
+          "LIVE_EXTERNAL_RELATIONSHIP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "mhlw_14": [
+          "LEGACY_EXTERNAL_REF_SHAPED",
+          "LIVE_EXTERNAL_RELATIONSHIP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "xlsx_defined_names": 143,
+          "xlsx_drawings_textboxes": 9,
+          "xlsx_formula_sheets": 139,
+          "xlsx_hidden_rows_sheets": 6
+        },
+        "structural_exit10_rels": [
+          {
+            "rels_member": "xl/externalLinks/_rels/externalLink1.xml.rels",
+            "rel_type": "externalLinkPath",
+            "classification": "UNC_PATH",
+            "target_scheme": "file"
+          }
+        ],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "f6a92b1277939fc2",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5896069,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "mhlw_14": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "LANG_LATIN_NON_EN_JA_SUSPECTED",
+            "UNKNOWN_LANGUAGE_VARIETY"
+          ],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "LANG_LATIN_NON_EN_JA_SUSPECTED",
+            "UNKNOWN_LANGUAGE_VARIETY"
+          ],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "hidden_channel_mhlw14_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "pptx_masters_layouts": 12
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "d995c224cb9af748",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 1959827,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+        ],
+        "mhlw_14": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+C911",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE JUNG",
+              "unicode_category": "Lo",
+              "count": 39
+            },
+            {
+              "codepoint": "U+C804",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE JEON",
+              "unicode_category": "Lo",
+              "count": 27
+            },
+            {
+              "codepoint": "U+D558",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE HA",
+              "unicode_category": "Lo",
+              "count": 25
+            },
+            {
+              "codepoint": "U+AE30",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE GI",
+              "unicode_category": "Lo",
+              "count": 23
+            },
+            {
+              "codepoint": "U+D06C",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE KEU",
+              "unicode_category": "Lo",
+              "count": 22
+            },
+            {
+              "codepoint": "U+C774",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE I",
+              "unicode_category": "Lo",
+              "count": 22
+            },
+            {
+              "codepoint": "U+C2EC",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE SIM",
+              "unicode_category": "Lo",
+              "count": 21
+            },
+            {
+              "codepoint": "U+B9AC",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE RI",
+              "unicode_category": "Lo",
+              "count": 19
+            },
+            {
+              "codepoint": "U+D2B8",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE TEU",
+              "unicode_category": "Lo",
+              "count": 19
+            },
+            {
+              "codepoint": "U+D130",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE TEO",
+              "unicode_category": "Lo",
+              "count": 17
+            },
+            {
+              "codepoint": "U+D3EC",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE PO",
+              "unicode_category": "Lo",
+              "count": 16
+            },
+            {
+              "codepoint": "U+B825",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE RYEOG",
+              "unicode_category": "Lo",
+              "count": 16
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+C774",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE I",
+              "unicode_category": "Lo",
+              "count": 43
+            },
+            {
+              "codepoint": "U+D504",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE PEU",
+              "unicode_category": "Lo",
+              "count": 42
+            },
+            {
+              "codepoint": "U+D14C",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE TE",
+              "unicode_category": "Lo",
+              "count": 40
+            },
+            {
+              "codepoint": "U+B808",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE RE",
+              "unicode_category": "Lo",
+              "count": 39
+            },
+            {
+              "codepoint": "U+C820",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE JEN",
+              "unicode_category": "Lo",
+              "count": 39
+            },
+            {
+              "codepoint": "U+C158",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE SYEON",
+              "unicode_category": "Lo",
+              "count": 39
+            },
+            {
+              "codepoint": "U+B9AC",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE RI",
+              "unicode_category": "Lo",
+              "count": 6
+            },
+            {
+              "codepoint": "U+C804",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE JEON",
+              "unicode_category": "Lo",
+              "count": 6
+            },
+            {
+              "codepoint": "U+D06C",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE KEU",
+              "unicode_category": "Lo",
+              "count": 5
+            },
+            {
+              "codepoint": "U+B4DC",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE DEU",
+              "unicode_category": "Lo",
+              "count": 4
+            },
+            {
+              "codepoint": "U+C0AC",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE SA",
+              "unicode_category": "Lo",
+              "count": 4
+            },
+            {
+              "codepoint": "U+D2B8",
+              "script_block": "HANGUL",
+              "unicode_name": "HANGUL SYLLABLE TEU",
+              "unicode_category": "Lo",
+              "count": 4
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "hidden_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "ooxml_channels_present": {
+          "doc_props_xml": 3,
+          "pptx_masters_layouts": 6
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "6b13a4d949680a74",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5558284,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "mhlw_14": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+0430",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER A",
+              "unicode_category": "Ll",
+              "count": 315
+            },
+            {
+              "codepoint": "U+044D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER E",
+              "unicode_category": "Ll",
+              "count": 244
+            },
+            {
+              "codepoint": "U+043D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EN",
+              "unicode_category": "Ll",
+              "count": 202
+            },
+            {
+              "codepoint": "U+0433",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER GHE",
+              "unicode_category": "Ll",
+              "count": 196
+            },
+            {
+              "codepoint": "U+043B",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EL",
+              "unicode_category": "Ll",
+              "count": 194
+            },
+            {
+              "codepoint": "U+0440",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ER",
+              "unicode_category": "Ll",
+              "count": 192
+            },
+            {
+              "codepoint": "U+0443",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER U",
+              "unicode_category": "Ll",
+              "count": 147
+            },
+            {
+              "codepoint": "U+0438",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER I",
+              "unicode_category": "Ll",
+              "count": 124
+            },
+            {
+              "codepoint": "U+043E",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER O",
+              "unicode_category": "Ll",
+              "count": 120
+            },
+            {
+              "codepoint": "U+04E9",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER BARRED O",
+              "unicode_category": "Ll",
+              "count": 117
+            },
+            {
+              "codepoint": "U+0439",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER SHORT I",
+              "unicode_category": "Ll",
+              "count": 116
+            },
+            {
+              "codepoint": "U+0442",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER TE",
+              "unicode_category": "Ll",
+              "count": 115
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+0430",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER A",
+              "unicode_category": "Ll",
+              "count": 150
+            },
+            {
+              "codepoint": "U+044D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER E",
+              "unicode_category": "Ll",
+              "count": 125
+            },
+            {
+              "codepoint": "U+043B",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EL",
+              "unicode_category": "Ll",
+              "count": 97
+            },
+            {
+              "codepoint": "U+0440",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ER",
+              "unicode_category": "Ll",
+              "count": 96
+            },
+            {
+              "codepoint": "U+0433",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER GHE",
+              "unicode_category": "Ll",
+              "count": 91
+            },
+            {
+              "codepoint": "U+043D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EN",
+              "unicode_category": "Ll",
+              "count": 86
+            },
+            {
+              "codepoint": "U+0443",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER U",
+              "unicode_category": "Ll",
+              "count": 76
+            },
+            {
+              "codepoint": "U+0438",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER I",
+              "unicode_category": "Ll",
+              "count": 63
+            },
+            {
+              "codepoint": "U+043E",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER O",
+              "unicode_category": "Ll",
+              "count": 63
+            },
+            {
+              "codepoint": "U+0439",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER SHORT I",
+              "unicode_category": "Ll",
+              "count": 56
+            },
+            {
+              "codepoint": "U+04E9",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER BARRED O",
+              "unicode_category": "Ll",
+              "count": 52
+            },
+            {
+              "codepoint": "U+0445",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER HA",
+              "unicode_category": "Ll",
+              "count": 48
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "pptx_masters_layouts": 12
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "549745b3b98d45f4",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5563890,
+      "exits": {
+        "default": 11,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags": {
+        "default": [
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "OOXML_HIDDEN_CHANNEL_BIDI_OR_ZAWGYI",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "OOXML_HIDDEN_CHANNEL_BIDI_OR_ZAWGYI",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:MYANMAR"
+        ],
+        "mhlw_14": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "OOXML_HIDDEN_CHANNEL_BIDI_OR_ZAWGYI",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "ENC_ZAWGYI_NONCANONICAL_ORDER",
+            "ENC_ZAWGYI_SUSPECTED",
+            "ENC_ZAWGYI_VISUAL_ORDER",
+            "SCRIPT_BLOCK_DISALLOWED:MYANMAR"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+103A",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR SIGN ASAT",
+              "unicode_category": "Mn",
+              "count": 514
+            },
+            {
+              "codepoint": "U+1038",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR SIGN VISARGA",
+              "unicode_category": "Mc",
+              "count": 269
+            },
+            {
+              "codepoint": "U+102C",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN AA",
+              "unicode_category": "Mc",
+              "count": 219
+            },
+            {
+              "codepoint": "U+1004",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER NGA",
+              "unicode_category": "Lo",
+              "count": 204
+            },
+            {
+              "codepoint": "U+102F",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN U",
+              "unicode_category": "Mn",
+              "count": 193
+            },
+            {
+              "codepoint": "U+1021",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER A",
+              "unicode_category": "Lo",
+              "count": 160
+            },
+            {
+              "codepoint": "U+1000",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER KA",
+              "unicode_category": "Lo",
+              "count": 136
+            },
+            {
+              "codepoint": "U+1014",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER NA",
+              "unicode_category": "Lo",
+              "count": 135
+            },
+            {
+              "codepoint": "U+102D",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN I",
+              "unicode_category": "Mn",
+              "count": 129
+            },
+            {
+              "codepoint": "U+1019",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER MA",
+              "unicode_category": "Lo",
+              "count": 125
+            },
+            {
+              "codepoint": "U+1031",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN E",
+              "unicode_category": "Mc",
+              "count": 122
+            },
+            {
+              "codepoint": "U+1015",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER PA",
+              "unicode_category": "Lo",
+              "count": 119
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": [
+            "ENC_ZAWGYI_VISUAL_ORDER",
+            "ENC_ZAWGYI_NONCANONICAL_ORDER"
+          ]
+        },
+        "hidden_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "ENC_ZAWGYI_NONCANONICAL_ORDER",
+            "ENC_ZAWGYI_SUSPECTED",
+            "ENC_ZAWGYI_VISUAL_ORDER",
+            "SCRIPT_BLOCK_DISALLOWED:MYANMAR"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+103A",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR SIGN ASAT",
+              "unicode_category": "Mn",
+              "count": 253
+            },
+            {
+              "codepoint": "U+1038",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR SIGN VISARGA",
+              "unicode_category": "Mc",
+              "count": 141
+            },
+            {
+              "codepoint": "U+1004",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER NGA",
+              "unicode_category": "Lo",
+              "count": 119
+            },
+            {
+              "codepoint": "U+102C",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN AA",
+              "unicode_category": "Mc",
+              "count": 100
+            },
+            {
+              "codepoint": "U+102F",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN U",
+              "unicode_category": "Mn",
+              "count": 83
+            },
+            {
+              "codepoint": "U+1021",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER A",
+              "unicode_category": "Lo",
+              "count": 79
+            },
+            {
+              "codepoint": "U+1014",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER NA",
+              "unicode_category": "Lo",
+              "count": 70
+            },
+            {
+              "codepoint": "U+1000",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER KA",
+              "unicode_category": "Lo",
+              "count": 61
+            },
+            {
+              "codepoint": "U+102D",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN I",
+              "unicode_category": "Mn",
+              "count": 59
+            },
+            {
+              "codepoint": "U+1015",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER PA",
+              "unicode_category": "Lo",
+              "count": 59
+            },
+            {
+              "codepoint": "U+1019",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER MA",
+              "unicode_category": "Lo",
+              "count": 56
+            },
+            {
+              "codepoint": "U+1031",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN E",
+              "unicode_category": "Mc",
+              "count": 54
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": [
+            "ENC_ZAWGYI_VISUAL_ORDER",
+            "ENC_ZAWGYI_NONCANONICAL_ORDER"
+          ]
+        },
+        "visible_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER"
+        ],
+        "hidden_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER"
+        ],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "pptx_masters_layouts": 12
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "9de1eaff428b1806",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5552679,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "mhlw_14": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "LANG_LATIN_NON_EN_JA_SUSPECTED",
+            "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+            "UNKNOWN_LANGUAGE_VARIETY"
+          ],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "pptx_masters_layouts": 12
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "5018ca7cf4b4b817",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5560202,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI"
+        ],
+        "mhlw_14": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+094D",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI SIGN VIRAMA",
+              "unicode_category": "Mn",
+              "count": 349
+            },
+            {
+              "codepoint": "U+0930",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER RA",
+              "unicode_category": "Lo",
+              "count": 275
+            },
+            {
+              "codepoint": "U+093E",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI VOWEL SIGN AA",
+              "unicode_category": "Mc",
+              "count": 232
+            },
+            {
+              "codepoint": "U+0915",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER KA",
+              "unicode_category": "Lo",
+              "count": 200
+            },
+            {
+              "codepoint": "U+0928",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER NA",
+              "unicode_category": "Lo",
+              "count": 161
+            },
+            {
+              "codepoint": "U+093F",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI VOWEL SIGN I",
+              "unicode_category": "Mc",
+              "count": 144
+            },
+            {
+              "codepoint": "U+0932",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER LA",
+              "unicode_category": "Lo",
+              "count": 112
+            },
+            {
+              "codepoint": "U+094B",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI VOWEL SIGN O",
+              "unicode_category": "Mc",
+              "count": 99
+            },
+            {
+              "codepoint": "U+0938",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER SA",
+              "unicode_category": "Lo",
+              "count": 90
+            },
+            {
+              "codepoint": "U+0924",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER TA",
+              "unicode_category": "Lo",
+              "count": 82
+            },
+            {
+              "codepoint": "U+092E",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER MA",
+              "unicode_category": "Lo",
+              "count": 82
+            },
+            {
+              "codepoint": "U+091F",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER TTA",
+              "unicode_category": "Lo",
+              "count": 77
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+094D",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI SIGN VIRAMA",
+              "unicode_category": "Mn",
+              "count": 165
+            },
+            {
+              "codepoint": "U+0930",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER RA",
+              "unicode_category": "Lo",
+              "count": 127
+            },
+            {
+              "codepoint": "U+093E",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI VOWEL SIGN AA",
+              "unicode_category": "Mc",
+              "count": 112
+            },
+            {
+              "codepoint": "U+0928",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER NA",
+              "unicode_category": "Lo",
+              "count": 88
+            },
+            {
+              "codepoint": "U+0915",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER KA",
+              "unicode_category": "Lo",
+              "count": 87
+            },
+            {
+              "codepoint": "U+0932",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER LA",
+              "unicode_category": "Lo",
+              "count": 63
+            },
+            {
+              "codepoint": "U+093F",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI VOWEL SIGN I",
+              "unicode_category": "Mc",
+              "count": 63
+            },
+            {
+              "codepoint": "U+094B",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI VOWEL SIGN O",
+              "unicode_category": "Mc",
+              "count": 54
+            },
+            {
+              "codepoint": "U+0938",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER SA",
+              "unicode_category": "Lo",
+              "count": 54
+            },
+            {
+              "codepoint": "U+0924",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER TA",
+              "unicode_category": "Lo",
+              "count": 38
+            },
+            {
+              "codepoint": "U+091F",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER TTA",
+              "unicode_category": "Lo",
+              "count": 36
+            },
+            {
+              "codepoint": "U+0939",
+              "script_block": "DEVANAGARI",
+              "unicode_name": "DEVANAGARI LETTER HA",
+              "unicode_category": "Lo",
+              "count": 33
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "hidden_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "pptx_masters_layouts": 12
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "63bee899356305f3",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5560925,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:THAI"
+        ],
+        "mhlw_14": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "SCRIPT_BLOCK_DISALLOWED:THAI"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+0E23",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER RO RUA",
+              "unicode_category": "Lo",
+              "count": 228
+            },
+            {
+              "codepoint": "U+0E32",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER SARA AA",
+              "unicode_category": "Lo",
+              "count": 180
+            },
+            {
+              "codepoint": "U+0E19",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER NO NU",
+              "unicode_category": "Lo",
+              "count": 176
+            },
+            {
+              "codepoint": "U+0E07",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER NGO NGU",
+              "unicode_category": "Lo",
+              "count": 165
+            },
+            {
+              "codepoint": "U+0E01",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER KO KAI",
+              "unicode_category": "Lo",
+              "count": 157
+            },
+            {
+              "codepoint": "U+0E2D",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER O ANG",
+              "unicode_category": "Lo",
+              "count": 151
+            },
+            {
+              "codepoint": "U+0E48",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER MAI EK",
+              "unicode_category": "Mn",
+              "count": 109
+            },
+            {
+              "codepoint": "U+0E22",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER YO YAK",
+              "unicode_category": "Lo",
+              "count": 107
+            },
+            {
+              "codepoint": "U+0E40",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER SARA E",
+              "unicode_category": "Lo",
+              "count": 106
+            },
+            {
+              "codepoint": "U+0E27",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER WO WAEN",
+              "unicode_category": "Lo",
+              "count": 102
+            },
+            {
+              "codepoint": "U+0E49",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER MAI THO",
+              "unicode_category": "Mn",
+              "count": 92
+            },
+            {
+              "codepoint": "U+0E1A",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER BO BAIMAI",
+              "unicode_category": "Lo",
+              "count": 81
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "SCRIPT_BLOCK_DISALLOWED:THAI"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+0E23",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER RO RUA",
+              "unicode_category": "Lo",
+              "count": 111
+            },
+            {
+              "codepoint": "U+0E32",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER SARA AA",
+              "unicode_category": "Lo",
+              "count": 91
+            },
+            {
+              "codepoint": "U+0E19",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER NO NU",
+              "unicode_category": "Lo",
+              "count": 86
+            },
+            {
+              "codepoint": "U+0E07",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER NGO NGU",
+              "unicode_category": "Lo",
+              "count": 79
+            },
+            {
+              "codepoint": "U+0E2D",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER O ANG",
+              "unicode_category": "Lo",
+              "count": 74
+            },
+            {
+              "codepoint": "U+0E01",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER KO KAI",
+              "unicode_category": "Lo",
+              "count": 69
+            },
+            {
+              "codepoint": "U+0E48",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER MAI EK",
+              "unicode_category": "Mn",
+              "count": 56
+            },
+            {
+              "codepoint": "U+0E40",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER SARA E",
+              "unicode_category": "Lo",
+              "count": 52
+            },
+            {
+              "codepoint": "U+0E1A",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER BO BAIMAI",
+              "unicode_category": "Lo",
+              "count": 48
+            },
+            {
+              "codepoint": "U+0E49",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER MAI THO",
+              "unicode_category": "Mn",
+              "count": 47
+            },
+            {
+              "codepoint": "U+0E27",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER WO WAEN",
+              "unicode_category": "Lo",
+              "count": 46
+            },
+            {
+              "codepoint": "U+0E22",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER YO YAK",
+              "unicode_category": "Lo",
+              "count": 42
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "hidden_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "pptx_masters_layouts": 12
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "c2d7621bb4c71eb5",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5552028,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "mhlw_14": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "LANG_LATIN_NON_EN_JA_SUSPECTED",
+            "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+            "UNKNOWN_LANGUAGE_VARIETY"
+          ],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "pptx_masters_layouts": 12
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "jp_38",
+      "sha256_prefix": "1377938fde76138b",
+      "format": "pptx",
+      "lang_hint": "ja",
+      "domain_category": "occupational_safety",
+      "size_bytes": 5562405,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:KHMER"
+        ],
+        "mhlw_14": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "SCRIPT_BLOCK_DISALLOWED:KHMER"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+17D2",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER SIGN COENG",
+              "unicode_category": "Mn",
+              "count": 273
+            },
+            {
+              "codepoint": "U+17B6",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER VOWEL SIGN AA",
+              "unicode_category": "Mc",
+              "count": 231
+            },
+            {
+              "codepoint": "U+1780",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER KA",
+              "unicode_category": "Lo",
+              "count": 210
+            },
+            {
+              "codepoint": "U+1794",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER BA",
+              "unicode_category": "Lo",
+              "count": 170
+            },
+            {
+              "codepoint": "U+179A",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER RO",
+              "unicode_category": "Lo",
+              "count": 159
+            },
+            {
+              "codepoint": "U+1793",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER NO",
+              "unicode_category": "Lo",
+              "count": 155
+            },
+            {
+              "codepoint": "U+1798",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER MO",
+              "unicode_category": "Lo",
+              "count": 151
+            },
+            {
+              "codepoint": "U+179B",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER LO",
+              "unicode_category": "Lo",
+              "count": 140
+            },
+            {
+              "codepoint": "U+1784",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER NGO",
+              "unicode_category": "Lo",
+              "count": 138
+            },
+            {
+              "codepoint": "U+17BB",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER VOWEL SIGN U",
+              "unicode_category": "Mn",
+              "count": 100
+            },
+            {
+              "codepoint": "U+17C6",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER SIGN NIKAHIT",
+              "unicode_category": "Mn",
+              "count": 97
+            },
+            {
+              "codepoint": "U+179F",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER SA",
+              "unicode_category": "Lo",
+              "count": 93
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "SCRIPT_BLOCK_DISALLOWED:KHMER"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+17D2",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER SIGN COENG",
+              "unicode_category": "Mn",
+              "count": 116
+            },
+            {
+              "codepoint": "U+17B6",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER VOWEL SIGN AA",
+              "unicode_category": "Mc",
+              "count": 112
+            },
+            {
+              "codepoint": "U+1780",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER KA",
+              "unicode_category": "Lo",
+              "count": 103
+            },
+            {
+              "codepoint": "U+179A",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER RO",
+              "unicode_category": "Lo",
+              "count": 81
+            },
+            {
+              "codepoint": "U+1794",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER BA",
+              "unicode_category": "Lo",
+              "count": 80
+            },
+            {
+              "codepoint": "U+1793",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER NO",
+              "unicode_category": "Lo",
+              "count": 80
+            },
+            {
+              "codepoint": "U+179B",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER LO",
+              "unicode_category": "Lo",
+              "count": 67
+            },
+            {
+              "codepoint": "U+1798",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER MO",
+              "unicode_category": "Lo",
+              "count": 60
+            },
+            {
+              "codepoint": "U+1784",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER NGO",
+              "unicode_category": "Lo",
+              "count": 58
+            },
+            {
+              "codepoint": "U+178F",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER LETTER TA",
+              "unicode_category": "Lo",
+              "count": 48
+            },
+            {
+              "codepoint": "U+17C6",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER SIGN NIKAHIT",
+              "unicode_category": "Mn",
+              "count": 47
+            },
+            {
+              "codepoint": "U+17BB",
+              "script_block": "KHMER",
+              "unicode_name": "KHMER VOWEL SIGN U",
+              "unicode_category": "Mn",
+              "count": 43
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "hidden_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "pptx_masters_layouts": 12
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "abfb85789aa9c80b",
+      "format": "xlsx",
+      "lang_hint": "mn",
+      "domain_category": "disaster_safety",
+      "size_bytes": 70926,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "mhlw_14": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+0430",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER A",
+              "unicode_category": "Ll",
+              "count": 2259
+            },
+            {
+              "codepoint": "U+043D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EN",
+              "unicode_category": "Ll",
+              "count": 1705
+            },
+            {
+              "codepoint": "U+0440",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ER",
+              "unicode_category": "Ll",
+              "count": 969
+            },
+            {
+              "codepoint": "U+0433",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER GHE",
+              "unicode_category": "Ll",
+              "count": 929
+            },
+            {
+              "codepoint": "U+043B",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EL",
+              "unicode_category": "Ll",
+              "count": 798
+            },
+            {
+              "codepoint": "U+044D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER E",
+              "unicode_category": "Ll",
+              "count": 792
+            },
+            {
+              "codepoint": "U+043E",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER O",
+              "unicode_category": "Ll",
+              "count": 584
+            },
+            {
+              "codepoint": "U+0442",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER TE",
+              "unicode_category": "Ll",
+              "count": 538
+            },
+            {
+              "codepoint": "U+0443",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER U",
+              "unicode_category": "Ll",
+              "count": 504
+            },
+            {
+              "codepoint": "U+0445",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER HA",
+              "unicode_category": "Ll",
+              "count": 479
+            },
+            {
+              "codepoint": "U+0411",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC CAPITAL LETTER BE",
+              "unicode_category": "Lu",
+              "count": 420
+            },
+            {
+              "codepoint": "U+0432",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER VE",
+              "unicode_category": "Ll",
+              "count": 404
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "16ef08f9a699889f",
+      "format": "xlsx",
+      "lang_hint": "ru",
+      "domain_category": "disaster_safety",
+      "size_bytes": 19231,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "mhlw_14": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+0430",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER A",
+              "unicode_category": "Ll",
+              "count": 857
+            },
+            {
+              "codepoint": "U+043A",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER KA",
+              "unicode_category": "Ll",
+              "count": 707
+            },
+            {
+              "codepoint": "U+0441",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ES",
+              "unicode_category": "Ll",
+              "count": 485
+            },
+            {
+              "codepoint": "U+0439",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER SHORT I",
+              "unicode_category": "Ll",
+              "count": 389
+            },
+            {
+              "codepoint": "U+043B",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EL",
+              "unicode_category": "Ll",
+              "count": 362
+            },
+            {
+              "codepoint": "U+0438",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER I",
+              "unicode_category": "Ll",
+              "count": 333
+            },
+            {
+              "codepoint": "U+043E",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER O",
+              "unicode_category": "Ll",
+              "count": 276
+            },
+            {
+              "codepoint": "U+0443",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER U",
+              "unicode_category": "Ll",
+              "count": 261
+            },
+            {
+              "codepoint": "U+043D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EN",
+              "unicode_category": "Ll",
+              "count": 237
+            },
+            {
+              "codepoint": "U+044B",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER YERU",
+              "unicode_category": "Ll",
+              "count": 180
+            },
+            {
+              "codepoint": "U+041A",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC CAPITAL LETTER KA",
+              "unicode_category": "Lu",
+              "count": 170
+            },
+            {
+              "codepoint": "U+0440",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ER",
+              "unicode_category": "Ll",
+              "count": 168
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "ecadd55b8fbcb661",
+      "format": "xlsx",
+      "lang_hint": "th",
+      "domain_category": "disaster_safety",
+      "size_bytes": 1577644,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:THAI"
+        ],
+        "mhlw_14": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "SCRIPT_BLOCK_DISALLOWED:THAI"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+0E23",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER RO RUA",
+              "unicode_category": "Lo",
+              "count": 1292
+            },
+            {
+              "codepoint": "U+0E32",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER SARA AA",
+              "unicode_category": "Lo",
+              "count": 1025
+            },
+            {
+              "codepoint": "U+0E19",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER NO NU",
+              "unicode_category": "Lo",
+              "count": 879
+            },
+            {
+              "codepoint": "U+0E07",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER NGO NGU",
+              "unicode_category": "Lo",
+              "count": 652
+            },
+            {
+              "codepoint": "U+0E21",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER MO MA",
+              "unicode_category": "Lo",
+              "count": 548
+            },
+            {
+              "codepoint": "U+0E35",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER SARA II",
+              "unicode_category": "Mn",
+              "count": 510
+            },
+            {
+              "codepoint": "U+0E38",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER SARA U",
+              "unicode_category": "Mn",
+              "count": 507
+            },
+            {
+              "codepoint": "U+0E2D",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER O ANG",
+              "unicode_category": "Lo",
+              "count": 495
+            },
+            {
+              "codepoint": "U+0E40",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER SARA E",
+              "unicode_category": "Lo",
+              "count": 466
+            },
+            {
+              "codepoint": "U+0E22",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER YO YAK",
+              "unicode_category": "Lo",
+              "count": 438
+            },
+            {
+              "codepoint": "U+0E2A",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER SO SUA",
+              "unicode_category": "Lo",
+              "count": 428
+            },
+            {
+              "codepoint": "U+0E01",
+              "script_block": "THAI",
+              "unicode_name": "THAI CHARACTER KO KAI",
+              "unicode_category": "Lo",
+              "count": 403
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "e143c68cf2845806",
+      "format": "xlsx",
+      "lang_hint": "tl",
+      "domain_category": "disaster_safety",
+      "size_bytes": 7682222,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+        ],
+        "strict_en_ja": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+        ],
+        "mhlw_14": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": [
+          {
+            "member_path": "xl/worksheets/sheet5.xml",
+            "uncompressed_bytes": 32049793,
+            "compressed_bytes": 3420171,
+            "threshold_bytes": 16777216
+          },
+          {
+            "member_path": "xl/worksheets/sheet6.xml",
+            "uncompressed_bytes": 26187581,
+            "compressed_bytes": 2788355,
+            "threshold_bytes": 16777216
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "9af152dbd28143c1",
+      "format": "xlsx",
+      "lang_hint": "lo",
+      "domain_category": "disaster_safety",
+      "size_bytes": 22955,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:LAO"
+        ],
+        "mhlw_14": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:LAO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "SCRIPT_BLOCK_DISALLOWED:LAO"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+0EB2",
+              "script_block": "LAO",
+              "unicode_name": "LAO VOWEL SIGN AA",
+              "unicode_category": "Lo",
+              "count": 623
+            },
+            {
+              "codepoint": "U+0EB0",
+              "script_block": "LAO",
+              "unicode_name": "LAO VOWEL SIGN A",
+              "unicode_category": "Lo",
+              "count": 616
+            },
+            {
+              "codepoint": "U+0EA5",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER LO LOOT",
+              "unicode_category": "Lo",
+              "count": 396
+            },
+            {
+              "codepoint": "U+0E97",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER THO TAM",
+              "unicode_category": "Lo",
+              "count": 364
+            },
+            {
+              "codepoint": "U+0E99",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER NO",
+              "unicode_category": "Lo",
+              "count": 345
+            },
+            {
+              "codepoint": "U+0EB1",
+              "script_block": "LAO",
+              "unicode_name": "LAO VOWEL SIGN MAI KAN",
+              "unicode_category": "Mn",
+              "count": 258
+            },
+            {
+              "codepoint": "U+0E8A",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER SO TAM",
+              "unicode_category": "Lo",
+              "count": 254
+            },
+            {
+              "codepoint": "U+0EAA",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER SO SUNG",
+              "unicode_category": "Lo",
+              "count": 242
+            },
+            {
+              "codepoint": "U+0E94",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER DO",
+              "unicode_category": "Lo",
+              "count": 218
+            },
+            {
+              "codepoint": "U+0EA1",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER MO",
+              "unicode_category": "Lo",
+              "count": 204
+            },
+            {
+              "codepoint": "U+0E9B",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER PO",
+              "unicode_category": "Lo",
+              "count": 200
+            },
+            {
+              "codepoint": "U+0E87",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER NGO",
+              "unicode_category": "Lo",
+              "count": 157
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:LAO"
+        ],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "3a0c9bc85afe1440",
+      "format": "xlsx",
+      "lang_hint": "mn",
+      "domain_category": "disaster_safety",
+      "size_bytes": 33738,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "mhlw_14": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+043E",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER O",
+              "unicode_category": "Ll",
+              "count": 1002
+            },
+            {
+              "codepoint": "U+043D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EN",
+              "unicode_category": "Ll",
+              "count": 916
+            },
+            {
+              "codepoint": "U+0430",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER A",
+              "unicode_category": "Ll",
+              "count": 715
+            },
+            {
+              "codepoint": "U+0433",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER GHE",
+              "unicode_category": "Ll",
+              "count": 700
+            },
+            {
+              "codepoint": "U+043B",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EL",
+              "unicode_category": "Ll",
+              "count": 618
+            },
+            {
+              "codepoint": "U+043C",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EM",
+              "unicode_category": "Ll",
+              "count": 417
+            },
+            {
+              "codepoint": "U+0440",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ER",
+              "unicode_category": "Ll",
+              "count": 304
+            },
+            {
+              "codepoint": "U+0432",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER VE",
+              "unicode_category": "Ll",
+              "count": 240
+            },
+            {
+              "codepoint": "U+044D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER E",
+              "unicode_category": "Ll",
+              "count": 225
+            },
+            {
+              "codepoint": "U+0445",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER HA",
+              "unicode_category": "Ll",
+              "count": 184
+            },
+            {
+              "codepoint": "U+04E9",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER BARRED O",
+              "unicode_category": "Ll",
+              "count": 167
+            },
+            {
+              "codepoint": "U+0442",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER TE",
+              "unicode_category": "Ll",
+              "count": 156
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "2aa4806ce1209fa9",
+      "format": "xlsx",
+      "lang_hint": "uk",
+      "domain_category": "disaster_safety",
+      "size_bytes": 582476,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "mhlw_14": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+0430",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER A",
+              "unicode_category": "Ll",
+              "count": 1631
+            },
+            {
+              "codepoint": "U+043A",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER KA",
+              "unicode_category": "Ll",
+              "count": 1496
+            },
+            {
+              "codepoint": "U+0441",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ES",
+              "unicode_category": "Ll",
+              "count": 1360
+            },
+            {
+              "codepoint": "U+043D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EN",
+              "unicode_category": "Ll",
+              "count": 1300
+            },
+            {
+              "codepoint": "U+043E",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER O",
+              "unicode_category": "Ll",
+              "count": 1298
+            },
+            {
+              "codepoint": "U+044C",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER SOFT SIGN",
+              "unicode_category": "Ll",
+              "count": 1132
+            },
+            {
+              "codepoint": "U+0438",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER I",
+              "unicode_category": "Ll",
+              "count": 1116
+            },
+            {
+              "codepoint": "U+0456",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I",
+              "unicode_category": "Ll",
+              "count": 926
+            },
+            {
+              "codepoint": "U+0440",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ER",
+              "unicode_category": "Ll",
+              "count": 864
+            },
+            {
+              "codepoint": "U+043C",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EM",
+              "unicode_category": "Ll",
+              "count": 764
+            },
+            {
+              "codepoint": "U+0435",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER IE",
+              "unicode_category": "Ll",
+              "count": 758
+            },
+            {
+              "codepoint": "U+0432",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER VE",
+              "unicode_category": "Ll",
+              "count": 735
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "f0b1e93ffaea2a42",
+      "format": "xlsx",
+      "lang_hint": "mn",
+      "domain_category": "disaster_safety",
+      "size_bytes": 41106,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "mhlw_14": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+043E",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER O",
+              "unicode_category": "Ll",
+              "count": 170
+            },
+            {
+              "codepoint": "U+043D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EN",
+              "unicode_category": "Ll",
+              "count": 104
+            },
+            {
+              "codepoint": "U+0433",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER GHE",
+              "unicode_category": "Ll",
+              "count": 92
+            },
+            {
+              "codepoint": "U+043B",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EL",
+              "unicode_category": "Ll",
+              "count": 86
+            },
+            {
+              "codepoint": "U+043C",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EM",
+              "unicode_category": "Ll",
+              "count": 76
+            },
+            {
+              "codepoint": "U+0430",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER A",
+              "unicode_category": "Ll",
+              "count": 40
+            },
+            {
+              "codepoint": "U+0432",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER VE",
+              "unicode_category": "Ll",
+              "count": 22
+            },
+            {
+              "codepoint": "U+0440",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ER",
+              "unicode_category": "Ll",
+              "count": 20
+            },
+            {
+              "codepoint": "U+0445",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER HA",
+              "unicode_category": "Ll",
+              "count": 14
+            },
+            {
+              "codepoint": "U+044C",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER SOFT SIGN",
+              "unicode_category": "Ll",
+              "count": 10
+            },
+            {
+              "codepoint": "U+044D",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER E",
+              "unicode_category": "Ll",
+              "count": 10
+            },
+            {
+              "codepoint": "U+04E9",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER BARRED O",
+              "unicode_category": "Ll",
+              "count": 10
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "xlsx_defined_names": 1,
+          "xlsx_formula_sheets": 22
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "168740861f97cfc6",
+      "format": "xlsx",
+      "lang_hint": "lo",
+      "domain_category": "disaster_safety",
+      "size_bytes": 34318,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:LAO"
+        ],
+        "mhlw_14": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:LAO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "SCRIPT_BLOCK_DISALLOWED:LAO"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+0EA1",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER MO",
+              "unicode_category": "Lo",
+              "count": 962
+            },
+            {
+              "codepoint": "U+0E99",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER NO",
+              "unicode_category": "Lo",
+              "count": 483
+            },
+            {
+              "codepoint": "U+0E87",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER NGO",
+              "unicode_category": "Lo",
+              "count": 462
+            },
+            {
+              "codepoint": "U+0EB2",
+              "script_block": "LAO",
+              "unicode_name": "LAO VOWEL SIGN AA",
+              "unicode_category": "Lo",
+              "count": 430
+            },
+            {
+              "codepoint": "U+0EAD",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER O",
+              "unicode_category": "Lo",
+              "count": 301
+            },
+            {
+              "codepoint": "U+0E8A",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER SO TAM",
+              "unicode_category": "Lo",
+              "count": 296
+            },
+            {
+              "codepoint": "U+0EB0",
+              "script_block": "LAO",
+              "unicode_name": "LAO VOWEL SIGN A",
+              "unicode_category": "Lo",
+              "count": 290
+            },
+            {
+              "codepoint": "U+0EA7",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER WO",
+              "unicode_category": "Lo",
+              "count": 282
+            },
+            {
+              "codepoint": "U+0E9A",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER BO",
+              "unicode_category": "Lo",
+              "count": 206
+            },
+            {
+              "codepoint": "U+0EAA",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER SO SUNG",
+              "unicode_category": "Lo",
+              "count": 199
+            },
+            {
+              "codepoint": "U+0EA5",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER LO LOOT",
+              "unicode_category": "Lo",
+              "count": 190
+            },
+            {
+              "codepoint": "U+0E81",
+              "script_block": "LAO",
+              "unicode_name": "LAO LETTER KO",
+              "unicode_category": "Lo",
+              "count": 190
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:LAO"
+        ],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "dc9e3c81fed35eb9",
+      "format": "xlsx",
+      "lang_hint": "my",
+      "domain_category": "disaster_safety",
+      "size_bytes": 87639,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:MYANMAR"
+        ],
+        "mhlw_14": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+            "ENC_ZAWGYI_NONCANONICAL_ORDER",
+            "ENC_ZAWGYI_SUSPECTED",
+            "ENC_ZAWGYI_VISUAL_ORDER",
+            "SCRIPT_BLOCK_DISALLOWED:MYANMAR"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+103A",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR SIGN ASAT",
+              "unicode_category": "Mn",
+              "count": 2552
+            },
+            {
+              "codepoint": "U+1038",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR SIGN VISARGA",
+              "unicode_category": "Mc",
+              "count": 1298
+            },
+            {
+              "codepoint": "U+1004",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER NGA",
+              "unicode_category": "Lo",
+              "count": 1250
+            },
+            {
+              "codepoint": "U+102F",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN U",
+              "unicode_category": "Mn",
+              "count": 1237
+            },
+            {
+              "codepoint": "U+102D",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN I",
+              "unicode_category": "Mn",
+              "count": 1033
+            },
+            {
+              "codepoint": "U+1000",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER KA",
+              "unicode_category": "Lo",
+              "count": 910
+            },
+            {
+              "codepoint": "U+1031",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN E",
+              "unicode_category": "Mc",
+              "count": 860
+            },
+            {
+              "codepoint": "U+101B",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER RA",
+              "unicode_category": "Lo",
+              "count": 797
+            },
+            {
+              "codepoint": "U+1014",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER NA",
+              "unicode_category": "Lo",
+              "count": 689
+            },
+            {
+              "codepoint": "U+103C",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR CONSONANT SIGN MEDIAL RA",
+              "unicode_category": "Mc",
+              "count": 663
+            },
+            {
+              "codepoint": "U+1010",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR LETTER TA",
+              "unicode_category": "Lo",
+              "count": 639
+            },
+            {
+              "codepoint": "U+102C",
+              "script_block": "MYANMAR",
+              "unicode_name": "MYANMAR VOWEL SIGN AA",
+              "unicode_category": "Mc",
+              "count": 609
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": [
+            "ENC_ZAWGYI_VISUAL_ORDER",
+            "ENC_ZAWGYI_NONCANONICAL_ORDER"
+          ]
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER"
+        ],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "b5faf9c1497480d5",
+      "format": "xlsx",
+      "lang_hint": "tl",
+      "domain_category": "disaster_safety",
+      "size_bytes": 2768216,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags": {
+        "default": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+        ],
+        "strict_en_ja": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+        ],
+        "mhlw_14": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "xlsx_defined_names": 1,
+          "xlsx_hidden_cols_sheets": 1
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": [
+          {
+            "member_path": "xl/worksheets/sheet2.xml",
+            "uncompressed_bytes": 23015277,
+            "compressed_bytes": 2651933,
+            "threshold_bytes": 16777216
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "57a0c5759ec9051b",
+      "format": "xlsx",
+      "lang_hint": "vi",
+      "domain_category": "disaster_safety",
+      "size_bytes": 934247,
+      "exits": {
+        "default": 10,
+        "strict_en_ja": 11,
+        "mhlw_14": 10
+      },
+      "flags": {
+        "default": [
+          "FLAG_DEAD_LOCAL_PATH_CDR_STRIP",
+          "LIVE_EXTERNAL_RELATIONSHIP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "FLAG_DEAD_LOCAL_PATH_CDR_STRIP",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "LIVE_EXTERNAL_RELATIONSHIP",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "mhlw_14": [
+          "FLAG_DEAD_LOCAL_PATH_CDR_STRIP",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "LIVE_EXTERNAL_RELATIONSHIP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "LANG_LATIN_NON_EN_JA_SUSPECTED",
+            "UNKNOWN_LANGUAGE_VARIETY"
+          ],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "ooxml_channels_present": {
+          "custom_xml_parts": 6,
+          "doc_props_xml": 3,
+          "xlsx_sheet_hidden": 2,
+          "xlsx_defined_names": 12,
+          "xlsx_formula_sheets": 837,
+          "xlsx_drawings_textboxes": 1
+        },
+        "structural_exit10_rels": [
+          {
+            "rels_member": "xl/externalLinks/_rels/externalLink1.xml.rels",
+            "rel_type": "externalLinkPath",
+            "classification": "AUTO_FETCH_HTTP_URL",
+            "target_scheme": "https"
+          }
+        ],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "3dbf2b6cf33fc25e",
+      "format": "xlsx",
+      "lang_hint": "ru",
+      "domain_category": "disaster_safety",
+      "size_bytes": 92890,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "mhlw_14": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+          ],
+          "disallowed_codepoints": [
+            {
+              "codepoint": "U+0430",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER A",
+              "unicode_category": "Ll",
+              "count": 4486
+            },
+            {
+              "codepoint": "U+0441",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ES",
+              "unicode_category": "Ll",
+              "count": 3520
+            },
+            {
+              "codepoint": "U+043A",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER KA",
+              "unicode_category": "Ll",
+              "count": 3112
+            },
+            {
+              "codepoint": "U+044B",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER YERU",
+              "unicode_category": "Ll",
+              "count": 2811
+            },
+            {
+              "codepoint": "U+043B",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER EL",
+              "unicode_category": "Ll",
+              "count": 2176
+            },
+            {
+              "codepoint": "U+0438",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER I",
+              "unicode_category": "Ll",
+              "count": 2139
+            },
+            {
+              "codepoint": "U+0435",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER IE",
+              "unicode_category": "Ll",
+              "count": 1900
+            },
+            {
+              "codepoint": "U+0437",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ZE",
+              "unicode_category": "Ll",
+              "count": 1516
+            },
+            {
+              "codepoint": "U+0443",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER U",
+              "unicode_category": "Ll",
+              "count": 1498
+            },
+            {
+              "codepoint": "U+0439",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER SHORT I",
+              "unicode_category": "Ll",
+              "count": 1429
+            },
+            {
+              "codepoint": "U+0440",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER ER",
+              "unicode_category": "Ll",
+              "count": 1407
+            },
+            {
+              "codepoint": "U+0433",
+              "script_block": "CYRILLIC",
+              "unicode_name": "CYRILLIC SMALL LETTER GHE",
+              "unicode_category": "Ll",
+              "count": 1309
+            }
+          ],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "ad589e9411187737",
+      "format": "xlsx",
+      "lang_hint": "tl",
+      "domain_category": "disaster_safety",
+      "size_bytes": 2803216,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags": {
+        "default": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+        ],
+        "strict_en_ja": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+        ],
+        "mhlw_14": [
+          "FLAG_EXTERNAL_HYPERLINK_HTTP",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "OOXML_OVERSIZED_MEMBER_UNSCANNED"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 0,
+          "codes": [],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [],
+        "hidden_channel_mhlw14_codes": [],
+        "ooxml_channels_present": {
+          "doc_props_xml": 2,
+          "xlsx_defined_names": 1,
+          "xlsx_hidden_cols_sheets": 1
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": [
+          {
+            "member_path": "xl/worksheets/sheet2.xml",
+            "uncompressed_bytes": 21966816,
+            "compressed_bytes": 2664912,
+            "threshold_bytes": 16777216
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "intl_114",
+      "sha256_prefix": "b3b2ad60864260b5",
+      "format": "xlsx",
+      "lang_hint": "vi",
+      "domain_category": "disaster_safety",
+      "size_bytes": 931793,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags": {
+        "default": [
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO"
+        ],
+        "strict_en_ja": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "OOXML_HIDDEN_CHANNEL_LANGUAGE_ESCALATED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "mhlw_14": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "OOXML_HIDDEN_CHANNEL_PRESENT_INFO",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ]
+      },
+      "triggers": {
+        "visible_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "LANG_LATIN_NON_EN_JA_SUSPECTED",
+            "UNKNOWN_LANGUAGE_VARIETY"
+          ],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "hidden_channel_strict": {
+          "exit": 11,
+          "codes": [
+            "LANG_LATIN_NON_EN_JA_SUSPECTED",
+            "UNKNOWN_LANGUAGE_VARIETY"
+          ],
+          "disallowed_codepoints": [],
+          "bidi_codepoints": [],
+          "homoglyph_codepoints": [],
+          "zawgyi_hits": []
+        },
+        "visible_channel_mhlw14_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "hidden_channel_mhlw14_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "ooxml_channels_present": {
+          "custom_xml_parts": 6,
+          "doc_props_xml": 3,
+          "xlsx_sheet_hidden": 2,
+          "xlsx_defined_names": 12,
+          "xlsx_formula_sheets": 801,
+          "xlsx_drawings_textboxes": 1
+        },
+        "structural_exit10_rels": [],
+        "structural_exit12_oversized": []
+      }
+    }
+  ]
+}

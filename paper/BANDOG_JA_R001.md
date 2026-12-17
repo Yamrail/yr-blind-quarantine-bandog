@@ -278,7 +278,7 @@ SIEVE は、機能の相互作用と境界条件を狙う独立検査である�
 
 ### 4.2 実データ出自証拠（173 件アーカイブ・58 実 PDF・146 標本）
 
-評価に用いた第三者文書は再配布せず、`G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）に保全した。アーカイブ全体は 173 ファイル（188,647,877 バイト、SHA-256 検証 173/173 一致・不一致 0 件、マニフェスト SHA-256 `581135b520e7d855b92a70a01d26afae65153dc42d0d5e94f1fcf4d54f055c7a`）であり、独立収集した官公庁 107 件（取得日 2026-12-08、33 ポータル巡回、`artifacts/gov_corpus_independent_manifest.json` SHA-256 `45c3339a0ee3f5d233b629be85964700d157564ac2e8374da3caacbd26020ad6`）、インフラ実務 37 件、合成 Power Query 2 件の計 146 件をリプレイ標本とし、強化収集 PDF 26 件（＋マニフェスト 1 件）と官公庁・インフラ PDF 32 件の計 58 件を実 PDF 監査対象とした [C78]。
+評価に用いた第三者文書は再配布せず、`<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）に保全した。アーカイブ全体は 173 ファイル（188,647,877 バイト、SHA-256 検証 173/173 一致・不一致 0 件、マニフェスト SHA-256 `581135b520e7d855b92a70a01d26afae65153dc42d0d5e94f1fcf4d54f055c7a`）であり、独立収集した官公庁 107 件（取得日 2026-12-08、33 ポータル巡回、`artifacts/gov_corpus_independent_manifest.json` SHA-256 `45c3339a0ee3f5d233b629be85964700d157564ac2e8374da3caacbd26020ad6`）、インフラ実務 37 件、合成 Power Query 2 件の計 146 件をリプレイ標本とし、強化収集 PDF 26 件（＋マニフェスト 1 件）と官公庁・インフラ PDF 32 件の計 58 件を実 PDF 監査対象とした [C78]。
 
 | コーパス区分 | 収録件数 | 容量 (bytes) | 主な公開元ドメイン・種別 | 評価上の役割 |
 | :-- | --: | --: | :-- | :-- |
@@ -331,9 +331,7 @@ Stage 2 の 6 件の推論ケースを、CPU と iGPU（Vulkan、Intel UHD Graph
 
 評価は単一の Windows 機器に限られる。評価コーパスは第三者の文書であり再配布しないため、第三者は同種の文書を自分で集めて再測定する必要がある [C59]。また、AI 公開前監査（`claude --model sonnet`）と修正支援（Claude Code）は同一ベンダー（Anthropic Claude）のモデル族であり、相関バイアスの限界がある。構造上の既知の未検知ギャップ（fail-open の可能性）として、任意機能 Stage 2 の VBA stomping、可読モジュールと不可読モジュールが混在する場合の部分可読サブセット判定（Issue #3）、および OLE `embeddings/*` 内の非 MZ スクリプトペイロードが残存する。なお v0.3.2 報告書および v0.3.4 ベンチマーク報告書（`real_igpu_benchmark_report_v034.json`）は 146 標本で Exit 0 を 131 件・Exit 12 を 1 件としているが、確定コミットの再測定では Exit 0 が 128 件・Exit 12 が 4 件であり、増えた 3 件はいずれも `PDF_STREAM_TRUNCATED` を含む [C60]。この変更は v0.3.4 ベンチマーク後からコミット `6aa37b0` 前に導入されたストリーム上限のフェイルクローズ規則と整合するが、旧版コードの再実行による厳密な因果確認は行っていない。
 
-言語・文字体系のカバレッジ限界として、現行の Stage 1 および Stage 2 の M3 キーワード正規表現は英語と日本語の 2 言語に限定されており、ビルマ語・ラオス語・クメール語などの少数・低リソース言語を用いた間接プロンプトインジェクション（低リソース言語バイパス）や、UTF-8 バイトフォールバックに伴うトークン膨張リスクには未対応である。さらに、ミャンマー語の非標準符号化である Zawgyi のように標準 Unicode ミャンマー領域（`U+1000..U+109F`）を同一コードポイント範囲で流用する独自配列は、UTF-8 構文検証および NFKC 正規化だけでは遮断できない [C85]。
-
-加えて、厚生労働省「外国人雇用状況」届出状況まとめ（2025-10 時点、2026-01-30 公表）[L26] によれば、日本国内の外国人労働者総数は 2,571,037 人であり、国籍別 1 位のベトナムが 605,906 人（全体の 23.6 %）、ミャンマーが 163,311 人（前年比 +42.5 %）、ブラジルが 134,645 人（全体の 5.2 %）を占める。こうした国内実務の現場では、特定技能外国人等によるベトナム語（声調・発音記号を欠落させた表記により `Latin` ブロックへ収まり英語 M3 キーワードやスクリプト制限をすり抜け得るケースを含む）や、同じ `Latin` ブロック上で日本語由来語彙・借用語とコードスイッチングが混ざる在日ポルトガル語（日系ブラジル人等）も日常的に用いられ得るが、現行の日英中心ルールではこれら `Latin` ブロック上の現場言語に対するプロンプトインジェクション検知・制御に未対応である [C86]。業務用途に応じた許可 Unicode スクリプトブロック制限ゲート（想定外ブロックの Exit 11 隔離）、非標準配列検知、および多言語評価ベンチマークの整備は今後の拡張課題（Future Work）とする。
+言語・文字体系のカバレッジ限界として、現行の Stage 1 および Stage 2 の M3 キーワード正規表現は英語と日本語の 2 言語に限定されており、ビルマ語・ラオス語・クメール語などの少数・低リソース言語を用いた間接プロンプトインジェクション（低リソース言語バイパス）や、UTF-8 バイトフォールバックに伴うトークン膨張リスクには未対応である。さらに、ミャンマー語の非標準符号化である Zawgyi のように標準 Unicode ミャンマー領域（`U+1000..U+109F`）を同一コードポイント範囲で流用する独自配列は、UTF-8 構文検証および NFKC 正規化だけでは遮断できない [C85]。業務用途に応じた許可 Unicode スクリプトブロック制限ゲート（想定外ブロックの Exit 11 隔離）は今後の拡張課題（Future Work）とする。
 
 ### 5.1 既知課題と Issue 番号（残 7 件）
 
@@ -351,15 +349,15 @@ Stage 2 の 6 件の推論ケースを、CPU と iGPU（Vulkan、Intel UHD Graph
 
 ### 6.1 生成 AI の利用範囲（Jxiv 投稿規約第 3 条 (2)d・(2)e に基づく開示）
 
-Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成での生成 AI の利用範囲を開示する。著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。著者は大津岳広 1 名のみであり、生成 AI は著者ではない。
+Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成での生成 AI の利用範囲を開示する。人間の著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。著者は人間の 1 名のみであり、生成 AI は著者ではない。
 
-| 補助 AI ツール | 著者の明示的指示書（YAML）のもとで利用した作業 | 主張 |
+| 補助 AI ツール | 人間著者の明示的指示書（YAML）のもとで利用した作業 | 主張 |
 | :-- | :-- | :-- |
 | Anthropic Claude Sonnet（局所の `claude` CLI、`--model sonnet`） | 敵対的公開前監査（第 1 ラウンド 24 件）および独立検証（第 2 ラウンド 3 パス検証） | [C64] |
 | Claude Code（Anthropic Claude Sonnet） | 監査指摘の裏取り・修正コード実装・回帰テスト作成・数値集計・ドラフト整形補助 | [C63] |
 | Antigravity エージェント | 初期実装（v0.3 系列）・実測ベンチマーク・改訂 R001 ドラフトおよび PDF ビルド補助 | [C65] |
 
-`git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、著者が自ら実行する運用とした [C66]。
+`git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、人間著者が自ら実行する運用とした [C66]。
 
 ### 6.2 利益相反
 
@@ -367,28 +365,28 @@ Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成�
 
 ### 6.3 再現可能性と凍結ファイル SHA-256
 
-リポジトリは https://github.com/Yamrail/yr-blind-quarantine-bandog （公開前は非公開）であり、コード基点の確定コミットは `8fa82466bc9152519a9b6078a0a390527e222e9e` である（本論文 R001 の 3 点セットはその直上のドキュメントコミットとして記録される）。全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。
+リポジトリは https://github.com/Yamrail/yr-blind-quarantine-bandog （公開前は非公開）であり、コード基点の確定コミットは `8fa82466bc9152519a9b6078a0a390527e222e9e` である（本論文 R001 の 3 点セットはその直上のドキュメントコミットとして記録される）。全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。評価コーパスの保管場所は `<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）である [C69]。
 
 次に、確定コミットおよび監査スクリプトを含む凍結ファイル 36 件の SHA-256 を示す [C70]。
 
 | ファイル | SHA-256 |
 | :-- | :-- |
 | `LICENSE` | `1aa87fff0d0a5174f43259c320b7082de75698c6628bd5cdaa9c9fff533e126f` |
-| `README.md` | `f44f367722f6a20848cf257ebf1dea419b6f51dc75f7125fff41bc2c8254d0b7` |
-| `schemas/verdict_schema.json` | `202eefa2794b6e048388c50cd827a474465b140aa4d2dc0d5848ebc605242248` |
+| `README.md` | `3a3bb4778f11fc333931f34c7a780607657638eab5292546bf0b3790168bd061` |
+| `schemas/verdict_schema.json` | `5a1f8ed705540c8b480d07cc5e730ccad189b7c026a0ba20422da68b78f83500` |
 | `src/yr_bandog/__init__.py` | `06b1418b15faeae50f496d5f59d6259f4d4d7fb4dcadbd1e0d3928bb7d9d2b43` |
 | `src/yr_bandog/cli.py` | `0e2baf38e913e378a9c8f13272679797ad1e6fb28f9677ce1fc707f7928bab8d` |
 | `src/yr_bandog/engine.py` | `f3d1b25aeab2725a5b6a0709bd6c9b03aa65ec49a2cbbd12b809d65931d239ce` |
-| `src/yr_bandog/guardrails.py` | `d3a66266dc58a03aff564afe2e782c15b5f17fcdef94380ec39556f7c5bbca20` |
+| `src/yr_bandog/guardrails.py` | `75801e4d37200c29c0a1fc9cfd93fa1701db37b6b48d93bf1f62ef4b62eb5647` |
 | `src/yr_quarantine/__init__.py` | `401d19ac165ab7dbe28e756959026aac3f8572669ab784d08575c40fc95ba4c0` |
 | `src/yr_quarantine/common.py` | `7120d9ac131388faf7e9da112e57d26fc46e03ba9854c034b6f9b3cb954c8026` |
 | `src/yr_quarantine/daemon.py` | `87d3302d6875d5faac44e101666ab7ad822751e7fcac540d61f63c214e6efcd6` |
-| `src/yr_quarantine/dxf_gate.py` | `734280d37aa7c724081c2dc5931c92e8a970a27aef318b41dc21d2e66d7b483e` |
-| `src/yr_quarantine/excel_gate.py` | `79c6fa12a19bca0b7eb0fa3eb89984098f1ea1ee47992c7564b0b50e5c913108` |
-| `src/yr_quarantine/office_gate.py` | `aa04bc74e439a0cc0560b54b347b41978b1979d988c1baee322d466919fd8e99` |
+| `src/yr_quarantine/dxf_gate.py` | `c46a42ddd7fd0942ccbbe0d801728f27818d65c4d1e37e830c9ac0cac5bc1029` |
+| `src/yr_quarantine/excel_gate.py` | `e14f1dd0965d4ba1abbee8c88ce9ff7583809bdd1f2e4a652fa83b7e50359cf4` |
+| `src/yr_quarantine/office_gate.py` | `ac2084b84049fd57644c7b0c44bb1359cd3f0cacf23f710b681af8ef95cedf12` |
 | `src/yr_quarantine/override.py` | `0d5e295fcdc2883d0a39673746bd53183ae11487df43082128c1add573f8d050` |
-| `src/yr_quarantine/pdf_gate.py` | `d8b99628b0d4b5af531f0a1a297314dc860f85c7c15586eb58cd26e289b7dce4` |
-| `src/yr_quarantine/router.py` | `c04b15106e7049e88127ebc376a89c23d23e9426c7b82b5ccebe3df78da810a5` |
+| `src/yr_quarantine/pdf_gate.py` | `8adb267764c824636e0c012fde90bf26a13b007c53b0cd5c80cbc31894c63d2a` |
+| `src/yr_quarantine/router.py` | `9b1758b4144f7cbeea62a5d590a1355e1a35ce1998f24573a793a9c5d2099dea` |
 | `src/yr_quarantine/scheduler.py` | `11fd602035be032fdba59201c927258bb5d37fe7445933336adeb5d9f283f1bb` |
 | `scripts/audit_pdf_layout.py` | `5690f30aa2b6158ac236010427394e1e60c7f9d7e5023441b6b98e6c9e7b47a3` |
 | `scripts/bench_bandog_igpu_opencl.py` | `f548504e0182d2eb08904c9d238abcedda5680dbd7aaaac28324b16d96c9c8ad` |
@@ -399,7 +397,7 @@ Jxiv の投稿規約（2024-12-20 改定）[L06] に基づき、本稿の作成�
 | `scripts/run_full_146_replay.py` | `c9760a1c7b13842520ceb6eacbbf16760a56373eaa85bc7d7d82f621f0de356a` |
 | `tests/test_bandog_guardrails.py` | `35dd1f660aecf56c3368e0ab0b1ea960d6d4d0f6e883223ce37b1745a4c239b5` |
 | `tests/test_bandog_slm_smoke.py` | `3847ffb2f3860c0fb6164af6dfaca0de4f36db22579b93e8eb7ba97404c5cc27` |
-| `tests/test_daemon_and_e2e.py` | `4ac43b7ffed248f1cdff25f6e5cd8e3fe40c1e1b77ca15714f7b7f0ebc2c66d7` |
+| `tests/test_daemon_and_e2e.py` | `00606a2c9512436db31e94ac09ad945ce21ddd9c8f0b3c304d2bb446a7b68654` |
 | `tests/test_daemon_cli_and_igpu_discovery.py` | `c8155db5ac3540099d50282059b997b267b520e258920be803ca93d4451bd978` |
 | `tests/test_gates_v03.py` | `8dcf064694d64d93731ed558e5ce3c29ae009b4ee38ec347a5d738422d41b053` |
 | `tests/test_gates_v031.py` | `54b69abff1ca9eedf5b82004356233cf6c4ea424bb9de2f0816322533859498f` |
@@ -451,11 +449,10 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 - **[L23]** The Unicode Consortium. Unicode Standard Annex #15 (Unicode Normalization Forms: NFKC) and UTS #39 (Unicode Security Mechanisms). https://unicode.org/reports/tr15/
 - **[L24]** Meta AI. Llama 3.2 Model Card (1B/3B Instruct). 2024. https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_2/
 - **[L25]** Free Software Foundation. GNU Affero General Public License, Version 3 (SPDX: AGPL-3.0-only). 2007. https://www.gnu.org/licenses/agpl-3.0.html
-- **[L26]** 厚生労働省. 「外国人雇用状況」の届出状況まとめ（2025-10 時点、2026-01-30 公表）. https://www.mhlw.go.jp/stf/newpage_68794.html
 
 ## 付録A 主張・証憑対応表（CLAIMS_EVIDENCE_MAP）
 
-本表は、本文の引用番号 [C01] ～ [C86] のすべてについて、本文の文、証憑、状態を示す。行数は 86、本文の引用番号は 86 種である（欠落 0、重複 0、余剰 0）。状態の語は、一致（原資料と照合）、派生値（原資料の個別値から再計算）、設計上の位置づけ、推論、外部文献（2026-12-09 確認済み一次文献）、著者記載、未計測である。
+本表は、本文の引用番号 [C01] ～ [C85] のすべてについて、本文の文、証憑、状態を示す。行数は 85、本文の引用番号は 85 種である（欠落 0、重複 0、余剰 0）。状態の語は、一致（原資料と照合）、派生値（原資料の個別値から再計算）、設計上の位置づけ、推論、外部文献（2026-12-09 確認済み一次文献）、著者記載、未計測である。
 
 | 主張 | 本文の文（主張） | 証憑 | 状態 |
 | :-- | :-- | :-- | :-- |
@@ -520,14 +517,14 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C59] | 評価コーパスは第三者の文書であり再配布しないため、第三者は同種の文書を自分で集めて再測定する必要がある [C59]。 | Author's statement; `artifacts/gov_corpus_independent_manifest.json` | 著者記載 |
 | [C60] | なお v0.3.2 報告書および v0.3.4 ベンチマーク報告書（`real_igpu_benchmark_report_v034.json`）は 146 標本で Exit 0 を 131 件・Exit 12 を 1 件としているが、確定コミットの再測定では Exit 0 が 128 件・Exit 12 が 4 件であり、増えた 3 件はいずれも `PDF_STREAM_TRUNCATED` を含む [C60]。 | `artifacts/full_146_replay_report_prepublic.json` vs `artifacts/pdf_hardening_validation_report_v032.json` | 推論 |
 | [C61] | 上の 7 項目は、残る未解決の 7 件の Issue（#1～#6 および #8）と 1:1 に対応する [C61]。 | GitHub Issues #1-#6 and #8 (private repository) | 一致 |
-| [C62] | 著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。 | Author's responsibility statement; [L06] | 著者記載 |
+| [C62] | 人間の著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。 | Author's responsibility statement; [L06] | 著者記載 |
 | [C63] | Claude Code（Anthropic Claude Sonnet） / 監査指摘の裏取り・修正コード実装・回帰テスト作成・数値集計・ドラフト整形補助 | Author's disclosure record (Claude Code / Anthropic Claude Sonnet) | 著者記載 |
 | [C64] | Anthropic Claude Sonnet（局所の `claude` CLI、`--model sonnet`） / 敵対的公開前監査（第 1 ラウンド 24 件）および独立検証（第 2 ラウンド 3 パス検証） | `artifacts/sonnet_pre_public_audit_round1.md`; `artifacts/sonnet_pre_public_audit_round2_verdict.md` | 一致 |
 | [C65] | Antigravity エージェント / 初期実装（v0.3 系列）・実測ベンチマーク・改訂 R001 ドラフトおよび PDF ビルド補助 | Task identifiers in `artifacts/*.json` (`YR_TASK_AG_*`) | 一致 |
-| [C66] | `git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、著者が自ら実行する運用とした [C66]。 | Work order constraint (no push, no public switch) | 設計上の位置づけ |
+| [C66] | `git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、人間著者が自ら実行する運用とした [C66]。 | Work order constraint (no push, no public switch) | 設計上の位置づけ |
 | [C67] | 全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。 | Code base commit `8fa82466bc9152519a9b6078a0a390527e222e9e`; unittest (91/91) + 146-replay logs | 一致 |
 | [C68] | コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。 | `LICENSE`; `README.md` (`GNU AGPL-3.0-only`) | 一致 |
-| [C69] | 評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。 | Author's statement (corpus archive outside Git) | 著者記載 |
+| [C69] | 評価コーパスの保管場所は `<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）である [C69]。 | Author's statement (corpus archive outside Git) | 著者記載 |
 | [C70] | 次に、確定コミットおよび監査スクリプトを含む凍結ファイル 36 件の SHA-256 を示す [C70]。 | SHA-256 of 36 frozen files verified by `scripts/check_bilingual_invariants.py` | 派生値 |
 | [C71] | さらに実務上の動機として、攻撃者が到来する以前から、官公庁・インフラ事業者・取引先が日常的に配布する公開資料にも、増分更新による多段 `%%EOF`、不可視の `3 Tr` テキスト層、非表示 OCG レイヤ、CP932 符号化 ZIP、埋め込みマクロ・外部リンク、圧縮ストリーム異常といった非クリーン構造要素（真値未付与であり悪意と断定しない）が混入しうる [C71]。 | `artifacts/preprint_r001_analytics_bundle.json` (`real_pdf_58_breakdown`, `replay_146_analysis`) | 著者記載 |
 | [C72] | 間接プロンプトインジェクションの評価では、BIPIA [L11]、InjecAgent [L12]、AgentDojo [L13]、CyberSecEval 2 [L14] といったベンチマークが整備されつつあり、主に攻撃成功率（ASR: Attack Success Rate）と正常タスク完遂率（Utility）または誤拒否率（FRR: False Refusal Rate）のトレードオフで性能が議論される [C72]。 | [L11], [L12], [L13], [L14] verified primary papers | 外部文献 |
@@ -544,7 +541,6 @@ BanDog は、未信頼のファイルを LLM に渡す前に、4 箱の原子的
 | [C83] | 中央値は `-t 2` が 28466.5 ms（最小 28063.0 ms、最大 30469.0 ms、システム CPU 平均 28.5 %、ピーク 100.0 %）、`-t 4` が 28168.5 ms（`-t 2` 比 +1.05 %、最小 26262.0 ms、最大 29665.0 ms、システム CPU 平均 23.28 %、ピーク 100.0 %）、`-t 8` が 27665.5 ms（`-t 2` 比 +2.81 %、最小 25863.0 ms、最大 28670.0 ms、システム CPU 平均 17.91 %、ピーク 100.0 %）であり、全条件で安全等価性 6/6・完全一致 5/6・無言通過 0・エラー/TDR 0 件であった [C83]。 | `artifacts/igpu_thread_scaling_report_v034.json` (`IGPU_FULL_OFFLOAD_T2/T4/T8`) | 一致 |
 | [C84] | また全条件で TDR は未観測（0 件）かつ UI レイテンシは未実測であるが、TDP 15 W・共有 DDR4 設計に基づく予防的根拠として、本番既定では `engine.py` が `-t 2` にクランプする設計を採用している [C84]。 | `artifacts/igpu_thread_scaling_report_v034.json`; design rationale for `-t 2` default | 設計上の位置づけ |
 | [C85] | さらに、ミャンマー語の非標準符号化である Zawgyi のように標準 Unicode ミャンマー領域（`U+1000..U+109F`）を同一コードポイント範囲で流用する独自配列は、UTF-8 構文検証および NFKC 正規化だけでは遮断できない [C85]。 | `src/yr_quarantine/common.py`; `src/yr_bandog/guardrails.py` (EN/JA M3 regex scope; Unicode/Zawgyi limitation) | 設計上の位置づけ |
-| [C86] | こうした国内実務の現場では、特定技能外国人等によるベトナム語（声調・発音記号を欠落させた表記により `Latin` ブロックへ収まり英語 M3 キーワードやスクリプト制限をすり抜け得るケースを含む）や、同じ `Latin` ブロック上で日本語由来語彙・借用語とコードスイッチングが混ざる在日ポルトガル語（日系ブラジル人等）も日常的に用いられ得るが、現行の日英中心ルールではこれら `Latin` ブロック上の現場言語に対するプロンプトインジェクション検知・制御に未対応である [C86]。 | [L26] verified MHLW statistics (2026-01-30); `src/yr_quarantine/common.py` & `src/yr_bandog/guardrails.py` (Latin-block scope) | 外部文献 |
 
 ## 付録B 合成テストベンチの生成仕様（クリーンルーム）
 

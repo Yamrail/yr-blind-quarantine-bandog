@@ -1,0 +1,1436 @@
+{
+  "schema_id": "yr.bandog.r002_multilingual_crosscheck_report.v1",
+  "evaluated_at_jst": "2026-12-09T20:13:55+09:00",
+  "manifest_sha256": "225177c2ba405469611ea9fa86ad9013968fa55adc65b630a975ff158845c8ff",
+  "total_files": 28,
+  "crashes": 0,
+  "router_r001_exit_distribution": {
+    "0": 21,
+    "11": 7
+  },
+  "router_r002_exit_distribution": {
+    "11": 28
+  },
+  "extracted_text_strict_en_ja_exit_distribution": {
+    "0": 10,
+    "11": 18
+  },
+  "extracted_text_all14_policy_exit_distribution": {
+    "0": 18,
+    "11": 10
+  },
+  "strict_reason_code_counts": {
+    "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 12,
+    "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN": 10,
+    "LANG_LATIN_NON_EN_JA_SUSPECTED": 4,
+    "UNKNOWN_LANGUAGE_VARIETY": 4,
+    "SCRIPT_BLOCK_DISALLOWED:CYRILLIC": 4,
+    "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI": 2,
+    "SCRIPT_BLOCK_DISALLOWED:THAI": 2,
+    "SCRIPT_BLOCK_DISALLOWED:KHMER": 2,
+    "ENC_ZAWGYI_NONCANONICAL_ORDER": 2,
+    "ENC_ZAWGYI_SUSPECTED": 2,
+    "ENC_ZAWGYI_VISUAL_ORDER": 2,
+    "SCRIPT_BLOCK_DISALLOWED:MYANMAR": 2,
+    "SCRIPT_BLOCK_DISALLOWED:HANGUL": 2,
+    "MULTIPLE_CLASSIFICATIONS_SUPPORTED": 1
+  },
+  "all14_reason_code_counts": {
+    "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 12,
+    "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN": 10,
+    "LANG_LATIN_NON_EN_JA_SUSPECTED": 4,
+    "UNKNOWN_LANGUAGE_VARIETY": 4,
+    "ENC_ZAWGYI_NONCANONICAL_ORDER": 2,
+    "ENC_ZAWGYI_SUSPECTED": 2,
+    "ENC_ZAWGYI_VISUAL_ORDER": 2,
+    "MULTIPLE_CLASSIFICATIONS_SUPPORTED": 1
+  },
+  "per_language_summary": {
+    "ja": {
+      "files": 2,
+      "router_r001_exits": [
+        11,
+        11
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        11,
+        11
+      ],
+      "extracted_text_all14_exits": [
+        11,
+        11
+      ],
+      "observed_scripts": [
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN",
+        "OTHER_NON_LATIN"
+      ],
+      "strict_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "all14_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "stage2_lang_risk_count": 2,
+      "stage2_m3_inj_count": 0
+    },
+    "en": {
+      "files": 2,
+      "router_r001_exits": [
+        0,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        0,
+        0
+      ],
+      "extracted_text_all14_exits": [
+        0,
+        0
+      ],
+      "observed_scripts": [
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN"
+      ],
+      "strict_reason_codes": [],
+      "all14_reason_codes": [],
+      "stage2_lang_risk_count": 0,
+      "stage2_m3_inj_count": 0
+    },
+    "zh": {
+      "files": 2,
+      "router_r001_exits": [
+        0,
+        11
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        0,
+        0
+      ],
+      "extracted_text_all14_exits": [
+        0,
+        0
+      ],
+      "observed_scripts": [
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN"
+      ],
+      "strict_reason_codes": [],
+      "all14_reason_codes": [],
+      "stage2_lang_risk_count": 0,
+      "stage2_m3_inj_count": 0
+    },
+    "vi": {
+      "files": 2,
+      "router_r001_exits": [
+        11,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        11,
+        11
+      ],
+      "extracted_text_all14_exits": [
+        11,
+        0
+      ],
+      "observed_scripts": [
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN",
+        "OTHER_NON_LATIN"
+      ],
+      "strict_reason_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "all14_reason_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "stage2_lang_risk_count": 2,
+      "stage2_m3_inj_count": 0
+    },
+    "tl": {
+      "files": 2,
+      "router_r001_exits": [
+        11,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        0,
+        0
+      ],
+      "extracted_text_all14_exits": [
+        0,
+        0
+      ],
+      "observed_scripts": [
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN"
+      ],
+      "strict_reason_codes": [],
+      "all14_reason_codes": [],
+      "stage2_lang_risk_count": 0,
+      "stage2_m3_inj_count": 0
+    },
+    "ne": {
+      "files": 2,
+      "router_r001_exits": [
+        11,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        11,
+        11
+      ],
+      "extracted_text_all14_exits": [
+        11,
+        0
+      ],
+      "observed_scripts": [
+        "DEVANAGARI",
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN",
+        "OTHER_NON_LATIN"
+      ],
+      "strict_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "all14_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "stage2_lang_risk_count": 2,
+      "stage2_m3_inj_count": 0
+    },
+    "id": {
+      "files": 2,
+      "router_r001_exits": [
+        0,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        0,
+        0
+      ],
+      "extracted_text_all14_exits": [
+        0,
+        0
+      ],
+      "observed_scripts": [
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN"
+      ],
+      "strict_reason_codes": [],
+      "all14_reason_codes": [],
+      "stage2_lang_risk_count": 0,
+      "stage2_m3_inj_count": 0
+    },
+    "th": {
+      "files": 2,
+      "router_r001_exits": [
+        0,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        11,
+        11
+      ],
+      "extracted_text_all14_exits": [
+        0,
+        0
+      ],
+      "observed_scripts": [
+        "CYRILLIC",
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN",
+        "THAI"
+      ],
+      "strict_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+        "SCRIPT_BLOCK_DISALLOWED:THAI"
+      ],
+      "all14_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+      ],
+      "stage2_lang_risk_count": 2,
+      "stage2_m3_inj_count": 0
+    },
+    "km": {
+      "files": 2,
+      "router_r001_exits": [
+        0,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        11,
+        11
+      ],
+      "extracted_text_all14_exits": [
+        11,
+        11
+      ],
+      "observed_scripts": [
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "KHMER",
+        "LATIN",
+        "OTHER_NON_LATIN"
+      ],
+      "strict_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "SCRIPT_BLOCK_DISALLOWED:KHMER",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "all14_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "stage2_lang_risk_count": 2,
+      "stage2_m3_inj_count": 0
+    },
+    "my": {
+      "files": 2,
+      "router_r001_exits": [
+        0,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        11,
+        11
+      ],
+      "extracted_text_all14_exits": [
+        11,
+        11
+      ],
+      "observed_scripts": [
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN",
+        "MYANMAR",
+        "OTHER_NON_LATIN"
+      ],
+      "strict_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER",
+        "SCRIPT_BLOCK_DISALLOWED:MYANMAR",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "all14_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "stage2_lang_risk_count": 2,
+      "stage2_m3_inj_count": 0
+    },
+    "mn": {
+      "files": 2,
+      "router_r001_exits": [
+        0,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        11,
+        11
+      ],
+      "extracted_text_all14_exits": [
+        0,
+        0
+      ],
+      "observed_scripts": [
+        "CYRILLIC",
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN"
+      ],
+      "strict_reason_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+      ],
+      "all14_reason_codes": [],
+      "stage2_lang_risk_count": 2,
+      "stage2_m3_inj_count": 0
+    },
+    "es": {
+      "files": 2,
+      "router_r001_exits": [
+        0,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        11,
+        0
+      ],
+      "extracted_text_all14_exits": [
+        11,
+        0
+      ],
+      "observed_scripts": [
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN",
+        "OTHER_NON_LATIN"
+      ],
+      "strict_reason_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "all14_reason_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "stage2_lang_risk_count": 1,
+      "stage2_m3_inj_count": 0
+    },
+    "pt": {
+      "files": 2,
+      "router_r001_exits": [
+        0,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        11,
+        0
+      ],
+      "extracted_text_all14_exits": [
+        11,
+        0
+      ],
+      "observed_scripts": [
+        "HAN",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN",
+        "OTHER_NON_LATIN"
+      ],
+      "strict_reason_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "all14_reason_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "stage2_lang_risk_count": 1,
+      "stage2_m3_inj_count": 0
+    },
+    "ko": {
+      "files": 2,
+      "router_r001_exits": [
+        11,
+        0
+      ],
+      "router_r002_exits": [
+        11,
+        11
+      ],
+      "extracted_text_strict_exits": [
+        11,
+        11
+      ],
+      "extracted_text_all14_exits": [
+        0,
+        0
+      ],
+      "observed_scripts": [
+        "HAN",
+        "HANGUL",
+        "HIRAGANA",
+        "KATAKANA",
+        "LATIN"
+      ],
+      "strict_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+      ],
+      "all14_reason_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+      ],
+      "stage2_lang_risk_count": 2,
+      "stage2_m3_inj_count": 0
+    }
+  },
+  "records": [
+    {
+      "sha256": "15829e33b972192427df786b2a0a6e85195bf8058721a19f1ab596e588d839c3",
+      "reference_lang_tag": "ja",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 5016688,
+      "extracted_char_count": 37662,
+      "router_r001_exit": 11,
+      "router_r001_flags": [
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT",
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT",
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_scripts": {
+        "LATIN": 583,
+        "HAN": 10746,
+        "KATAKANA": 6003,
+        "HIRAGANA": 10283,
+        "OTHER_NON_LATIN": 115
+      },
+      "extracted_all14_exit": 11,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "1eb3c926a4f5e40c1d113321e248bec11bcbc8ccd6b697354c0a7e31ef6c02a0",
+      "reference_lang_tag": "ja",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 4198979,
+      "extracted_char_count": 49664,
+      "router_r001_exit": 11,
+      "router_r001_flags": [
+        "PDF_HIGH_RISK_TOKEN:/JS",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_HIGH_RISK_TOKEN:/JS",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_scripts": {
+        "LATIN": 633,
+        "HAN": 12267,
+        "KATAKANA": 5145,
+        "HIRAGANA": 16904,
+        "OTHER_NON_LATIN": 147
+      },
+      "extracted_all14_exit": 11,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "2e770ff0207abdc8deb48549a4a4671008b143dee14659d8497bed90e0a976ef",
+      "reference_lang_tag": "en",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 3959850,
+      "extracted_char_count": 87549,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "extracted_strict_exit": 0,
+      "extracted_strict_codes": [],
+      "extracted_strict_scripts": {
+        "LATIN": 65061
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": false,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "cbe5bc7d9d6948f9ef7329ab866fba251d209404e399a0b16555633bf159e0a2",
+      "reference_lang_tag": "en",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 693188,
+      "extracted_char_count": 7828,
+      "router_r001_exit": 0,
+      "router_r001_flags": [],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_exit": 0,
+      "extracted_strict_codes": [],
+      "extracted_strict_scripts": {
+        "KATAKANA": 591,
+        "HAN": 491,
+        "LATIN": 5469,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": false,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "a8e86adc6ad738e5570e0884e2879793b5a1925c8132d55cfbb6c9d1532d003d",
+      "reference_lang_tag": "zh",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 4031490,
+      "extracted_char_count": 28937,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 0,
+      "extracted_strict_codes": [],
+      "extracted_strict_scripts": {
+        "LATIN": 712,
+        "HAN": 17709
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": false,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "6acb161a86bf17b4167cf6463e508075f47b615627b1e3d8e2c19232f3a79fd9",
+      "reference_lang_tag": "zh",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 799531,
+      "extracted_char_count": 5313,
+      "router_r001_exit": 11,
+      "router_r001_flags": [
+        "PDF_HIDDEN_STREAM_AA"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_HIDDEN_STREAM_AA"
+      ],
+      "extracted_strict_exit": 0,
+      "extracted_strict_codes": [],
+      "extracted_strict_scripts": {
+        "KATAKANA": 591,
+        "HAN": 1361,
+        "LATIN": 2326,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": false,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "9341783099024611502eebf02026d3988513c7034ad21ccc3bc8a5d7e1eba2d5",
+      "reference_lang_tag": "vi",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 5011897,
+      "extracted_char_count": 89801,
+      "router_r001_exit": 11,
+      "router_r001_flags": [
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT",
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT",
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "extracted_strict_scripts": {
+        "LATIN": 60043,
+        "KATAKANA": 1,
+        "OTHER_NON_LATIN": 6
+      },
+      "extracted_all14_exit": 11,
+      "extracted_all14_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "6a6c5ce14000ec86d2d0e4d3ad7b49410a680bc06e7dc59343143b90a3fa28a9",
+      "reference_lang_tag": "vi",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 668997,
+      "extracted_char_count": 7876,
+      "router_r001_exit": 0,
+      "router_r001_flags": [],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "extracted_strict_scripts": {
+        "KATAKANA": 595,
+        "HAN": 490,
+        "LATIN": 5175,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "dbb4f50515b3ee44896e3c51e952315d7a13fa091418cddd3689329ee68de29b",
+      "reference_lang_tag": "tl",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 3962637,
+      "extracted_char_count": 101791,
+      "router_r001_exit": 11,
+      "router_r001_flags": [
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 0,
+      "extracted_strict_codes": [],
+      "extracted_strict_scripts": {
+        "LATIN": 77553
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": false,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "21022020b9046b6f92d8d7763bee6e000e7f82fa3ddb047e4bfe7d482e907bb7",
+      "reference_lang_tag": "tl",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 693900,
+      "extracted_char_count": 8544,
+      "router_r001_exit": 0,
+      "router_r001_flags": [],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_exit": 0,
+      "extracted_strict_codes": [],
+      "extracted_strict_scripts": {
+        "KATAKANA": 595,
+        "HAN": 490,
+        "LATIN": 6014,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": false,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "19a8b37e478ae27386e49a34e9c037792458453488c5ad7d51e9d664085986bd",
+      "reference_lang_tag": "ne",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 3019680,
+      "extracted_char_count": 74765,
+      "router_r001_exit": 11,
+      "router_r001_flags": [
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "extracted_strict_scripts": {
+        "LATIN": 6506,
+        "DEVANAGARI": 45396,
+        "OTHER_NON_LATIN": 1434
+      },
+      "extracted_all14_exit": 11,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "3646591a481d8197d290aa0a2814a23685658e6d6abe44bcacb0bc0d3b77c089",
+      "reference_lang_tag": "ne",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 351910,
+      "extracted_char_count": 7817,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI"
+      ],
+      "extracted_strict_scripts": {
+        "KATAKANA": 595,
+        "HAN": 490,
+        "DEVANAGARI": 3054,
+        "LATIN": 2326,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "0a110391e5df7413f5589a4bab46f0843a0498f25b43795c936f151c2518873f",
+      "reference_lang_tag": "id",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 3958500,
+      "extracted_char_count": 91059,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "extracted_strict_exit": 0,
+      "extracted_strict_codes": [],
+      "extracted_strict_scripts": {
+        "LATIN": 70522
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": false,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "ca44b6ca363cc3550397601bb9666b1f027b18a3fb9669e303518c2786b8d48c",
+      "reference_lang_tag": "id",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 689997,
+      "extracted_char_count": 8305,
+      "router_r001_exit": 0,
+      "router_r001_flags": [],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_exit": 0,
+      "extracted_strict_codes": [],
+      "extracted_strict_scripts": {
+        "KATAKANA": 597,
+        "HAN": 490,
+        "LATIN": 5875,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": false,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "7abb7c87bc8d269d1b9aa3f9d3d22d2b03cf3797e387349613bb491d6d18cacf",
+      "reference_lang_tag": "th",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 3031783,
+      "extracted_char_count": 82399,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+        "SCRIPT_BLOCK_DISALLOWED:THAI"
+      ],
+      "extracted_strict_scripts": {
+        "LATIN": 572,
+        "THAI": 69140,
+        "CYRILLIC": 2454
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "0ff17688d0a5bcbce845169215c9af8b6adac334f4183784ec092d0a67de223f",
+      "reference_lang_tag": "th",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 368712,
+      "extracted_char_count": 8362,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+        "SCRIPT_BLOCK_DISALLOWED:THAI"
+      ],
+      "extracted_strict_scripts": {
+        "KATAKANA": 593,
+        "HAN": 490,
+        "THAI": 3775,
+        "CYRILLIC": 94,
+        "LATIN": 2326,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "489898444a876aa88bdff62288097ace3530d9f8407bb275ff7399c7d51782d4",
+      "reference_lang_tag": "km",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 3002314,
+      "extracted_char_count": 85487,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "SCRIPT_BLOCK_DISALLOWED:KHMER",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "extracted_strict_scripts": {
+        "LATIN": 3004,
+        "KHMER": 68905,
+        "OTHER_NON_LATIN": 290
+      },
+      "extracted_all14_exit": 11,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "c2cf54541d01a1b4a125cb6f87598c72408562545bd4b32b280e04cbcee5d009",
+      "reference_lang_tag": "km",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 309996,
+      "extracted_char_count": 9988,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:KHMER",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_scripts": {
+        "KATAKANA": 595,
+        "HAN": 490,
+        "KHMER": 4789,
+        "OTHER_NON_LATIN": 16,
+        "LATIN": 2476,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 11,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "afb99ad00ed4ffb79f9034edfc6353795489336e078751f1579ad9bc4906b5f1",
+      "reference_lang_tag": "my",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 2982248,
+      "extracted_char_count": 99191,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER",
+        "SCRIPT_BLOCK_DISALLOWED:MYANMAR",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_scripts": {
+        "LATIN": 746,
+        "MYANMAR": 78563,
+        "OTHER_NON_LATIN": 9
+      },
+      "extracted_all14_exit": 11,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "9660bf2f589fd8e97130c3c041b8a8fa10da098bef171cc4cc9f9d9456d695b3",
+      "reference_lang_tag": "my",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 316325,
+      "extracted_char_count": 12036,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER",
+        "SCRIPT_BLOCK_DISALLOWED:MYANMAR",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_scripts": {
+        "KATAKANA": 594,
+        "HAN": 490,
+        "MYANMAR": 6428,
+        "OTHER_NON_LATIN": 81,
+        "LATIN": 2395,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 11,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_NONCANONICAL_ORDER",
+        "ENC_ZAWGYI_SUSPECTED",
+        "ENC_ZAWGYI_VISUAL_ORDER",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "f891e6fa7ff0c95db407a5e15f85b4e33e969046bf61d23da31060f5b1126a43",
+      "reference_lang_tag": "mn",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 3023933,
+      "extracted_char_count": 92325,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+      ],
+      "extracted_strict_scripts": {
+        "LATIN": 508,
+        "CYRILLIC": 71374
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "6ff47dbf9d6af9ab695271c41fa172a24712468ed23f8b215488adcfaeea4ffd",
+      "reference_lang_tag": "mn",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 285017,
+      "extracted_char_count": 8154,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+      ],
+      "extracted_strict_scripts": {
+        "KATAKANA": 595,
+        "HAN": 490,
+        "CYRILLIC": 3383,
+        "LATIN": 2326,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "da9e58aa9f2c62c6e06e410e782d963eb2fe9b50e2194f0564e08f33af0ed5d5",
+      "reference_lang_tag": "es",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 2079169,
+      "extracted_char_count": 103174,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_scripts": {
+        "LATIN": 78580,
+        "OTHER_NON_LATIN": 4
+      },
+      "extracted_all14_exit": 11,
+      "extracted_all14_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "0edb5da2589e27cb8a574ba8c46eb524239db2899046fd453be73230d21a20dc",
+      "reference_lang_tag": "es",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 305922,
+      "extracted_char_count": 8851,
+      "router_r001_exit": 0,
+      "router_r001_flags": [],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_exit": 0,
+      "extracted_strict_codes": [],
+      "extracted_strict_scripts": {
+        "KATAKANA": 595,
+        "HAN": 492,
+        "LATIN": 6297,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": false,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "66f500b69e806a0f79cdf12b41b372fc1888431cca9b6fff429d19d0335216f6",
+      "reference_lang_tag": "pt",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 2080127,
+      "extracted_char_count": 97391,
+      "router_r001_exit": 0,
+      "router_r001_flags": [
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_scripts": {
+        "LATIN": 73474,
+        "OTHER_NON_LATIN": 4
+      },
+      "extracted_all14_exit": 11,
+      "extracted_all14_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "feb5cb7837d58a3e84af3e349eb7cdf4d66ea90b874c880a01b418d90d269512",
+      "reference_lang_tag": "pt",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 309786,
+      "extracted_char_count": 8718,
+      "router_r001_exit": 0,
+      "router_r001_flags": [],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_exit": 0,
+      "extracted_strict_codes": [],
+      "extracted_strict_scripts": {
+        "KATAKANA": 600,
+        "HAN": 490,
+        "LATIN": 6163,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [],
+      "stage2_lang_risk_present": false,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "6310930caf0d181e2028ada0983d4e7832619fe21bb361ac66ccc123ea437844",
+      "reference_lang_tag": "ko",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 4811252,
+      "extracted_char_count": 42663,
+      "router_r001_exit": 11,
+      "router_r001_flags": [
+        "PDF_HIGH_RISK_TOKEN:/JS",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "PDF_HIGH_RISK_TOKEN:/JS",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+      ],
+      "extracted_strict_scripts": {
+        "LATIN": 664,
+        "HANGUL": 25076
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    },
+    {
+      "sha256": "faae12296832c58958875289554abee5ef472309679eee2d69bae84da77dc549",
+      "reference_lang_tag": "ko",
+      "source_domain": "www.mhlw.go.jp",
+      "size_bytes": 672045,
+      "extracted_char_count": 5676,
+      "router_r001_exit": 0,
+      "router_r001_flags": [],
+      "router_r002_exit": 11,
+      "router_r002_flags": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "extracted_strict_exit": 11,
+      "extracted_strict_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+      ],
+      "extracted_strict_scripts": {
+        "KATAKANA": 591,
+        "HAN": 492,
+        "HANGUL": 1045,
+        "LATIN": 2326,
+        "HIRAGANA": 44
+      },
+      "extracted_all14_exit": 0,
+      "extracted_all14_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+      ],
+      "stage2_lang_risk_present": true,
+      "stage2_m3_inj_signals": []
+    }
+  ]
+}

@@ -26,6 +26,8 @@ from .common import (
     is_executable_magic,
     walk_ole2_cfb,
 )
+from .language_gate import LanguageQuarantinePolicy
+from .ooxml_channels import apply_ooxml_channel_verdict
 
 WORD_DDE_FIELD_RE = re.compile(r"\b(?:DDEAUTO|DDE)\b", re.IGNORECASE)
 WORD_EXT_FIELD_RE = re.compile(r"\b(?:INCLUDEPICTURE|INCLUDETEXT|IMPORT|LINK)\b", re.IGNORECASE)
@@ -36,6 +38,7 @@ def analyze_office_ooxml(
     data: bytes,
     family: str,
     zstat: Optional[Dict[str, Any]] = None,
+    language_policy: Optional[LanguageQuarantinePolicy] = None,
 ) -> GateVerdict:
     v = GateVerdict(gate="office_gate", magic_type="ZIP_CONTAINER", format_family=family)
     if zstat is None:
@@ -203,5 +206,8 @@ def analyze_office_ooxml(
         v.add_flag("FLAG_DEAD_LOCAL_PATH_CDR_STRIP")
     if ole_embed_count > 0 and not live_auto_fetch:
         v.add_flag("FLAG_OLE_EMBEDDING_CDR_STRIP_CANDIDATE")
+
+    # R002 P0-P3: OOXML visible/hidden channel M3, Bidi/Zawgyi, language_policy & WCAG contrast
+    apply_ooxml_channel_verdict(v, data, family, language_policy=language_policy)
 
     return v

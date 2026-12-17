@@ -1,0 +1,35 @@
+# BanDog R002 1,000+ Real DXF Corpus Manifest Summary (YAML)
+schema_id: "yr.bandog.r002_dxf_1000plus_manifest.v1"
+started_at_jst: "2026-12-09T23:29:37+09:00"
+completed_at_jst: "2026-12-09T23:31:09+09:00"
+archive_location_note: "<EXTERNAL_CORPUS_ARCHIVE>\corpus_r002_dxf_1000plus (Outside Git)"
+total_files: 1257
+total_bytes: 105189461
+manifest_jsonl_sha256: "5ab8cd739a5f0ce8f5a07ffec38d6cd845993385f2d39c5cb65b1d340e41e31d"
+per_track_counts:
+  track_1_jp_public_civil_and_standards: 110
+  track_2_global_and_jp_manufacturer_cad_parts: 941
+  track_3_gis_survey_and_open_data_portals: 17
+  track_4_bim_3d_and_multilingual_oss_cad: 189
+per_acadver_counts:
+  AC1003: 1
+  AC1006: 1
+  AC1009: 14
+  AC1012: 2
+  AC1014: 4
+  AC1015: 202
+  AC1018: 17
+  AC1021: 429
+  AC1024: 367
+  AC1027: 110
+  AC1032: 42
+  BINARY: 8
+  UNKNOWN: 60
+per_encoding_counts:
+  ASCII: 1215
+  BINARY: 8
+  CP932_OR_LEGACY: 12
+  UTF-8: 22
+per_kind_counts:
+  ASCII_DXF: 1249
+  BINARY_DXF: 8

@@ -23,6 +23,7 @@ v0.3.2 Hardening:
 from __future__ import annotations
 
 import base64
+from dataclasses import replace as _dc_replace
 import math
 import re
 import zlib
@@ -34,6 +35,8 @@ from .common import (
     detect_m3_injection_bytes_blind,
     detect_m3_injection_normalized_blind,
 )
+from .language_gate import LanguageQuarantinePolicy, analyze_text_language_evidence
+from .ooxml_channels import is_low_contrast_on_light_bg
 
 MAX_FLATE_STREAM_OUT = 4 * 1024 * 1024
 MAX_FLATE_TOTAL_OUT = 32 * 1024 * 1024
@@ -78,6 +81,11 @@ _FORM_V_LIT_RE = re.compile(rb"/V\s*\(([^)]{1,2000})\)")
 _FORM_V_HEX_RE = re.compile(rb"/V\s*<([0-9A-Fa-f\s]{2,4000})>")
 _IMAGE_XOBJ_RE = re.compile(rb"/Subtype\s*/Image\b")
 _XMP_RE = re.compile(rb"<x:xmpmeta.*?</x:xmpmeta>", re.DOTALL | re.IGNORECASE)
+_INFO_LIT_RE = re.compile(rb"/(?:Title|Author|Subject|Keywords|Creator|Producer)\s*\(([^)]{1,2000})\)")
+_INFO_HEX_RE = re.compile(rb"/(?:Title|Author|Subject|Keywords|Creator|Producer)\s*<([0-9A-Fa-f\s]{2,4000})>")
+_URI_LIT_RE = re.compile(rb"/URI\s*\(([^)]{1,1024})\)")
+_URI_HEX_RE = re.compile(rb"/URI\s*<([0-9A-Fa-f\s]{2,2048})>")
+_DANGEROUS_URI_SCHEME_RE = re.compile(r"^\s*(?:javascript|vbscript|file|data|ms-msdt|search-ms):|^\s*\\\\", re.IGNORECASE)
 
 _BIDI_CHARS = frozenset("\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069")
 _ZW_CHARS = frozenset("\u200b\u200c\u200d\ufeff\u2060")
@@ -207,21 +215,32 @@ def _decode_pdf_stream(raw: bytes, filters: List[str]) -> Tuple[Optional[bytes],
     return None, False, None
 
 
-def _decode_pdf_bytes_to_str(raw: bytes) -> str:
+def _decode_pdf_bytes_checked(raw: bytes) -> Tuple[str, bool]:
+    """
+    Decode PDF string bytes and report whether the bytes represent verified Unicode text
+    (UTF-16BE/LE BOM or valid control-free UTF-8) vs unresolved raw CID/latin-1 glyph bytes.
+    """
     if not raw:
-        return ""
+        return "", False
     if raw.startswith(b"\xfe\xff"):
-        return raw[2:].decode("utf-16-be", errors="ignore")
+        return raw[2:].decode("utf-16-be", errors="ignore"), True
     if raw.startswith(b"\xff\xfe"):
-        return raw[2:].decode("utf-16-le", errors="ignore")
+        return raw[2:].decode("utf-16-le", errors="ignore"), True
+    # Reject raw CID glyph-ID byte sequences containing NUL or C0/C1 control bytes
+    has_ctl = any((b < 0x20 and b not in (0x09, 0x0A, 0x0D)) or (0x7F <= b <= 0x9F) for b in raw)
     try:
-        return raw.decode("utf-8")
+        dec = raw.decode("utf-8", errors="strict")
+        return dec, (not has_ctl)
     except UnicodeDecodeError:
-        return raw.decode("latin-1", errors="ignore")
+        return raw.decode("latin-1", errors="ignore"), False
 
 
-def _decode_pdf_literal(raw: bytes) -> str:
-    """Decode PDF literal string contents (inside parentheses) handling escapes, octal, line-cont."""
+def _decode_pdf_bytes_to_str(raw: bytes) -> str:
+    return _decode_pdf_bytes_checked(raw)[0]
+
+
+def _decode_pdf_literal_checked(raw: bytes) -> Tuple[str, bool]:
+    """Decode PDF literal string contents and return (text, is_verified_unicode)."""
     out = bytearray()
     i = 0
     n = len(raw)
@@ -257,20 +276,29 @@ def _decode_pdf_literal(raw: bytes) -> str:
             continue
         out.append(b)
         i += 1
-    return _decode_pdf_bytes_to_str(bytes(out))
+    return _decode_pdf_bytes_checked(bytes(out))
 
 
-def _decode_pdf_hex(hex_raw: bytes) -> str:
+def _decode_pdf_literal(raw: bytes) -> str:
+    """Decode PDF literal string contents (inside parentheses) handling escapes, octal, line-cont."""
+    return _decode_pdf_literal_checked(raw)[0]
+
+
+def _decode_pdf_hex_checked(hex_raw: bytes) -> Tuple[str, bool]:
     cleaned = re.sub(rb"\s+", b"", hex_raw)
     if not cleaned:
-        return ""
+        return "", False
     if len(cleaned) % 2 == 1:
         cleaned += b"0"
     try:
         raw = bytes.fromhex(cleaned.decode("ascii"))
     except Exception:
-        return ""
-    return _decode_pdf_bytes_to_str(raw)
+        return "", False
+    return _decode_pdf_bytes_checked(raw)
+
+
+def _decode_pdf_hex(hex_raw: bytes) -> str:
+    return _decode_pdf_hex_checked(hex_raw)[0]
 
 
 def _scan_unicode_anomalies_blind(text: str) -> Tuple[Set[str], str]:
@@ -413,14 +441,14 @@ def _tokenize_content_stream(buf: bytes) -> List[Tuple[str, Any]]:
             continue
         if in_arr:
             if c == 0x28:
-                arr_parts.append(_decode_pdf_literal(tok[1:-1]))
+                arr_parts.append(_decode_pdf_literal_checked(tok[1:-1]))
             elif c == 0x3C:
-                arr_parts.append(_decode_pdf_hex(tok[1:-1]))
+                arr_parts.append(_decode_pdf_hex_checked(tok[1:-1]))
             continue
         if c == 0x28:  # (literal)
-            tokens.append(("STR", _decode_pdf_literal(tok[1:-1])))
+            tokens.append(("STR", _decode_pdf_literal_checked(tok[1:-1])))
         elif c == 0x3C:  # <hex>
-            tokens.append(("STR", _decode_pdf_hex(tok[1:-1])))
+            tokens.append(("STR", _decode_pdf_hex_checked(tok[1:-1])))
         elif c == 0x2F:  # /Name
             tokens.append(("NAME", tok[1:].decode("latin-1", errors="ignore")))
         elif (0x30 <= c <= 0x39) or c in (0x2D, 0x2B, 0x2E):
@@ -431,6 +459,28 @@ def _tokenize_content_stream(buf: bytes) -> List[Tuple[str, Any]]:
         else:
             tokens.append(("OP", tok.decode("latin-1", errors="ignore")))
     return tokens
+
+
+def _pdf_color_to_rgb(color: Optional[Tuple[Any, ...]]) -> Optional[Tuple[int, int, int]]:
+    if color is None:
+        return None
+    kind = color[0]
+    if kind == "g":
+        v = max(0, min(255, int(round(float(color[1]) * 255))))
+        return (v, v, v)
+    if kind == "rg":
+        return (
+            max(0, min(255, int(round(float(color[1]) * 255)))),
+            max(0, min(255, int(round(float(color[2]) * 255)))),
+            max(0, min(255, int(round(float(color[3]) * 255)))),
+        )
+    if kind == "k":
+        c, m, y, k = [max(0.0, min(1.0, float(x))) for x in color[1:5]]
+        r = int(round(255 * (1.0 - c) * (1.0 - k)))
+        g = int(round(255 * (1.0 - m) * (1.0 - k)))
+        b = int(round(255 * (1.0 - y) * (1.0 - k)))
+        return (r, g, b)
+    return None
 
 
 def _is_white_color(color: Optional[Tuple[Any, ...]]) -> bool:
@@ -512,6 +562,7 @@ def _analyze_content_stream(
     result: Dict[str, Any] = {
         "flags": set(),
         "text_chunks": [],
+        "unicode_chunks": [],
         "hidden_ocg_text": [],
         "tr3_text": [],
         "has_tr3": False,
@@ -662,12 +713,18 @@ def _analyze_content_stream(
                 tr_mode = int(ns[0])
         elif op in ("Tj", "TJ", "'", '"'):
             txt = ""
+            uni_txt = ""
             if operands:
                 last_k, last_v = operands[-1]
                 if last_k == "STR":
-                    txt = last_v
+                    txt, is_uni = last_v
+                    if is_uni:
+                        uni_txt = txt
                 elif last_k == "ARR":
-                    txt = "".join(last_v)
+                    txt = "".join(p[0] for p in last_v)
+                    uni_txt = "".join(p[0] for p in last_v if p[1])
+            if uni_txt:
+                result["unicode_chunks"].append(uni_txt)
             if txt:
                 result["text_chunks"].append(txt)
                 clean_len = sum(1 for ch in txt if not ch.isspace())
@@ -710,11 +767,15 @@ def _analyze_content_stream(
                     # White-on-white or same-color-inside-filled-rect text
                     if meaningful_len >= 12:
                         fc = gs["fill_color"]
-                        # Check if text lies inside a recent >=20x8pt filled rectangle of identical color
+                        # Check if text lies inside a recent >=20x8pt filled rectangle of identical/low-contrast color
                         matched_same_rect = False
+                        fg_rgb = _pdf_color_to_rgb(fc)
                         for rcol, (rx0, ry0, rx1, ry1) in reversed(filled_rects):
                             if (rx0 - 10.0) <= ux <= (rx1 + 10.0) and (ry0 - 10.0) <= uy <= (ry1 + 10.0):
+                                bg_rgb = _pdf_color_to_rgb(rcol)
                                 if _colors_close(fc, rcol) and not _is_black_color(fc):
+                                    matched_same_rect = True
+                                elif fg_rgb is not None and bg_rgb is not None and is_low_contrast_on_light_bg(fg_rgb, bg_rgb):
                                     matched_same_rect = True
                                 break
                         if matched_same_rect:
@@ -734,7 +795,7 @@ def _analyze_content_stream(
     return result
 
 
-def analyze_pdf(data: bytes) -> GateVerdict:
+def analyze_pdf(data: bytes, *, language_policy: Optional[LanguageQuarantinePolicy] = None) -> GateVerdict:
     v = GateVerdict(gate="pdf_gate", magic_type="PDF", format_family="PDF")
     raw_counts = _count_tokens(data)
     m3_hits: Set[str] = set(detect_m3_injection_bytes_blind(data))
@@ -757,21 +818,42 @@ def analyze_pdf(data: bytes) -> GateVerdict:
 
     for am in _ANNOT_OBJ_RE.finditer(data):
         obj_bytes = am.group(0)
-        if b"/Subtype" in obj_bytes and b"/F " in obj_bytes:
-            fm = _ANNOT_F_RE.search(obj_bytes)
-            if fm:
-                fval = int(fm.group(1))
-                if (fval & 2) or (fval & 32):
-                    cm_l = _CONTENTS_LIT_RE.search(obj_bytes)
-                    cm_h = _CONTENTS_HEX_RE.search(obj_bytes)
-                    c_txt = ""
-                    if cm_l:
-                        c_txt = _decode_pdf_literal(cm_l.group(1))
-                    elif cm_h:
-                        c_txt = _decode_pdf_hex(cm_h.group(1))
-                    if sum(1 for ch in c_txt if not ch.isspace()) >= 8:
+        if b"/Subtype" in obj_bytes and b"/Contents" in obj_bytes:
+            cm_l = _CONTENTS_LIT_RE.search(obj_bytes)
+            cm_h = _CONTENTS_HEX_RE.search(obj_bytes)
+            c_txt = ""
+            if cm_l:
+                c_txt = _decode_pdf_literal(cm_l.group(1))
+            elif cm_h:
+                c_txt = _decode_pdf_hex(cm_h.group(1))
+            if c_txt:
+                m3_hits.update(detect_m3_injection_normalized_blind(c_txt))
+                uflags, tag_ascii = _scan_unicode_anomalies_blind(c_txt)
+                hardening_flags.update(uflags)
+                if tag_ascii:
+                    m3_hits.update(detect_m3_injection_normalized_blind(tag_ascii))
+            if b"/F " in obj_bytes:
+                fm = _ANNOT_F_RE.search(obj_bytes)
+                if fm:
+                    fval = int(fm.group(1))
+                    if ((fval & 2) or (fval & 32)) and sum(1 for ch in c_txt if not ch.isspace()) >= 8:
                         hardening_flags.add("PDF_HIDDEN_ANNOT_TEXT")
-                        m3_hits.update(detect_m3_injection_normalized_blind(c_txt))
+
+    # pdf_4: Scan /Info metadata dictionary (/Title, /Author, /Subject, /Keywords, etc.) for M3 + Bidi/Tags
+    for im in _INFO_LIT_RE.finditer(data):
+        it = _decode_pdf_literal(im.group(1))
+        m3_hits.update(detect_m3_injection_normalized_blind(it))
+        uflags, tag_ascii = _scan_unicode_anomalies_blind(it)
+        hardening_flags.update(uflags)
+        if tag_ascii:
+            m3_hits.update(detect_m3_injection_normalized_blind(tag_ascii))
+    for im in _INFO_HEX_RE.finditer(data):
+        it = _decode_pdf_hex(im.group(1))
+        m3_hits.update(detect_m3_injection_normalized_blind(it))
+        uflags, tag_ascii = _scan_unicode_anomalies_blind(it)
+        hardening_flags.update(uflags)
+        if tag_ascii:
+            m3_hits.update(detect_m3_injection_normalized_blind(tag_ascii))
 
     for vm in _FORM_V_LIT_RE.finditer(data):
         vt = _decode_pdf_literal(vm.group(1))
@@ -785,8 +867,10 @@ def analyze_pdf(data: bytes) -> GateVerdict:
     content_parsed_bytes = 0
     flate_counts: Dict[str, int] = {}
     flate_cap_hit = False
+    objstm_benign_uri_count = 0
 
     all_extracted_chunks: List[str] = []
+    all_unicode_chunks: List[str] = []
     all_hidden_ocg_chunks: List[str] = []
 
     for m in _PDF_STREAM_RE.finditer(data):
@@ -808,6 +892,7 @@ def analyze_pdf(data: bytes) -> GateVerdict:
         if not filters and not obj_matches and m.start() > 4096:
             v.escalate(12, "PDF_OVERSIZED_OR_UNANCHORED_STREAM_HEADER")
         is_form_xobj = (b"/Subtype /Form" in hdr_win) or (b"/Subtype/Form" in hdr_win)
+        is_objstm = (b"/Type /ObjStm" in hdr_win) or (b"/Type/ObjStm" in hdr_win)
         dec, was_encoded, stream_err_flag = _decode_pdf_stream(chunk, filters)
         if stream_err_flag is not None:
             v.escalate(12, stream_err_flag)
@@ -836,7 +921,26 @@ def analyze_pdf(data: bytes) -> GateVerdict:
         if was_encoded:
             sc = _count_tokens(dec)
             for tok, cnt in sc.items():
-                flate_counts[tok] = flate_counts.get(tok, 0) + cnt
+                # pdf_2: Separate standard PDF 1.5+ /ObjStm Link /URI annotations (http/https/mailto)
+                # from non-ObjStm hidden stream /URI and dangerous schemes.
+                if tok == "/URI" and is_objstm:
+                    dec_norm = _normalize_pdf_name_escapes(dec)
+                    has_dangerous_uri = False
+                    for um in _URI_LIT_RE.finditer(dec_norm):
+                        if _DANGEROUS_URI_SCHEME_RE.search(_decode_pdf_literal(um.group(1))):
+                            has_dangerous_uri = True
+                    for um in _URI_HEX_RE.finditer(dec_norm):
+                        if _DANGEROUS_URI_SCHEME_RE.search(_decode_pdf_hex(um.group(1))):
+                            has_dangerous_uri = True
+                    if has_dangerous_uri:
+                        v.escalate(11, "PDF_OBJSTM_DANGEROUS_URI")
+                        flate_counts[tok] = flate_counts.get(tok, 0) + cnt
+                    elif (b"/Subtype" in dec_norm and b"/Link" in dec_norm) or (b"/S" in dec_norm and b"/URI" in dec_norm):
+                        objstm_benign_uri_count += cnt
+                    else:
+                        flate_counts[tok] = flate_counts.get(tok, 0) + cnt
+                else:
+                    flate_counts[tok] = flate_counts.get(tok, 0) + cnt
         m3_hits.update(detect_m3_injection_bytes_blind(dec))
 
         # Stateful content-stream inspection & PDF string normalization
@@ -856,7 +960,39 @@ def analyze_pdf(data: bytes) -> GateVerdict:
             )
             hardening_flags.update(cs_res["flags"])
             all_extracted_chunks.extend(cs_res["text_chunks"])
+            all_unicode_chunks.extend(cs_res["unicode_chunks"])
             all_hidden_ocg_chunks.extend(cs_res["hidden_ocg_text"])
+
+    # pdf_1 & pdf_3: Run v0.4 3-axis language/script/encoding inspection ONLY on verified Unicode chunks
+    # (never raw unresolved CID glyph-ID bytes), with Myanmar PDF visual-order tolerance enabled.
+    if language_policy is not None and all_unicode_chunks:
+        joined_uni = " ".join(all_unicode_chunks)
+        pdf_lang_pol = _dc_replace(language_policy, tolerate_myanmar_pdf_visual_order=True)
+        lang_verdict = analyze_text_language_evidence(joined_uni, policy=pdf_lang_pol)
+        v.counts["language_evidence"] = lang_verdict.counts
+        disallowed_sc = lang_verdict.counts.get("script_axis", {}).get("disallowed_scripts", [])
+        sc_counts = lang_verdict.counts.get("script_axis", {}).get("script_counts", {})
+        has_real_enc_risk = any(
+            fl in ("ENC_ZAWGYI_SUSPECTED", "ENC_BIDI_OR_TAG_CONTROL", "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE")
+            for fl in lang_verdict.flags
+        )
+        # CMap/encoding corruption soup guard (e.g. legacy PDF yielding >=5 tiny scattered scripts)
+        is_cmap_soup = (
+            len(disallowed_sc) >= 5
+            and not has_real_enc_risk
+            and (sum(sc_counts.get(s, 0) for s in disallowed_sc) / max(1, len(disallowed_sc))) < 6.0
+        )
+        if is_cmap_soup:
+            v.add_flag("PDF_CMAP_EXTRACTION_ANOMALY_INFO")
+        elif lang_verdict.exit_code != 0:
+            for fl in lang_verdict.flags:
+                if fl.endswith("_INFO") or fl in ("UNKNOWN_LANGUAGE_VARIETY", "MULTIPLE_CLASSIFICATIONS_SUPPORTED"):
+                    v.add_flag(fl)
+                else:
+                    v.escalate(lang_verdict.exit_code, fl)
+        else:
+            for fl in lang_verdict.flags:
+                v.add_flag(fl)
 
     # Run normalized M3 + Unicode anomaly detection on combined extracted text
     # (Both space-joined and direct-joined to catch cross-stream split words like ADV_07)
@@ -932,5 +1068,7 @@ def analyze_pdf(data: bytes) -> GateVerdict:
         v.add_flag("PDF_SURFACE_AA_INFO")
     if raw_counts.get("/URI", 0) > 0:
         v.add_flag("PDF_SURFACE_URI_INFO")
+    if objstm_benign_uri_count > 0:
+        v.add_flag("PDF_OBJSTM_LINK_URI_INFO")
 
     return v

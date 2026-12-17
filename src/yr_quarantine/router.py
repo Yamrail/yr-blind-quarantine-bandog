@@ -29,6 +29,7 @@ from .common import (
 )
 from .dxf_gate import analyze_dxf
 from .excel_gate import analyze_excel_ole2, analyze_excel_ooxml
+from .language_gate import LanguageQuarantinePolicy, analyze_text_language_evidence
 from .office_gate import analyze_office_ooxml
 from .pdf_gate import analyze_pdf
 
@@ -51,6 +52,7 @@ def _analyze_archive_zip(
     depth: int,
     zstat: Optional[Dict[str, Any]] = None,
     cumulative_budget: Optional[List[int]] = None,
+    language_policy: Optional[LanguageQuarantinePolicy] = None,
 ) -> GateVerdict:
     v = GateVerdict(gate="archive_zip_router", magic_type="ZIP_CONTAINER", format_family="ARCHIVE_ZIP")
     if depth >= MAX_NESTING_DEPTH:
@@ -118,13 +120,35 @@ def _analyze_archive_zip(
                 )
                 continue
             if aux_cls in ("BENIGN_IMAGE_PNG", "BENIGN_IMAGE_JPEG", "BENIGN_PLAIN_TEXT"):
+                if aux_cls == "BENIGN_PLAIN_TEXT" and language_policy is not None:
+                    try:
+                        txt_dec = member_bytes.decode("utf-8", errors="strict")
+                    except UnicodeDecodeError:
+                        txt_dec = member_bytes.decode("cp932", errors="replace")
+                    lv = analyze_text_language_evidence(txt_dec, raw_bytes=member_bytes, policy=language_policy)
+                    if lv.exit_code != 0:
+                        v.exit_code = monotonic_merge_exit(v.exit_code, lv.exit_code)
+                        v.exit_name = EXIT_NAMES[v.exit_code]
+                        for fl in lv.flags:
+                            v.add_flag(f"INNER:{fl}")
+                        child_results.append(
+                            {"format_family": aux_cls, "exit_code": lv.exit_code, "flags": list(lv.flags)}
+                        )
+                        continue
+                    for fl in lv.flags:
+                        v.add_flag(f"INNER:{fl}")
                 v.add_flag("FLAG_ZIP_BENIGN_AUX_FILE")
                 child_results.append(
                     {"format_family": aux_cls, "exit_code": 0, "flags": ["FLAG_ZIP_BENIGN_AUX_FILE"]}
                 )
                 continue
 
-            child = route_bytes(member_bytes, depth=depth + 1, _cumulative_budget=cumulative_budget)
+            child = route_bytes(
+                member_bytes,
+                depth=depth + 1,
+                _cumulative_budget=cumulative_budget,
+                language_policy=language_policy,
+            )
             child_results.append(
                 {
                     "format_family": child["format_family"],
@@ -148,6 +172,7 @@ def route_bytes(
     declared_extension: Optional[str] = None,
     depth: int = 0,
     _cumulative_budget: Optional[List[int]] = None,
+    language_policy: Optional[LanguageQuarantinePolicy] = None,
 ) -> Dict[str, Any]:
     """
     Route raw bytes through the appropriate Draft v0.3 deterministic gate.
@@ -171,9 +196,9 @@ def route_bytes(
             v = GateVerdict(gate="router", magic_type=magic, format_family=magic)
             v.escalate(12, f"UNSUPPORTED_OR_REJECTED_MAGIC:{magic}")
     elif magic == "PDF":
-        v = analyze_pdf(data)
+        v = analyze_pdf(data, language_policy=language_policy)
     elif magic == "DXF_ASCII":
-        v = analyze_dxf(data)
+        v = analyze_dxf(data, language_policy=language_policy)
     elif magic == "OLE2_CFB":
         cfb = walk_ole2_cfb(data)
         if "EXCEL_WORKBOOK_STREAM" in cfb["stream_classes"] or not cfb["stream_classes"]:
@@ -202,14 +227,20 @@ def route_bytes(
         else:
             ooxml_family = _detect_ooxml_family(zstat["member_names"])
             if ooxml_family == "OOXML_EXCEL":
-                v = analyze_excel_ooxml(data, zstat=zstat)
+                v = analyze_excel_ooxml(data, zstat=zstat, language_policy=language_policy)
             elif ooxml_family in ("OOXML_WORD", "OOXML_POWERPOINT"):
-                v = analyze_office_ooxml(data, ooxml_family, zstat=zstat)
+                v = analyze_office_ooxml(data, ooxml_family, zstat=zstat, language_policy=language_policy)
             elif ooxml_family == "OOXML_OTHER":
                 v = GateVerdict(gate="router", magic_type=magic, format_family="OOXML_OTHER")
                 v.escalate(12, "UNSUPPORTED_OOXML_FAMILY")
             else:
-                v = _analyze_archive_zip(data, depth=depth, zstat=zstat, cumulative_budget=_cumulative_budget)
+                v = _analyze_archive_zip(
+                    data,
+                    depth=depth,
+                    zstat=zstat,
+                    cumulative_budget=_cumulative_budget,
+                    language_policy=language_policy,
+                )
     else:
         v = GateVerdict(gate="router", magic_type=magic, format_family="UNKNOWN")
         v.escalate(12, "UNHANDLED_MAGIC")
@@ -239,6 +270,10 @@ def route_bytes(
     return out
 
 
-def route_file(path: Path) -> Dict[str, Any]:
+def route_file(
+    path: Path,
+    *,
+    language_policy: Optional[LanguageQuarantinePolicy] = None,
+) -> Dict[str, Any]:
     ext = path.suffix if not path.suffix.startswith(".bin_") else None
-    return route_bytes(path.read_bytes(), declared_extension=ext)
+    return route_bytes(path.read_bytes(), declared_extension=ext, language_policy=language_policy)

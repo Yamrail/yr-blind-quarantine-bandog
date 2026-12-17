@@ -179,7 +179,7 @@ The numeric thresholds I checked all match: 4 MiB / 32 MiB / 512 KiB / 4 MiB / 2
 
 **Axis 6: hygiene, privacy, licensing**
 - **Privacy:** no OS username or local user path appears in any paper, source file, artifact or the three PDFs, apart from one benign fixture string `C:/Users/author/Desktop` in a test. Git author metadata uses a GitHub noreply address.
-- **Corpus:** `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) is stated consistently in JA, EN, the alignment document, the analytics bundle and one artifact summary. `.gitignore` excludes the corpus, weights and receipts.
+- **Corpus:** `<EXTERNAL_CORPUS_ARCHIVE>` (Outside Git) is stated consistently in JA, EN, the alignment document, the analytics bundle and one artifact summary. `.gitignore` excludes the corpus, weights and receipts.
 - **License:** `AGPL-3.0-only` is consistent across `LICENSE`, README and both papers, apart from the missing per-file headers (F-14).
 - **Open item:** the paper does not mention the reuse terms of the government source documents. This is a nit.
 

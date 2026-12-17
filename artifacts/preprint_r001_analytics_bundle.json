@@ -3,7 +3,7 @@
   "date": "2026-12-09",
   "base_commit_sha": "220122769d549c835c1a22d141337514f9653103",
   "corpus_provenance": {
-    "archive_location": "G:\\マイドライブ\\BanDog_Corpus_Archive (Outside Git)",
+    "archive_location": "<EXTERNAL_CORPUS_ARCHIVE> (Outside Git)",
     "archive_manifest_sha256": "581135b520e7d855b92a70a01d26afae65153dc42d0d5e94f1fcf4d54f055c7a",
     "gov_manifest_sha256": "45c3339a0ee3f5d233b629be85964700d157564ac2e8374da3caacbd26020ad6",
     "archive_total_files": 173,

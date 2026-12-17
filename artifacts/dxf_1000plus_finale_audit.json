@@ -1,0 +1,572 @@
+{
+  "schema_id": "yr.bandog.r002_dxf_1000plus_finale_audit.v1",
+  "evaluated_at_jst": "2026-12-09T23:36:04+09:00",
+  "total_dxf_files": 1257,
+  "crashes": 0,
+  "exits_default": {
+    "0": 1249,
+    "12": 8
+  },
+  "exits_strict_en_ja": {
+    "0": 1239,
+    "12": 8,
+    "11": 10
+  },
+  "exits_mhlw_14": {
+    "0": 1248,
+    "12": 8,
+    "11": 1
+  },
+  "channel_prevalence": {
+    "dxf_comment_999": 556,
+    "dxf_xdata_strings": 505,
+    "dxf_unused_block_text": 47,
+    "dxf_hidden_or_frozen_layers": 33,
+    "dxf_hidden_layer_text": 4,
+    "dxf_tiny_text_height": 1
+  },
+  "top_mhlw14_flags": {
+    "DXF_HIDDEN_CHANNEL_PRESENT_INFO": 993,
+    "DXF_LEGACY_AC1009_CP932_PROFILE": 14,
+    "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY": 8,
+    "EXTENSION_MAGIC_MISMATCH": 8,
+    "LANG_LATIN_NON_EN_JA_SUSPECTED": 7,
+    "MULTIPLE_CLASSIFICATIONS_SUPPORTED": 7,
+    "UNKNOWN_LANGUAGE_VARIETY": 7,
+    "FLAG_DEAD_LOCAL_PATH_CDR_STRIP": 4,
+    "DXF_LANGUAGE_POLICY_ESCALATED": 1,
+    "SCRIPT_BLOCK_DISALLOWED:GREEK": 1,
+    "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE": 1
+  },
+  "non_zero_count_any_mode": 18,
+  "non_zero_cases": [
+    {
+      "sha256_prefix": "b07027ee1c77706b",
+      "track": "track_1_jp_public_civil_and_standards",
+      "dxf_kind": "BINARY_DXF",
+      "acadver": "BINARY",
+      "encoding": "BINARY",
+      "size_bytes": 484,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags_default": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_strict": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_mhlw14": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "language_evidence_mhlw14": {}
+    },
+    {
+      "sha256_prefix": "e32574bd85fda88e",
+      "track": "track_1_jp_public_civil_and_standards",
+      "dxf_kind": "BINARY_DXF",
+      "acadver": "BINARY",
+      "encoding": "BINARY",
+      "size_bytes": 241,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags_default": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_strict": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_mhlw14": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "language_evidence_mhlw14": {}
+    },
+    {
+      "sha256_prefix": "240298cb6760971e",
+      "track": "track_1_jp_public_civil_and_standards",
+      "dxf_kind": "BINARY_DXF",
+      "acadver": "BINARY",
+      "encoding": "BINARY",
+      "size_bytes": 477,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags_default": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_strict": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_mhlw14": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "language_evidence_mhlw14": {}
+    },
+    {
+      "sha256_prefix": "486501688eae1ba6",
+      "track": "track_1_jp_public_civil_and_standards",
+      "dxf_kind": "BINARY_DXF",
+      "acadver": "BINARY",
+      "encoding": "BINARY",
+      "size_bytes": 228,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags_default": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_strict": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_mhlw14": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "language_evidence_mhlw14": {}
+    },
+    {
+      "sha256_prefix": "b476d3e53fe24c1d",
+      "track": "track_4_bim_3d_and_multilingual_oss_cad",
+      "dxf_kind": "ASCII_DXF",
+      "acadver": "AC1009",
+      "encoding": "CP932_OR_LEGACY",
+      "size_bytes": 6766,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 11
+      },
+      "flags_default": [
+        "DXF_LEGACY_AC1009_CP932_PROFILE"
+      ],
+      "flags_strict": [
+        "DXF_LANGUAGE_POLICY_ESCALATED",
+        "DXF_LEGACY_AC1009_CP932_PROFILE",
+        "SCRIPT_BLOCK_DISALLOWED:GREEK",
+        "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE"
+      ],
+      "flags_mhlw14": [
+        "DXF_LANGUAGE_POLICY_ESCALATED",
+        "DXF_LEGACY_AC1009_CP932_PROFILE",
+        "SCRIPT_BLOCK_DISALLOWED:GREEK",
+        "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE"
+      ],
+      "language_evidence_mhlw14": {
+        "script_counts": {
+          "LATIN": 3,
+          "KATAKANA": 3,
+          "GREEK": 3
+        },
+        "disallowed_scripts": [
+          "GREEK"
+        ],
+        "flags": [
+          "SCRIPT_BLOCK_DISALLOWED:GREEK",
+          "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE"
+        ]
+      }
+    },
+    {
+      "sha256_prefix": "1e7a904d67bc7036",
+      "track": "track_4_bim_3d_and_multilingual_oss_cad",
+      "dxf_kind": "BINARY_DXF",
+      "acadver": "BINARY",
+      "encoding": "BINARY",
+      "size_bytes": 3761,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags_default": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_strict": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_mhlw14": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "language_evidence_mhlw14": {}
+    },
+    {
+      "sha256_prefix": "c65782683815ff0f",
+      "track": "track_4_bim_3d_and_multilingual_oss_cad",
+      "dxf_kind": "BINARY_DXF",
+      "acadver": "BINARY",
+      "encoding": "BINARY",
+      "size_bytes": 20914,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags_default": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_strict": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_mhlw14": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "language_evidence_mhlw14": {}
+    },
+    {
+      "sha256_prefix": "177a97e5dc86ca10",
+      "track": "track_4_bim_3d_and_multilingual_oss_cad",
+      "dxf_kind": "BINARY_DXF",
+      "acadver": "BINARY",
+      "encoding": "BINARY",
+      "size_bytes": 21137,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags_default": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_strict": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_mhlw14": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "language_evidence_mhlw14": {}
+    },
+    {
+      "sha256_prefix": "bdbe44e042bc6f56",
+      "track": "track_4_bim_3d_and_multilingual_oss_cad",
+      "dxf_kind": "BINARY_DXF",
+      "acadver": "BINARY",
+      "encoding": "BINARY",
+      "size_bytes": 11564,
+      "exits": {
+        "default": 12,
+        "strict_en_ja": 12,
+        "mhlw_14": 12
+      },
+      "flags_default": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_strict": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "flags_mhlw14": [
+        "EXTENSION_MAGIC_MISMATCH",
+        "UNSUPPORTED_OR_REJECTED_MAGIC:DXF_BINARY"
+      ],
+      "language_evidence_mhlw14": {}
+    },
+    {
+      "sha256_prefix": "cd79457262c3374e",
+      "track": "track_2_global_and_jp_manufacturer_cad_parts",
+      "dxf_kind": "ASCII_DXF",
+      "acadver": "AC1015",
+      "encoding": "ASCII",
+      "size_bytes": 35673,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags_default": [],
+      "flags_strict": [
+        "DXF_LANGUAGE_POLICY_ESCALATED",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "flags_mhlw14": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "language_evidence_mhlw14": {
+        "script_counts": {
+          "LATIN": 354
+        },
+        "disallowed_scripts": [],
+        "flags": []
+      }
+    },
+    {
+      "sha256_prefix": "48ed82cb03a084f3",
+      "track": "track_2_global_and_jp_manufacturer_cad_parts",
+      "dxf_kind": "ASCII_DXF",
+      "acadver": "AC1015",
+      "encoding": "ASCII",
+      "size_bytes": 34616,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags_default": [],
+      "flags_strict": [
+        "DXF_LANGUAGE_POLICY_ESCALATED",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "flags_mhlw14": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "language_evidence_mhlw14": {
+        "script_counts": {
+          "LATIN": 353
+        },
+        "disallowed_scripts": [],
+        "flags": []
+      }
+    },
+    {
+      "sha256_prefix": "af5a686880a4f2a3",
+      "track": "track_2_global_and_jp_manufacturer_cad_parts",
+      "dxf_kind": "ASCII_DXF",
+      "acadver": "AC1015",
+      "encoding": "ASCII",
+      "size_bytes": 37994,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags_default": [],
+      "flags_strict": [
+        "DXF_LANGUAGE_POLICY_ESCALATED",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "flags_mhlw14": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "language_evidence_mhlw14": {
+        "script_counts": {
+          "LATIN": 399
+        },
+        "disallowed_scripts": [],
+        "flags": []
+      }
+    },
+    {
+      "sha256_prefix": "2a2f2debc4b715a7",
+      "track": "track_2_global_and_jp_manufacturer_cad_parts",
+      "dxf_kind": "ASCII_DXF",
+      "acadver": "AC1015",
+      "encoding": "ASCII",
+      "size_bytes": 35435,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags_default": [],
+      "flags_strict": [
+        "DXF_LANGUAGE_POLICY_ESCALATED",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "flags_mhlw14": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "language_evidence_mhlw14": {
+        "script_counts": {
+          "LATIN": 353
+        },
+        "disallowed_scripts": [],
+        "flags": []
+      }
+    },
+    {
+      "sha256_prefix": "b47116f99f036526",
+      "track": "track_2_global_and_jp_manufacturer_cad_parts",
+      "dxf_kind": "ASCII_DXF",
+      "acadver": "AC1015",
+      "encoding": "ASCII",
+      "size_bytes": 35391,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags_default": [],
+      "flags_strict": [
+        "DXF_LANGUAGE_POLICY_ESCALATED",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "flags_mhlw14": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "language_evidence_mhlw14": {
+        "script_counts": {
+          "LATIN": 353
+        },
+        "disallowed_scripts": [],
+        "flags": []
+      }
+    },
+    {
+      "sha256_prefix": "2ea61331c0f56ae4",
+      "track": "track_2_global_and_jp_manufacturer_cad_parts",
+      "dxf_kind": "ASCII_DXF",
+      "acadver": "AC1015",
+      "encoding": "ASCII",
+      "size_bytes": 35743,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags_default": [],
+      "flags_strict": [
+        "DXF_LANGUAGE_POLICY_ESCALATED",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "flags_mhlw14": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "language_evidence_mhlw14": {
+        "script_counts": {
+          "LATIN": 360
+        },
+        "disallowed_scripts": [],
+        "flags": []
+      }
+    },
+    {
+      "sha256_prefix": "046a7048dd3ab040",
+      "track": "track_2_global_and_jp_manufacturer_cad_parts",
+      "dxf_kind": "ASCII_DXF",
+      "acadver": "AC1015",
+      "encoding": "ASCII",
+      "size_bytes": 41641,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags_default": [],
+      "flags_strict": [
+        "DXF_LANGUAGE_POLICY_ESCALATED",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "flags_mhlw14": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "language_evidence_mhlw14": {
+        "script_counts": {
+          "LATIN": 340
+        },
+        "disallowed_scripts": [],
+        "flags": []
+      }
+    },
+    {
+      "sha256_prefix": "8b58f96d0aac8c80",
+      "track": "track_2_global_and_jp_manufacturer_cad_parts",
+      "dxf_kind": "ASCII_DXF",
+      "acadver": "AC1027",
+      "encoding": "UTF-8",
+      "size_bytes": 102000,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags_default": [],
+      "flags_strict": [
+        "DXF_LANGUAGE_POLICY_ESCALATED",
+        "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+      ],
+      "flags_mhlw14": [],
+      "language_evidence_mhlw14": {
+        "script_counts": {
+          "LATIN": 95,
+          "HANGUL": 3
+        },
+        "disallowed_scripts": [],
+        "flags": []
+      }
+    },
+    {
+      "sha256_prefix": "5b0ea561a06f0763",
+      "track": "track_2_global_and_jp_manufacturer_cad_parts",
+      "dxf_kind": "ASCII_DXF",
+      "acadver": "AC1024",
+      "encoding": "UTF-8",
+      "size_bytes": 148588,
+      "exits": {
+        "default": 0,
+        "strict_en_ja": 11,
+        "mhlw_14": 0
+      },
+      "flags_default": [],
+      "flags_strict": [
+        "DXF_LANGUAGE_POLICY_ESCALATED",
+        "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+      ],
+      "flags_mhlw14": [],
+      "language_evidence_mhlw14": {
+        "script_counts": {
+          "LATIN": 113,
+          "HANGUL": 3
+        },
+        "disallowed_scripts": [],
+        "flags": []
+      }
+    }
+  ]
+}

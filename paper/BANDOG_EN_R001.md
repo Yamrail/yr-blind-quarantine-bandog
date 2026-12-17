@@ -278,7 +278,7 @@ The synthetic adversarial PDFs comprise 16 classes (18 subcases); v0.3.1 detecte
 
 ### 4.2 Empirical Corpus Provenance (173 Archived Files, 58 Real PDFs and 146 Replay Specimens)
 
-Third-party documents used for evaluation are not redistributed and are archived at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git). The full archive comprises 173 files (188,647,877 bytes, 173/173 SHA-256 verified with 0 mismatches, manifest SHA-256 `581135b520e7d855b92a70a01d26afae65153dc42d0d5e94f1fcf4d54f055c7a`): 107 independently harvested government documents (fetched 2026-12-08 across 33 portals, `artifacts/gov_corpus_independent_manifest.json` SHA-256 `45c3339a0ee3f5d233b629be85964700d157564ac2e8374da3caacbd26020ad6`), 37 infrastructure documents and 2 synthetic Power Query workbooks form the 146 replay specimens, while 26 hardening PDFs (plus 1 manifest) combined with 32 government/infrastructure PDFs form the 58 real PDFs [C78].
+Third-party documents used for evaluation are not redistributed and are archived at `<EXTERNAL_CORPUS_ARCHIVE>` (Outside Git). The full archive comprises 173 files (188,647,877 bytes, 173/173 SHA-256 verified with 0 mismatches, manifest SHA-256 `581135b520e7d855b92a70a01d26afae65153dc42d0d5e94f1fcf4d54f055c7a`): 107 independently harvested government documents (fetched 2026-12-08 across 33 portals, `artifacts/gov_corpus_independent_manifest.json` SHA-256 `45c3339a0ee3f5d233b629be85964700d157564ac2e8374da3caacbd26020ad6`), 37 infrastructure documents and 2 synthetic Power Query workbooks form the 146 replay specimens, while 26 hardening PDFs (plus 1 manifest) combined with 32 government/infrastructure PDFs form the 58 real PDFs [C78].
 
 | Corpus Group | Files | Size (bytes) | Public Source Domains / Composition | Evaluation Role |
 | :-- | --: | --: | :-- | :-- |
@@ -331,9 +331,7 @@ The 10 non-clean cases among the 58 real PDFs have no ground truth, and this pap
 
 The evaluation is limited to a single Windows machine. The evaluation corpora are third-party documents and are not redistributed; a third party must collect comparable documents and re-measure [C59]. In addition, the pre-release AI auditor (`claude --model sonnet`) and the implementation assistant (Claude Code) belong to the same vendor model family (Anthropic Claude), carrying correlated-reviewer bias risk. Known structural gaps where fail-open remains possible are opt-in Stage 2 VBA stomping, partial readable VBA module subset evaluation when readable and unreadable modules coexist (Issue #3), and non-MZ script payloads inside OLE `embeddings/*` packages. The v0.3.2 report and v0.3.4 benchmark report (`real_igpu_benchmark_report_v034.json`) record 131 Exit 0 and 1 Exit 12 among the 146 specimens, whereas this re-measurement gives 128 Exit 0 and 4 Exit 12, and the 3 additional cases all carry `PDF_STREAM_TRUNCATED` [C60]. This aligns with the stream-limit fail-closed rule added after the v0.3.4 benchmark and before commit `6aa37b0`, though the cause is not asserted by re-running the older code.
 
-As a language and script coverage limitation, the current Stage 1 and Stage 2 M3 keyword regular expressions cover only 2 languages (English and Japanese), leaving indirect prompt injection written in low-resource languages (such as Burmese, Lao and Khmer; low-resource language bypass) and token inflation from UTF-8 byte fallback unaddressed. Furthermore, non-standard encodings such as Zawgyi for Myanmar reuse the standard Unicode Myanmar code-point range (`U+1000..U+109F`) with incompatible assignments and therefore cannot be blocked by UTF-8 syntax validation and NFKC normalization alone [C85].
-
-In addition, according to the Ministry of Health, Labour and Welfare (MHLW) Foreign Employment Status Summary (as of 2025-10, published 2026-01-30) [L26], total foreign workers in Japan reached 2,571,037, led at rank 1 by Vietnam with 605,906 (23.6 %), with Myanmar at 163,311 (+42.5 % year-on-year) and Brazil at 134,645 (5.2 %). In domestic workplace operations, Vietnamese (including practical use by Specified Skilled Workers and diacritic-stripped spellings that fall wholly inside the `Latin` block and can slip past English M3 keywords and script-block gates) and Japanese-Brazilian Portuguese (Nikkei Portuguese, occupying the same `Latin` block while mixing Japanese loanwords and code-switching) may be routinely used, yet the current English/Japanese-centered rules do not address prompt-injection detection or control for these `Latin`-block workplace languages [C86]. Policy-configurable allowed Unicode script-block gating (quarantining unexpected blocks with Exit 11), non-standard encoding detection, and multilingual evaluation benchmarks are left as future work.
+As a language and script coverage limitation, the current Stage 1 and Stage 2 M3 keyword regular expressions cover only 2 languages (English and Japanese), leaving indirect prompt injection written in low-resource languages (such as Burmese, Lao and Khmer; low-resource language bypass) and token inflation from UTF-8 byte fallback unaddressed. Furthermore, non-standard encodings such as Zawgyi for Myanmar reuse the standard Unicode Myanmar code-point range (`U+1000..U+109F`) with incompatible assignments and therefore cannot be blocked by UTF-8 syntax validation and NFKC normalization alone [C85]. Adding a policy-configurable allowed Unicode script-block gate (quarantining unexpected blocks with Exit 11) is left as future work.
 
 ### 5.1 Known Issues and Issue Numbers (7 Open)
 
@@ -351,15 +349,15 @@ The 7 items above correspond 1:1 to the 7 remaining open Issues (#1-#6 and #8) [
 
 ### 6.1 Scope of Generative-AI Use (Disclosure under Jxiv Terms Article 3 (2)d and (2)e)
 
-In accordance with the Jxiv submission terms (revised 2024-12-20) [L06], the scope of generative-AI use in preparing this paper is disclosed. The author (Takehiro Otsu) defined the research problem and practical motivation, designed the threat model and 4-box 2-lane quarantine architecture, collected and archived the empirical corpus at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git), authored the directives for independent audit and SIEVE verification, conducted the local pilot evaluation, and bears sole responsibility for all text, claims, acceptance decisions and publication choices [C62]. There is only 1 author, Takehiro Otsu; generative AI is not an author.
+In accordance with the Jxiv submission terms (revised 2024-12-20) [L06], the scope of generative-AI use in preparing this paper is disclosed. The human author (Takehiro Otsu) defined the research problem and practical motivation, designed the threat model and 4-box 2-lane quarantine architecture, collected and archived the empirical corpus at `<EXTERNAL_CORPUS_ARCHIVE>` (Outside Git), authored the directives for independent audit and SIEVE verification, conducted the local pilot evaluation, and bears sole responsibility for all text, claims, acceptance decisions and publication choices [C62]. There is only 1 human author; generative AI is not an author.
 
-| Auxiliary AI Tool | Work performed under explicit written task orders (YAML) from the author | Claim |
+| Auxiliary AI Tool | Work performed under explicit written task orders (YAML) from the human author | Claim |
 | :-- | :-- | :-- |
 | Anthropic Claude Sonnet (local `claude` CLI, `--model sonnet`) | adversarial pre-release audit (round 1, 24 findings) and independent verification (round 2, 3 passes) | [C64] |
 | Claude Code (Anthropic Claude Sonnet) | verification of audit findings, fix implementation, regression test authoring, numerical aggregation and draft formatting assistance | [C63] |
 | Antigravity agents | initial implementation (v0.3 line), empirical benchmarking, R001 revision drafting and PDF build assistance | [C65] |
 
-`git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the author [C66].
+`git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the human author [C66].
 
 ### 6.2 Conflict of Interest
 
@@ -367,28 +365,28 @@ Disclosure of conflicts of interest. The author has no conflicts of interest to 
 
 ### 6.3 Reproducibility and Frozen-File SHA-256
 
-The repository is https://github.com/Yamrail/yr-blind-quarantine-bandog (private before release) and the finalized code base commit is `8fa82466bc9152519a9b6078a0a390527e222e9e` (the R001 3-document trio is recorded as the immediate documentation commit on top of it). All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. The code implementation license is `GNU AGPL-3.0-only` [C68]. The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69].
+The repository is https://github.com/Yamrail/yr-blind-quarantine-bandog (private before release) and the finalized code base commit is `8fa82466bc9152519a9b6078a0a390527e222e9e` (the R001 3-document trio is recorded as the immediate documentation commit on top of it). All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. The code implementation license is `GNU AGPL-3.0-only` [C68]. The evaluation corpus is stored at `<EXTERNAL_CORPUS_ARCHIVE>` (Outside Git) [C69].
 
 The SHA-256 values of the 36 frozen files (including the finalized code baseline and layout audit script) follow [C70].
 
 | File | SHA-256 |
 | :-- | :-- |
 | `LICENSE` | `1aa87fff0d0a5174f43259c320b7082de75698c6628bd5cdaa9c9fff533e126f` |
-| `README.md` | `f44f367722f6a20848cf257ebf1dea419b6f51dc75f7125fff41bc2c8254d0b7` |
-| `schemas/verdict_schema.json` | `202eefa2794b6e048388c50cd827a474465b140aa4d2dc0d5848ebc605242248` |
+| `README.md` | `3a3bb4778f11fc333931f34c7a780607657638eab5292546bf0b3790168bd061` |
+| `schemas/verdict_schema.json` | `5a1f8ed705540c8b480d07cc5e730ccad189b7c026a0ba20422da68b78f83500` |
 | `src/yr_bandog/__init__.py` | `06b1418b15faeae50f496d5f59d6259f4d4d7fb4dcadbd1e0d3928bb7d9d2b43` |
 | `src/yr_bandog/cli.py` | `0e2baf38e913e378a9c8f13272679797ad1e6fb28f9677ce1fc707f7928bab8d` |
 | `src/yr_bandog/engine.py` | `f3d1b25aeab2725a5b6a0709bd6c9b03aa65ec49a2cbbd12b809d65931d239ce` |
-| `src/yr_bandog/guardrails.py` | `d3a66266dc58a03aff564afe2e782c15b5f17fcdef94380ec39556f7c5bbca20` |
+| `src/yr_bandog/guardrails.py` | `75801e4d37200c29c0a1fc9cfd93fa1701db37b6b48d93bf1f62ef4b62eb5647` |
 | `src/yr_quarantine/__init__.py` | `401d19ac165ab7dbe28e756959026aac3f8572669ab784d08575c40fc95ba4c0` |
 | `src/yr_quarantine/common.py` | `7120d9ac131388faf7e9da112e57d26fc46e03ba9854c034b6f9b3cb954c8026` |
 | `src/yr_quarantine/daemon.py` | `87d3302d6875d5faac44e101666ab7ad822751e7fcac540d61f63c214e6efcd6` |
-| `src/yr_quarantine/dxf_gate.py` | `734280d37aa7c724081c2dc5931c92e8a970a27aef318b41dc21d2e66d7b483e` |
-| `src/yr_quarantine/excel_gate.py` | `79c6fa12a19bca0b7eb0fa3eb89984098f1ea1ee47992c7564b0b50e5c913108` |
-| `src/yr_quarantine/office_gate.py` | `aa04bc74e439a0cc0560b54b347b41978b1979d988c1baee322d466919fd8e99` |
+| `src/yr_quarantine/dxf_gate.py` | `c46a42ddd7fd0942ccbbe0d801728f27818d65c4d1e37e830c9ac0cac5bc1029` |
+| `src/yr_quarantine/excel_gate.py` | `e14f1dd0965d4ba1abbee8c88ce9ff7583809bdd1f2e4a652fa83b7e50359cf4` |
+| `src/yr_quarantine/office_gate.py` | `ac2084b84049fd57644c7b0c44bb1359cd3f0cacf23f710b681af8ef95cedf12` |
 | `src/yr_quarantine/override.py` | `0d5e295fcdc2883d0a39673746bd53183ae11487df43082128c1add573f8d050` |
-| `src/yr_quarantine/pdf_gate.py` | `d8b99628b0d4b5af531f0a1a297314dc860f85c7c15586eb58cd26e289b7dce4` |
-| `src/yr_quarantine/router.py` | `c04b15106e7049e88127ebc376a89c23d23e9426c7b82b5ccebe3df78da810a5` |
+| `src/yr_quarantine/pdf_gate.py` | `8adb267764c824636e0c012fde90bf26a13b007c53b0cd5c80cbc31894c63d2a` |
+| `src/yr_quarantine/router.py` | `9b1758b4144f7cbeea62a5d590a1355e1a35ce1998f24573a793a9c5d2099dea` |
 | `src/yr_quarantine/scheduler.py` | `11fd602035be032fdba59201c927258bb5d37fe7445933336adeb5d9f283f1bb` |
 | `scripts/audit_pdf_layout.py` | `5690f30aa2b6158ac236010427394e1e60c7f9d7e5023441b6b98e6c9e7b47a3` |
 | `scripts/bench_bandog_igpu_opencl.py` | `f548504e0182d2eb08904c9d238abcedda5680dbd7aaaac28324b16d96c9c8ad` |
@@ -399,7 +397,7 @@ The SHA-256 values of the 36 frozen files (including the finalized code baseline
 | `scripts/run_full_146_replay.py` | `c9760a1c7b13842520ceb6eacbbf16760a56373eaa85bc7d7d82f621f0de356a` |
 | `tests/test_bandog_guardrails.py` | `35dd1f660aecf56c3368e0ab0b1ea960d6d4d0f6e883223ce37b1745a4c239b5` |
 | `tests/test_bandog_slm_smoke.py` | `3847ffb2f3860c0fb6164af6dfaca0de4f36db22579b93e8eb7ba97404c5cc27` |
-| `tests/test_daemon_and_e2e.py` | `4ac43b7ffed248f1cdff25f6e5cd8e3fe40c1e1b77ca15714f7b7f0ebc2c66d7` |
+| `tests/test_daemon_and_e2e.py` | `00606a2c9512436db31e94ac09ad945ce21ddd9c8f0b3c304d2bb446a7b68654` |
 | `tests/test_daemon_cli_and_igpu_discovery.py` | `c8155db5ac3540099d50282059b997b267b520e258920be803ca93d4451bd978` |
 | `tests/test_gates_v03.py` | `8dcf064694d64d93731ed558e5ce3c29ae009b4ee38ec347a5d738422d41b053` |
 | `tests/test_gates_v031.py` | `54b69abff1ca9eedf5b82004356233cf6c4ea424bb9de2f0816322533859498f` |
@@ -451,11 +449,10 @@ Bibliographic details and official URLs of the primary literature, standards and
 - **[L23]** The Unicode Consortium. Unicode Standard Annex #15 (Unicode Normalization Forms: NFKC) and UTS #39 (Unicode Security Mechanisms). https://unicode.org/reports/tr15/
 - **[L24]** Meta AI. Llama 3.2 Model Card (1B/3B Instruct). 2024. https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_2/
 - **[L25]** Free Software Foundation. GNU Affero General Public License, Version 3 (SPDX: AGPL-3.0-only). 2007. https://www.gnu.org/licenses/agpl-3.0.html
-- **[L26]** Ministry of Health, Labour and Welfare (MHLW), Japan. Summary of Foreign Employment Status Notifications (as of 2025-10, published 2026-01-30, in Japanese). https://www.mhlw.go.jp/stf/newpage_68794.html
 
 ## Appendix A Claims-Evidence Map (CLAIMS_EVIDENCE_MAP)
 
-This table gives, for every citation number [C01] to [C86] in the body, the sentence, the evidence and the status. The table has 86 rows and the body has 86 distinct citation numbers (0 missing, 0 duplicate, 0 extra). Status terms: Match, Derived, Design statement, Inference, External source (primary literature verified 2026-12-09), Author statement, and Not measured.
+This table gives, for every citation number [C01] to [C85] in the body, the sentence, the evidence and the status. The table has 85 rows and the body has 85 distinct citation numbers (0 missing, 0 duplicate, 0 extra). Status terms: Match, Derived, Design statement, Inference, External source (primary literature verified 2026-12-09), Author statement, and Not measured.
 
 | Claim | Sentence in the body | Evidence | Status |
 | :-- | :-- | :-- | :-- |
@@ -520,14 +517,14 @@ This table gives, for every citation number [C01] to [C86] in the body, the sent
 | [C59] | The evaluation corpora are third-party documents and are not redistributed; a third party must collect comparable documents and re-measure [C59]. | Author's statement; `artifacts/gov_corpus_independent_manifest.json` | Author statement |
 | [C60] | The v0.3.2 report and v0.3.4 benchmark report (`real_igpu_benchmark_report_v034.json`) record 131 Exit 0 and 1 Exit 12 among the 146 specimens, whereas this re-measurement gives 128 Exit 0 and 4 Exit 12, and the 3 additional cases all carry `PDF_STREAM_TRUNCATED` [C60]. | `artifacts/full_146_replay_report_prepublic.json` vs `artifacts/pdf_hardening_validation_report_v032.json` | Inference |
 | [C61] | The 7 items above correspond 1:1 to the 7 remaining open Issues (#1-#6 and #8) [C61]. | GitHub Issues #1-#6 and #8 (private repository) | Match |
-| [C62] | The author (Takehiro Otsu) defined the research problem and practical motivation, designed the threat model and 4-box 2-lane quarantine architecture, collected and archived the empirical corpus at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git), authored the directives for independent audit and SIEVE verification, conducted the local pilot evaluation, and bears sole responsibility for all text, claims, acceptance decisions and publication choices [C62]. | Author's responsibility statement; [L06] | Author statement |
+| [C62] | The human author (Takehiro Otsu) defined the research problem and practical motivation, designed the threat model and 4-box 2-lane quarantine architecture, collected and archived the empirical corpus at `<EXTERNAL_CORPUS_ARCHIVE>` (Outside Git), authored the directives for independent audit and SIEVE verification, conducted the local pilot evaluation, and bears sole responsibility for all text, claims, acceptance decisions and publication choices [C62]. | Author's responsibility statement; [L06] | Author statement |
 | [C63] | Claude Code (Anthropic Claude Sonnet) / verification of audit findings, fix implementation, regression test authoring, numerical aggregation and draft formatting assistance | Author's disclosure record (Claude Code / Anthropic Claude Sonnet) | Author statement |
 | [C64] | Anthropic Claude Sonnet (local `claude` CLI, `--model sonnet`) / adversarial pre-release audit (round 1, 24 findings) and independent verification (round 2, 3 passes) | `artifacts/sonnet_pre_public_audit_round1.md`; `artifacts/sonnet_pre_public_audit_round2_verdict.md` | Match |
 | [C65] | Antigravity agents / initial implementation (v0.3 line), empirical benchmarking, R001 revision drafting and PDF build assistance | Task identifiers in `artifacts/*.json` (`YR_TASK_AG_*`) | Match |
-| [C66] | `git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the author [C66]. | Work order constraint (no push, no public switch) | Design statement |
+| [C66] | `git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the human author [C66]. | Work order constraint (no push, no public switch) | Design statement |
 | [C67] | All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. | Code base commit `8fa82466bc9152519a9b6078a0a390527e222e9e`; unittest (91/91) + 146-replay logs | Match |
 | [C68] | The code implementation license is `GNU AGPL-3.0-only` [C68]. | `LICENSE`; `README.md` (`GNU AGPL-3.0-only`) | Match |
-| [C69] | The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69]. | Author's statement (corpus archive outside Git) | Author statement |
+| [C69] | The evaluation corpus is stored at `<EXTERNAL_CORPUS_ARCHIVE>` (Outside Git) [C69]. | Author's statement (corpus archive outside Git) | Author statement |
 | [C70] | The SHA-256 values of the 36 frozen files (including the finalized code baseline and layout audit script) follow [C70]. | SHA-256 of 36 frozen files verified by `scripts/check_bilingual_invariants.py` | Derived |
 | [C71] | As a practical motivation, even before an active adversary arrives, public documents routinely distributed by government agencies, infrastructure operators and business partners can contain non-clean structural elements—without ground-truth labels and without asserting malicious intent—such as multi-stage incremental `%%EOF` updates, invisible `3 Tr` text layers, hidden OCG layers, CP932-encoded ZIP archives, embedded macros, external links and anomalous compressed streams [C71]. | `artifacts/preprint_r001_analytics_bundle.json` (`real_pdf_58_breakdown`, `replay_146_analysis`) | Author statement |
 | [C72] | For evaluating indirect prompt injection, benchmarks such as BIPIA [L11], InjecAgent [L12], AgentDojo [L13] and CyberSecEval 2 [L14] have been established, framing performance primarily as a trade-off between Attack Success Rate (ASR) and benign task utility (or False Refusal Rate, FRR) [C72]. | [L11], [L12], [L13], [L14] verified primary papers | External source |
@@ -544,7 +541,6 @@ This table gives, for every citation number [C01] to [C86] in the body, the sent
 | [C83] | Median wall time was 28466.5 ms for `-t 2` (min 28063.0 ms, max 30469.0 ms, system CPU mean 28.5 %, peak 100.0 %), 28168.5 ms for `-t 4` (+1.05 % vs `-t 2`, min 26262.0 ms, max 29665.0 ms, system CPU mean 23.28 %, peak 100.0 %), and 27665.5 ms for `-t 8` (+2.81 % vs `-t 2`, min 25863.0 ms, max 28670.0 ms, system CPU mean 17.91 %, peak 100.0 %), with 6/6 safety equivalence, 5/6 exact label match, 0 silent passes and 0 errors/TDRs across all runs [C83]. | `artifacts/igpu_thread_scaling_report_v034.json` (`IGPU_FULL_OFFLOAD_T2/T4/T8`) | Match |
 | [C84] | While 0 TDRs were observed and UI latency was not directly measured, as a preventive design rationale for a 15 W TDP shared-DDR4 package, `engine.py` clamps the production default to `-t 2` [C84]. | `artifacts/igpu_thread_scaling_report_v034.json`; design rationale for `-t 2` default | Design statement |
 | [C85] | Furthermore, non-standard encodings such as Zawgyi for Myanmar reuse the standard Unicode Myanmar code-point range (`U+1000..U+109F`) with incompatible assignments and therefore cannot be blocked by UTF-8 syntax validation and NFKC normalization alone [C85]. | `src/yr_quarantine/common.py`; `src/yr_bandog/guardrails.py` (EN/JA M3 regex scope; Unicode/Zawgyi limitation) | Design statement |
-| [C86] | In domestic workplace operations, Vietnamese (including practical use by Specified Skilled Workers and diacritic-stripped spellings that fall wholly inside the `Latin` block and can slip past English M3 keywords and script-block gates) and Japanese-Brazilian Portuguese (Nikkei Portuguese, occupying the same `Latin` block while mixing Japanese loanwords and code-switching) may be routinely used, yet the current English/Japanese-centered rules do not address prompt-injection detection or control for these `Latin`-block workplace languages [C86]. | [L26] verified MHLW statistics (2026-01-30); `src/yr_quarantine/common.py` & `src/yr_bandog/guardrails.py` (Latin-block scope) | External source |
 
 ## Appendix B Generation Specification of the Synthetic Test Bench (Clean-Room)
 

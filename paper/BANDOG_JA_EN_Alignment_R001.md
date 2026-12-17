@@ -13,20 +13,20 @@
 ## Part 0 不変条件の検査結果 / Invariant Check Results
 
 ```text
-PASS tag-sequence - 163 tag occurrences identical in order
-PASS tag-set-C - 86 vs 86
-PASS tag-set-L - 26 vs 26
+PASS tag-sequence - 160 tag occurrences identical in order
+PASS tag-set-C - 85 vs 85
+PASS tag-set-L - 25 vs 25
 PASS tag-set-S - 3 vs 3
-PASS all-dates - 14 vs 14
+PASS all-dates - 11 vs 11
 PASS all-sha256 - 44 vs 44
-PASS all-urls - 33 vs 33
+PASS all-urls - 32 vs 32
 PASS all-dois - 10 vs 10
-PASS block-count - 124 blocks
+PASS block-count - 123 blocks
 PASS block-numbers - all numbers match in every block
 PASS structure - heading/paragraph/list/table/code sequence
-PASS claim-sentence-numbers - 86 claims, every sentence pair matches
-PASS appendixA-JA - 86 rows = 86 body tags, missing 0 dup 0 extra 0
-PASS appendixA-EN - 86 rows = 86 body tags, missing 0 dup 0 extra 0
+PASS claim-sentence-numbers - 85 claims, every sentence pair matches
+PASS appendixA-JA - 85 rows = 85 body tags, missing 0 dup 0 extra 0
+PASS appendixA-EN - 85 rows = 85 body tags, missing 0 dup 0 extra 0
 PASS primary-numbers - 87 values over 21 claims = artifacts/*.json (100%)
 PASS frozen-sha-JA - 36 files match the working tree
 PASS frozen-sha-EN - 36 files match the working tree
@@ -39,7 +39,7 @@ PASS appendixB-EN
 PASS appendixB-cases-JA - 23 case ids
 PASS appendixB-cases-EN - 23 case ids
 PASS alignment-parts - Part 0-3 present
-PASS alignment-claims - 86 claims vs 86 body tags
+PASS alignment-claims - 85 claims vs 85 body tags
 PASS 27
 FAIL 0
 ```
@@ -89,7 +89,7 @@ FAIL 0
 
 ## Part 3 主張ごとの対照 / Per-Claim Comparison
 
-主張 86 件のうち、数値の不一致は 0 件である。/ Of the 86 claims, 0 have a numerical mismatch.
+主張 85 件のうち、数値の不一致は 0 件である。/ Of the 85 claims, 0 have a numerical mismatch.
 
 | 主張 | 日本語正本 | 英語副本 | 数値 | 一致 |
 | :-- | :-- | :-- | :-- | :-- |
@@ -154,14 +154,14 @@ FAIL 0
 | [C59] | 評価コーパスは第三者の文書であり再配布しないため、第三者は同種の文書を自分で集めて再測定する必要がある [C59]。 | The evaluation corpora are third-party documents and are not redistributed; a third party must collect comparable documents and re-measure [C59]. | - | OK |
 | [C60] | なお v0.3.2 報告書および v0.3.4 ベンチマーク報告書（`real_igpu_benchmark_report_v034.json`）は 146 標本で Exit 0 を 131 件・Exit 12 を 1 件としているが、確定コミットの再測定では Exit 0 が 128 件・Exit 12 が 4 件であり、増えた 3 件はいずれも `PDF_STREAM_TRUNCATED` を含む [C60]。 | The v0.3.2 report and v0.3.4 benchmark report (`real_igpu_benchmark_report_v034.json`) record 131 Exit 0 and 1 Exit 12 among the 146 specimens, whereas this re-measurement gives 128 Exit 0 and 4 Exit 12, and the 3 additional cases all carry `PDF_STREAM_TRUNCATED` [C60]. | 0 0 0.3.2 0.3.4 034 1 12 12 128 131 146 3 4 | OK |
 | [C61] | 上の 7 項目は、残る未解決の 7 件の Issue（#1～#6 および #8）と 1:1 に対応する [C61]。 | The 7 items above correspond 1:1 to the 7 remaining open Issues (#1-#6 and #8) [C61]. | 1 1 1 6 7 7 8 | OK |
-| [C62] | 著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。 | The author (Takehiro Otsu) defined the research problem and practical motivation, designed the threat model and 4-box 2-lane quarantine architecture, collected and archived the empirical corpus at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git), authored the directives for independent audit and SIEVE verification, conducted the local pilot evaluation, and bears sole responsibility for all text, claims, acceptance decisions and publication choices [C62]. | 2 4 | OK |
+| [C62] | 人間の著者（大津岳広 / Takehiro Otsu）は、研究課題と現場実務動機の定義、脅威モデルと 4 箱・2 レーン検疫アーキテクチャの設計、実物コーパスの収集および `<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）への保全、独立監査・SIEVE 検証の指示策定、本機パイロット運用評価、および本稿のすべての記述・主張・公開判断の採否と最終責任を担った [C62]。 | The human author (Takehiro Otsu) defined the research problem and practical motivation, designed the threat model and 4-box 2-lane quarantine architecture, collected and archived the empirical corpus at `<EXTERNAL_CORPUS_ARCHIVE>` (Outside Git), authored the directives for independent audit and SIEVE verification, conducted the local pilot evaluation, and bears sole responsibility for all text, claims, acceptance decisions and publication choices [C62]. | 2 4 | OK |
 | [C63] | Claude Code（Anthropic Claude Sonnet） / 監査指摘の裏取り・修正コード実装・回帰テスト作成・数値集計・ドラフト整形補助 | Claude Code (Anthropic Claude Sonnet) / verification of audit findings, fix implementation, regression test authoring, numerical aggregation and draft formatting assistance | - | OK |
 | [C64] | Anthropic Claude Sonnet（局所の `claude` CLI、`--model sonnet`） / 敵対的公開前監査（第 1 ラウンド 24 件）および独立検証（第 2 ラウンド 3 パス検証） | Anthropic Claude Sonnet (local `claude` CLI, `--model sonnet`) / adversarial pre-release audit (round 1, 24 findings) and independent verification (round 2, 3 passes) | 1 2 24 3 | OK |
 | [C65] | Antigravity エージェント / 初期実装（v0.3 系列）・実測ベンチマーク・改訂 R001 ドラフトおよび PDF ビルド補助 | Antigravity agents / initial implementation (v0.3 line), empirical benchmarking, R001 revision drafting and PDF build assistance | 0.3 001 | OK |
-| [C66] | `git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、著者が自ら実行する運用とした [C66]。 | `git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the author [C66]. | - | OK |
+| [C66] | `git push`、リポジトリの公開切替（`--visibility public`）、および Jxiv への提出は AI に実行させず、人間著者が自ら実行する運用とした [C66]。 | `git push`, switching repository visibility (`--visibility public`) and submission to Jxiv are not executed by AI and are performed personally by the human author [C66]. | - | OK |
 | [C67] | 全 91 回帰テストおよび 146 標本リプレイは、この確定コード基点上で実行・検証した [C67]。 | All 91 regression tests and the 146-specimen replay were executed and verified on this finalized code base [C67]. | 146 91 | OK |
 | [C68] | コード実装のライセンスは `GNU AGPL-3.0-only` である [C68]。 | The code implementation license is `GNU AGPL-3.0-only` [C68]. | 3.0 | OK |
-| [C69] | 評価コーパスの保管場所は `G:\マイドライブ\BanDog_Corpus_Archive`（Git 管理外）である [C69]。 | The evaluation corpus is stored at `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git) [C69]. | - | OK |
+| [C69] | 評価コーパスの保管場所は `<EXTERNAL_CORPUS_ARCHIVE>`（Git 管理外）である [C69]。 | The evaluation corpus is stored at `<EXTERNAL_CORPUS_ARCHIVE>` (Outside Git) [C69]. | - | OK |
 | [C70] | 次に、確定コミットおよび監査スクリプトを含む凍結ファイル 36 件の SHA-256 を示す [C70]。 | The SHA-256 values of the 36 frozen files (including the finalized code baseline and layout audit script) follow [C70]. | 256 36 | OK |
 | [C71] | さらに実務上の動機として、攻撃者が到来する以前から、官公庁・インフラ事業者・取引先が日常的に配布する公開資料にも、増分更新による多段 `%%EOF`、不可視の `3 Tr` テキスト層、非表示 OCG レイヤ、CP932 符号化 ZIP、埋め込みマクロ・外部リンク、圧縮ストリーム異常といった非クリーン構造要素（真値未付与であり悪意と断定しない）が混入しうる [C71]。 | As a practical motivation, even before an active adversary arrives, public documents routinely distributed by government agencies, infrastructure operators and business partners can contain non-clean structural elements—without ground-truth labels and without asserting malicious intent—such as multi-stage incremental `%%EOF` updates, invisible `3 Tr` text layers, hidden OCG layers, CP932-encoded ZIP archives, embedded macros, external links and anomalous compressed streams [C71]. | 3 932 | OK |
 | [C72] | 間接プロンプトインジェクションの評価では、BIPIA [L11]、InjecAgent [L12]、AgentDojo [L13]、CyberSecEval 2 [L14] といったベンチマークが整備されつつあり、主に攻撃成功率（ASR: Attack Success Rate）と正常タスク完遂率（Utility）または誤拒否率（FRR: False Refusal Rate）のトレードオフで性能が議論される [C72]。 | For evaluating indirect prompt injection, benchmarks such as BIPIA [L11], InjecAgent [L12], AgentDojo [L13] and CyberSecEval 2 [L14] have been established, framing performance primarily as a trade-off between Attack Success Rate (ASR) and benign task utility (or False Refusal Rate, FRR) [C72]. | 2 | OK |
@@ -178,4 +178,3 @@ FAIL 0
 | [C83] | 中央値は `-t 2` が 28466.5 ms（最小 28063.0 ms、最大 30469.0 ms、システム CPU 平均 28.5 %、ピーク 100.0 %）、`-t 4` が 28168.5 ms（`-t 2` 比 +1.05 %、最小 26262.0 ms、最大 29665.0 ms、システム CPU 平均 23.28 %、ピーク 100.0 %）、`-t 8` が 27665.5 ms（`-t 2` 比 +2.81 %、最小 25863.0 ms、最大 28670.0 ms、システム CPU 平均 17.91 %、ピーク 100.0 %）であり、全条件で安全等価性 6/6・完全一致 5/6・無言通過 0・エラー/TDR 0 件であった [C83]。 | Median wall time was 28466.5 ms for `-t 2` (min 28063.0 ms, max 30469.0 ms, system CPU mean 28.5 %, peak 100.0 %), 28168.5 ms for `-t 4` (+1.05 % vs `-t 2`, min 26262.0 ms, max 29665.0 ms, system CPU mean 23.28 %, peak 100.0 %), and 27665.5 ms for `-t 8` (+2.81 % vs `-t 2`, min 25863.0 ms, max 28670.0 ms, system CPU mean 17.91 %, peak 100.0 %), with 6/6 safety equivalence, 5/6 exact label match, 0 silent passes and 0 errors/TDRs across all runs [C83]. | 0 0 1.05 100.0 100.0 100.0 17.91 2 2 2 2.81 23.28 25863.0 26262.0 27665.5 28.5 28063.0 28168.5 28466.5 28670.0 29665.0 30469.0 4 5 6 6 6 8 | OK |
 | [C84] | また全条件で TDR は未観測（0 件）かつ UI レイテンシは未実測であるが、TDP 15 W・共有 DDR4 設計に基づく予防的根拠として、本番既定では `engine.py` が `-t 2` にクランプする設計を採用している [C84]。 | While 0 TDRs were observed and UI latency was not directly measured, as a preventive design rationale for a 15 W TDP shared-DDR4 package, `engine.py` clamps the production default to `-t 2` [C84]. | 0 15 2 4 | OK |
 | [C85] | さらに、ミャンマー語の非標準符号化である Zawgyi のように標準 Unicode ミャンマー領域（`U+1000..U+109F`）を同一コードポイント範囲で流用する独自配列は、UTF-8 構文検証および NFKC 正規化だけでは遮断できない [C85]。 | Furthermore, non-standard encodings such as Zawgyi for Myanmar reuse the standard Unicode Myanmar code-point range (`U+1000..U+109F`) with incompatible assignments and therefore cannot be blocked by UTF-8 syntax validation and NFKC normalization alone [C85]. | 1000 109 8 | OK |
-| [C86] | こうした国内実務の現場では、特定技能外国人等によるベトナム語（声調・発音記号を欠落させた表記により `Latin` ブロックへ収まり英語 M3 キーワードやスクリプト制限をすり抜け得るケースを含む）や、同じ `Latin` ブロック上で日本語由来語彙・借用語とコードスイッチングが混ざる在日ポルトガル語（日系ブラジル人等）も日常的に用いられ得るが、現行の日英中心ルールではこれら `Latin` ブロック上の現場言語に対するプロンプトインジェクション検知・制御に未対応である [C86]。 | In domestic workplace operations, Vietnamese (including practical use by Specified Skilled Workers and diacritic-stripped spellings that fall wholly inside the `Latin` block and can slip past English M3 keywords and script-block gates) and Japanese-Brazilian Portuguese (Nikkei Portuguese, occupying the same `Latin` block while mixing Japanese loanwords and code-switching) may be routinely used, yet the current English/Japanese-centered rules do not address prompt-injection detection or control for these `Latin`-block workplace languages [C86]. | 3 | OK |

@@ -1,0 +1,22 @@
+# BanDog R002 Office Trio (DOCX/XLSX/PPTX) Corpus Manifest Summary (YAML)
+schema_id: "yr.bandog.r002_office_trio_manifest.v1"
+started_at_jst: "2026-12-09T20:51:59+09:00"
+completed_at_jst: "2026-12-09T20:52:38+09:00"
+archive_location_note: "<EXTERNAL_CORPUS_ARCHIVE>\\corpus_multilingual_r002_office_trio (Outside Git)"
+total_files: 38
+total_bytes: 85820744
+manifest_jsonl_sha256: "dbf6e9dc6c8e1b1f1b87469822f7b69317b8cdf0a7db2f69c44593e9e617bfda"
+per_format_counts:
+  docx: 8
+  pptx: 15
+  xlsx: 15
+per_language_counts:
+  ja: 37
+  multi_14: 1
+per_domain_counts:
+  disaster_meteorology: 1
+  disaster_safety: 2
+  infrastructure_transport: 12
+  occupational_safety: 14
+  public_admin_digital: 8
+  public_admin_law: 1

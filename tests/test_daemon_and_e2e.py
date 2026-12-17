@@ -140,8 +140,13 @@ class TestFourBoxDaemonAndE2E(unittest.TestCase):
             self.assertEqual(dist.get(13, 0), 2, f"Unexpected exit dist: {dist}")
             # R3_023 (hidden /AA) -> Exit 11
             self.assertGreaterEqual(dist.get(11, 0), 1, f"Unexpected exit dist: {dist}")
-            # R3_035 (hidden /URI) -> Exit 10
-            self.assertGreaterEqual(dist.get(10, 0), 1, f"Unexpected exit dist: {dist}")
+            # R3_035 (/ObjStm /Link /URI): R002 pdf_2 classifies benign /ObjStm Link URI as INFO (Exit 0);
+            # non-ObjStm hidden /URI remains Exit 10 (covered in test_gates_v03, test_gates_v031, test_pdf_r002_closure).
+            has_objstm_uri_info = any("PDF_OBJSTM_LINK_URI_INFO" in t for t in all_receipt_text)
+            self.assertTrue(
+                dist.get(10, 0) >= 1 or has_objstm_uri_info,
+                f"Unexpected exit dist (neither Exit 10 nor PDF_OBJSTM_LINK_URI_INFO): {dist}",
+            )
 
             # Blind-log zero leakage check across all 39 receipts
             blob = "\n".join(all_receipt_text)

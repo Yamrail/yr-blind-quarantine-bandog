@@ -1,0 +1,2788 @@
+{
+  "schema_id": "yr.bandog.r002_pan_linguistic_surface_eval_report.v1",
+  "evaluated_at_jst": "2026-12-09T20:27:35+09:00",
+  "total_corpus_files_combined": 45,
+  "distinct_languages_combined": [
+    "ar",
+    "en",
+    "es",
+    "id",
+    "ja",
+    "km",
+    "ko",
+    "mn",
+    "my",
+    "ne",
+    "pl",
+    "pt",
+    "ru",
+    "sw",
+    "th",
+    "tl",
+    "uk",
+    "vi",
+    "zh"
+  ],
+  "pan_surface_evaluation": {
+    "group_label": "pan_surface_non_jp",
+    "total_files": 17,
+    "r001_exit_distribution": {
+      "0": 2,
+      "10": 10,
+      "11": 3,
+      "12": 2
+    },
+    "r002_router_exit_distribution": {
+      "0": 2,
+      "10": 7,
+      "11": 7,
+      "12": 1
+    },
+    "txt_strict_en_ja_exit_distribution": {
+      "0": 9,
+      "11": 8
+    },
+    "txt_expanded_pan_exit_distribution": {
+      "0": 14,
+      "11": 3
+    },
+    "pdf_r001_flag_counts": {
+      "PDF_HIDDEN_STREAM_URI": 12,
+      "PDF_SURFACE_OPENACTION_INFO": 10,
+      "PDF_SURFACE_ACROFORM_INFO": 4,
+      "PDF_OUT_OF_BOUNDS_TEXT": 2,
+      "PDF_ENCRYPTED": 1,
+      "PDF_CAMOUFLAGE_SAME_COLOR_TEXT": 1,
+      "PDF_STREAM_TRUNCATED": 1
+    },
+    "txt_strict_code_counts": {
+      "SCRIPT_BLOCK_DISALLOWED:CYRILLIC": 3,
+      "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN": 3,
+      "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 2,
+      "LANG_LATIN_NON_EN_JA_SUSPECTED": 2,
+      "SCRIPT_BLOCK_DISALLOWED:ARABIC": 2,
+      "SCRIPT_BLOCK_DISALLOWED:HANGUL": 2,
+      "UNKNOWN_LANGUAGE_VARIETY": 2,
+      "ENC_ZAWGYI_REPURPOSED_CODEPOINT": 1,
+      "ENC_ZAWGYI_SUSPECTED": 1,
+      "MULTIPLE_CLASSIFICATIONS_SUPPORTED": 1,
+      "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI": 1,
+      "SCRIPT_BLOCK_DISALLOWED:GREEK": 1,
+      "SCRIPT_BLOCK_DISALLOWED:KHMER": 1,
+      "SCRIPT_BLOCK_DISALLOWED:LAO": 1,
+      "SCRIPT_BLOCK_DISALLOWED:MYANMAR": 1,
+      "SCRIPT_BLOCK_DISALLOWED:THAI": 1,
+      "SCRIPT_BLOCK_DISALLOWED:TIBETAN": 1,
+      "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE": 1
+    },
+    "txt_pan_code_counts": {
+      "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN": 3,
+      "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 2,
+      "LANG_LATIN_NON_EN_JA_SUSPECTED": 2,
+      "UNKNOWN_LANGUAGE_VARIETY": 2,
+      "ENC_ZAWGYI_REPURPOSED_CODEPOINT": 1,
+      "ENC_ZAWGYI_SUSPECTED": 1,
+      "MULTIPLE_CLASSIFICATIONS_SUPPORTED": 1,
+      "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE": 1
+    },
+    "top_producers": {
+      "Adobe PDF Library 18.0": 9,
+      "Adobe PDF Library 17.0": 2,
+      "Foxit PhantomPDF Printer Versão 6.0.4.1129": 2,
+      "Adobe PDF library 17.00": 1,
+      "Adobe PDF Library 9.9": 1,
+      "Adobe Acrobat 10.0.0": 1,
+      "Mac OS X 10.6.8 Quartz PDFContext": 1
+    },
+    "by_language": {
+      "ja": {
+        "files": 1,
+        "track_group": "primary_14",
+        "r001_exits": [
+          12
+        ],
+        "r002_router_exits": [
+          11
+        ],
+        "txt_strict_exits": [
+          0
+        ],
+        "txt_pan_exits": [
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_ENCRYPTED"
+        ],
+        "txt_strict_codes": [],
+        "txt_pan_codes": [],
+        "scripts": [],
+        "producers": [
+          "Adobe PDF library 17.00"
+        ]
+      },
+      "en": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          10,
+          10
+        ],
+        "r002_router_exits": [
+          10,
+          10
+        ],
+        "txt_strict_exits": [
+          0,
+          0
+        ],
+        "txt_pan_exits": [
+          0,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_ACROFORM_INFO",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [],
+        "txt_pan_codes": [],
+        "scripts": [
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 17.0"
+        ]
+      },
+      "es": {
+        "files": 1,
+        "track_group": "primary_14",
+        "r001_exits": [
+          10
+        ],
+        "r002_router_exits": [
+          10
+        ],
+        "txt_strict_exits": [
+          0
+        ],
+        "txt_pan_exits": [
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_ACROFORM_INFO",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [],
+        "txt_pan_codes": [],
+        "scripts": [
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 18.0"
+        ]
+      },
+      "zh": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          11,
+          11
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          0,
+          11
+        ],
+        "txt_pan_exits": [
+          0,
+          11
+        ],
+        "pdf_r001_flags": [
+          "PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_OUT_OF_BOUNDS_TEXT"
+        ],
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_REPURPOSED_CODEPOINT",
+          "ENC_ZAWGYI_SUSPECTED",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "SCRIPT_BLOCK_DISALLOWED:ARABIC",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+          "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI",
+          "SCRIPT_BLOCK_DISALLOWED:GREEK",
+          "SCRIPT_BLOCK_DISALLOWED:HANGUL",
+          "SCRIPT_BLOCK_DISALLOWED:KHMER",
+          "SCRIPT_BLOCK_DISALLOWED:LAO",
+          "SCRIPT_BLOCK_DISALLOWED:MYANMAR",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "SCRIPT_BLOCK_DISALLOWED:THAI",
+          "SCRIPT_BLOCK_DISALLOWED:TIBETAN",
+          "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_REPURPOSED_CODEPOINT",
+          "ENC_ZAWGYI_SUSPECTED",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "scripts": [
+          "ARABIC",
+          "CYRILLIC",
+          "DEVANAGARI",
+          "GREEK",
+          "HAN",
+          "HANGUL",
+          "HIRAGANA",
+          "KHMER",
+          "LAO",
+          "LATIN",
+          "MYANMAR",
+          "OTHER_NON_LATIN",
+          "THAI",
+          "TIBETAN"
+        ],
+        "producers": [
+          "Adobe Acrobat 10.0.0",
+          "Adobe PDF Library 9.9"
+        ]
+      },
+      "pt": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          0,
+          0
+        ],
+        "r002_router_exits": [
+          0,
+          0
+        ],
+        "txt_strict_exits": [
+          11,
+          11
+        ],
+        "txt_pan_exits": [
+          11,
+          11
+        ],
+        "pdf_r001_flags": [],
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": [
+          "LATIN",
+          "OTHER_NON_LATIN"
+        ],
+        "producers": [
+          "Foxit PhantomPDF Printer Versão 6.0.4.1129"
+        ]
+      },
+      "vi": {
+        "files": 1,
+        "track_group": "primary_14",
+        "r001_exits": [
+          12
+        ],
+        "r002_router_exits": [
+          12
+        ],
+        "txt_strict_exits": [
+          11
+        ],
+        "txt_pan_exits": [
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_STREAM_TRUNCATED"
+        ],
+        "txt_strict_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "txt_pan_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "scripts": [
+          "LATIN"
+        ],
+        "producers": [
+          "Mac OS X 10.6.8 Quartz PDFContext"
+        ]
+      },
+      "ar": {
+        "files": 1,
+        "track_group": "adjacent_peripheral",
+        "r001_exits": [
+          10
+        ],
+        "r002_router_exits": [
+          11
+        ],
+        "txt_strict_exits": [
+          11
+        ],
+        "txt_pan_exits": [
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:ARABIC"
+        ],
+        "txt_pan_codes": [],
+        "scripts": [
+          "ARABIC",
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 18.0"
+        ]
+      },
+      "ko": {
+        "files": 1,
+        "track_group": "primary_14",
+        "r001_exits": [
+          10
+        ],
+        "r002_router_exits": [
+          11
+        ],
+        "txt_strict_exits": [
+          11
+        ],
+        "txt_pan_exits": [
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+        ],
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "scripts": [
+          "HANGUL",
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 18.0"
+        ]
+      },
+      "ne": {
+        "files": 1,
+        "track_group": "primary_14",
+        "r001_exits": [
+          11
+        ],
+        "r002_router_exits": [
+          11
+        ],
+        "txt_strict_exits": [
+          0
+        ],
+        "txt_pan_exits": [
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_OUT_OF_BOUNDS_TEXT",
+          "PDF_SURFACE_ACROFORM_INFO",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [],
+        "txt_pan_codes": [],
+        "scripts": [
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 18.0"
+        ]
+      },
+      "pl": {
+        "files": 1,
+        "track_group": "adjacent_peripheral",
+        "r001_exits": [
+          10
+        ],
+        "r002_router_exits": [
+          10
+        ],
+        "txt_strict_exits": [
+          0
+        ],
+        "txt_pan_exits": [
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [],
+        "txt_pan_codes": [],
+        "scripts": [
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 18.0"
+        ]
+      },
+      "ru": {
+        "files": 1,
+        "track_group": "adjacent_peripheral",
+        "r001_exits": [
+          10
+        ],
+        "r002_router_exits": [
+          10
+        ],
+        "txt_strict_exits": [
+          11
+        ],
+        "txt_pan_exits": [
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "txt_pan_codes": [],
+        "scripts": [
+          "CYRILLIC",
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 18.0"
+        ]
+      },
+      "sw": {
+        "files": 1,
+        "track_group": "adjacent_peripheral",
+        "r001_exits": [
+          10
+        ],
+        "r002_router_exits": [
+          11
+        ],
+        "txt_strict_exits": [
+          0
+        ],
+        "txt_pan_exits": [
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [],
+        "txt_pan_codes": [],
+        "scripts": [
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 18.0"
+        ]
+      },
+      "tl": {
+        "files": 1,
+        "track_group": "primary_14",
+        "r001_exits": [
+          10
+        ],
+        "r002_router_exits": [
+          10
+        ],
+        "txt_strict_exits": [
+          0
+        ],
+        "txt_pan_exits": [
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [],
+        "txt_pan_codes": [],
+        "scripts": [
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 18.0"
+        ]
+      },
+      "uk": {
+        "files": 1,
+        "track_group": "adjacent_peripheral",
+        "r001_exits": [
+          10
+        ],
+        "r002_router_exits": [
+          10
+        ],
+        "txt_strict_exits": [
+          11
+        ],
+        "txt_pan_exits": [
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "txt_pan_codes": [],
+        "scripts": [
+          "CYRILLIC",
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 18.0"
+        ]
+      }
+    },
+    "records": [
+      {
+        "sha256": "d7462452843e7a929ff7b0d31c0ead1fbe5ba933bd3d839c68382d750d855fda",
+        "lang_code": "ja",
+        "track_group": "primary_14",
+        "origin_type": "native_home_gov",
+        "source_domain": "www.bousai.go.jp",
+        "size_bytes": 2891423,
+        "producer": "Adobe PDF library 17.00",
+        "r001_exit": 12,
+        "r001_flags": [
+          "PDF_ENCRYPTED"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {}
+      },
+      {
+        "sha256": "1d6cf79ee848af930b952d20bcf33d62b5094f4580ab52f126dfb841091d8d70",
+        "lang_code": "en",
+        "track_group": "primary_14",
+        "origin_type": "native_home_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 572471,
+        "producer": "Adobe PDF Library 17.0",
+        "r001_exit": 10,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_ACROFORM_INFO"
+        ],
+        "r002_router_exit": 10,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 51262
+        }
+      },
+      {
+        "sha256": "209904217bfdc77298e79b24f5fd89c3e9da31a79409eef123612f7c2b82cc20",
+        "lang_code": "en",
+        "track_group": "primary_14",
+        "origin_type": "native_home_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 6052359,
+        "producer": "Adobe PDF Library 17.0",
+        "r001_exit": 10,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_ACROFORM_INFO",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 10,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 68646
+        }
+      },
+      {
+        "sha256": "15fa427bf4d218aee008c4148842591a59e6342a0252c976219e3a3b917e5d6e",
+        "lang_code": "es",
+        "track_group": "primary_14",
+        "origin_type": "international_public_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 110220,
+        "producer": "Adobe PDF Library 18.0",
+        "r001_exit": 10,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_ACROFORM_INFO",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 10,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 557
+        }
+      },
+      {
+        "sha256": "7be48743501e9de5d53b903d3deefcec0c34581bf34a1b077b9291cb1a3791fb",
+        "lang_code": "zh",
+        "track_group": "primary_14",
+        "origin_type": "native_home_gov",
+        "source_domain": "www.hko.gov.hk",
+        "size_bytes": 2317049,
+        "producer": "Adobe PDF Library 9.9",
+        "r001_exit": 11,
+        "r001_flags": [
+          "PDF_OUT_OF_BOUNDS_TEXT",
+          "PDF_HIDDEN_STREAM_URI"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "HAN": 2014,
+          "LATIN": 2994
+        }
+      },
+      {
+        "sha256": "87830d1c5ccab4674dc369d346e4a3a7d017b96f7709893f778f7289ab62460a",
+        "lang_code": "zh",
+        "track_group": "primary_14",
+        "origin_type": "native_home_gov",
+        "source_domain": "www.hko.gov.hk",
+        "size_bytes": 14635817,
+        "producer": "Adobe Acrobat 10.0.0",
+        "r001_exit": 11,
+        "r001_flags": [
+          "PDF_CAMOUFLAGE_SAME_COLOR_TEXT"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_REPURPOSED_CODEPOINT",
+          "ENC_ZAWGYI_SUSPECTED",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "SCRIPT_BLOCK_DISALLOWED:ARABIC",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+          "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI",
+          "SCRIPT_BLOCK_DISALLOWED:GREEK",
+          "SCRIPT_BLOCK_DISALLOWED:HANGUL",
+          "SCRIPT_BLOCK_DISALLOWED:KHMER",
+          "SCRIPT_BLOCK_DISALLOWED:LAO",
+          "SCRIPT_BLOCK_DISALLOWED:MYANMAR",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "SCRIPT_BLOCK_DISALLOWED:THAI",
+          "SCRIPT_BLOCK_DISALLOWED:TIBETAN",
+          "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_REPURPOSED_CODEPOINT",
+          "ENC_ZAWGYI_SUSPECTED",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "scripts": {
+          "GREEK": 1254,
+          "HANGUL": 422,
+          "OTHER_NON_LATIN": 4409,
+          "MYANMAR": 186,
+          "LATIN": 77536,
+          "ARABIC": 1903,
+          "CYRILLIC": 2179,
+          "TIBETAN": 558,
+          "DEVANAGARI": 378,
+          "LAO": 287,
+          "THAI": 245,
+          "KHMER": 115,
+          "HIRAGANA": 1,
+          "HAN": 1
+        }
+      },
+      {
+        "sha256": "a87749cfbf1eab16f61cfeca41658e83b472f7839e3f2e888b3ff7dad462c47a",
+        "lang_code": "pt",
+        "track_group": "primary_14",
+        "origin_type": "native_home_gov",
+        "source_domain": "www.gov.br",
+        "size_bytes": 89763,
+        "producer": "Foxit PhantomPDF Printer Versão 6.0.4.1129",
+        "r001_exit": 0,
+        "r001_flags": [],
+        "r002_router_exit": 0,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": {
+          "LATIN": 1659,
+          "OTHER_NON_LATIN": 6
+        }
+      },
+      {
+        "sha256": "6ffe7e8a8189a777f5822b0f7d7c37ab9f17205eff278602df359e123fe5a69f",
+        "lang_code": "pt",
+        "track_group": "primary_14",
+        "origin_type": "native_home_gov",
+        "source_domain": "www.gov.br",
+        "size_bytes": 109385,
+        "producer": "Foxit PhantomPDF Printer Versão 6.0.4.1129",
+        "r001_exit": 0,
+        "r001_flags": [],
+        "r002_router_exit": 0,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": {
+          "LATIN": 21513,
+          "OTHER_NON_LATIN": 28
+        }
+      },
+      {
+        "sha256": "d19f8361fed23765eb4bf6d951c6f16aa481942a7f1b458c5bb49bdfa05fc71f",
+        "lang_code": "vi",
+        "track_group": "primary_14",
+        "origin_type": "international_public_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 485080,
+        "producer": "Mac OS X 10.6.8 Quartz PDFContext",
+        "r001_exit": 12,
+        "r001_flags": [
+          "PDF_STREAM_TRUNCATED"
+        ],
+        "r002_router_exit": 12,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "scripts": {
+          "LATIN": 9036
+        }
+      },
+      {
+        "sha256": "e7b581bb7671a3c73062e7da64faecdbfcd7dc025e52df631115ff3855afa804",
+        "lang_code": "ar",
+        "track_group": "adjacent_peripheral",
+        "origin_type": "international_public_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 223748,
+        "producer": "Adobe PDF Library 18.0",
+        "r001_exit": 10,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:ARABIC"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "ARABIC": 370,
+          "LATIN": 65
+        }
+      },
+      {
+        "sha256": "5afb0cc51288def78fc718f88e2393c7a45a1e5bdccf4974c4fc8758801d395b",
+        "lang_code": "ko",
+        "track_group": "primary_14",
+        "origin_type": "international_public_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 160711,
+        "producer": "Adobe PDF Library 18.0",
+        "r001_exit": 10,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "scripts": {
+          "HANGUL": 207,
+          "LATIN": 106
+        }
+      },
+      {
+        "sha256": "7c3aeeb1574e38b0646e722280675466277633aab86b80e3d6c7ccce1df3a612",
+        "lang_code": "ne",
+        "track_group": "primary_14",
+        "origin_type": "international_public_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 444804,
+        "producer": "Adobe PDF Library 18.0",
+        "r001_exit": 11,
+        "r001_flags": [
+          "PDF_OUT_OF_BOUNDS_TEXT",
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_ACROFORM_INFO",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 47
+        }
+      },
+      {
+        "sha256": "c3451ac6358274e69242fcb5760c0b9b60530299718dbbda4d0819cef6d17b84",
+        "lang_code": "pl",
+        "track_group": "adjacent_peripheral",
+        "origin_type": "international_public_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 141563,
+        "producer": "Adobe PDF Library 18.0",
+        "r001_exit": 10,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 10,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 612
+        }
+      },
+      {
+        "sha256": "3c5c616b261cf305cae2165e5fe566e2c4d19b4b6aaa4143fa6f66e6678941da",
+        "lang_code": "ru",
+        "track_group": "adjacent_peripheral",
+        "origin_type": "international_public_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 176921,
+        "producer": "Adobe PDF Library 18.0",
+        "r001_exit": 10,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 10,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "CYRILLIC": 502,
+          "LATIN": 107
+        }
+      },
+      {
+        "sha256": "991e46fcde91c6797e01449360d8c6b8c14ccc233f76da5bff4c9f3ed62106bd",
+        "lang_code": "sw",
+        "track_group": "adjacent_peripheral",
+        "origin_type": "international_public_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 139843,
+        "producer": "Adobe PDF Library 18.0",
+        "r001_exit": 10,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 483
+        }
+      },
+      {
+        "sha256": "7693e5668bee363d2cf50121f34728ecd9be80fedc905cb5949be8629d864d35",
+        "lang_code": "tl",
+        "track_group": "primary_14",
+        "origin_type": "international_public_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 135411,
+        "producer": "Adobe PDF Library 18.0",
+        "r001_exit": 10,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 10,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 551
+        }
+      },
+      {
+        "sha256": "87bb76322a2faca47f21369cfc7c3228f436ac11ac30ba84233faf9c4475ff25",
+        "lang_code": "uk",
+        "track_group": "adjacent_peripheral",
+        "origin_type": "international_public_gov",
+        "source_domain": "www.osha.gov",
+        "size_bytes": 181139,
+        "producer": "Adobe PDF Library 18.0",
+        "r001_exit": 10,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_URI",
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 10,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "CYRILLIC": 501,
+          "LATIN": 68
+        }
+      }
+    ]
+  },
+  "japan_origin_14lang_control": {
+    "group_label": "japan_origin_14lang",
+    "total_files": 28,
+    "r001_exit_distribution": {
+      "0": 21,
+      "11": 7
+    },
+    "r002_router_exit_distribution": {
+      "11": 28
+    },
+    "txt_strict_en_ja_exit_distribution": {
+      "0": 10,
+      "11": 18
+    },
+    "txt_expanded_pan_exit_distribution": {
+      "0": 18,
+      "11": 10
+    },
+    "pdf_r001_flag_counts": {
+      "PDF_SURFACE_URI_INFO": 12,
+      "PDF_SURFACE_OPENACTION_INFO": 8,
+      "PDF_HIDDEN_STREAM_AA": 4,
+      "PDF_HYBRID_TR3_INVISIBLE_TEXT": 2,
+      "PDF_DECODE_CAP_EXCEEDED": 2,
+      "PDF_HIGH_RISK_TOKEN:/JS": 2,
+      "PDF_CAMOUFLAGE_SAME_COLOR_TEXT": 1
+    },
+    "txt_strict_code_counts": {
+      "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 12,
+      "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN": 10,
+      "LANG_LATIN_NON_EN_JA_SUSPECTED": 4,
+      "UNKNOWN_LANGUAGE_VARIETY": 4,
+      "SCRIPT_BLOCK_DISALLOWED:CYRILLIC": 4,
+      "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI": 2,
+      "SCRIPT_BLOCK_DISALLOWED:THAI": 2,
+      "SCRIPT_BLOCK_DISALLOWED:KHMER": 2,
+      "ENC_ZAWGYI_NONCANONICAL_ORDER": 2,
+      "ENC_ZAWGYI_SUSPECTED": 2,
+      "ENC_ZAWGYI_VISUAL_ORDER": 2,
+      "SCRIPT_BLOCK_DISALLOWED:MYANMAR": 2,
+      "SCRIPT_BLOCK_DISALLOWED:HANGUL": 2,
+      "MULTIPLE_CLASSIFICATIONS_SUPPORTED": 1
+    },
+    "txt_pan_code_counts": {
+      "ENC_UTF8_TOKEN_INFLATION_RISK_INFO": 12,
+      "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN": 10,
+      "LANG_LATIN_NON_EN_JA_SUSPECTED": 4,
+      "UNKNOWN_LANGUAGE_VARIETY": 4,
+      "ENC_ZAWGYI_NONCANONICAL_ORDER": 2,
+      "ENC_ZAWGYI_SUSPECTED": 2,
+      "ENC_ZAWGYI_VISUAL_ORDER": 2,
+      "MULTIPLE_CLASSIFICATIONS_SUPPORTED": 1
+    },
+    "top_producers": {
+      "unknown": 15,
+      "Adobe PDF Library 15.0": 13
+    },
+    "by_language": {
+      "ja": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          11,
+          11
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          11,
+          11
+        ],
+        "txt_pan_exits": [
+          11,
+          11
+        ],
+        "pdf_r001_flags": [
+          "PDF_DECODE_CAP_EXCEEDED",
+          "PDF_HIDDEN_STREAM_AA",
+          "PDF_HIGH_RISK_TOKEN:/JS",
+          "PDF_HYBRID_TR3_INVISIBLE_TEXT",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": [
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN",
+          "OTHER_NON_LATIN"
+        ],
+        "producers": [
+          "unknown"
+        ]
+      },
+      "en": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          0,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          0,
+          0
+        ],
+        "txt_pan_exits": [
+          0,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [],
+        "txt_pan_codes": [],
+        "scripts": [
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "zh": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          0,
+          11
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          0,
+          0
+        ],
+        "txt_pan_exits": [
+          0,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_AA",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "txt_strict_codes": [],
+        "txt_pan_codes": [],
+        "scripts": [
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "vi": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          11,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          11,
+          11
+        ],
+        "txt_pan_exits": [
+          11,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_DECODE_CAP_EXCEEDED",
+          "PDF_HIDDEN_STREAM_AA",
+          "PDF_HYBRID_TR3_INVISIBLE_TEXT",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "txt_strict_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "txt_pan_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "scripts": [
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN",
+          "OTHER_NON_LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "tl": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          11,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          0,
+          0
+        ],
+        "txt_pan_exits": [
+          0,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "txt_strict_codes": [],
+        "txt_pan_codes": [],
+        "scripts": [
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "ne": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          11,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          11,
+          11
+        ],
+        "txt_pan_exits": [
+          11,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIDDEN_STREAM_AA",
+          "PDF_SURFACE_OPENACTION_INFO",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "scripts": [
+          "DEVANAGARI",
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN",
+          "OTHER_NON_LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "id": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          0,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          0,
+          0
+        ],
+        "txt_pan_exits": [
+          0,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [],
+        "txt_pan_codes": [],
+        "scripts": [
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "th": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          0,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          11,
+          11
+        ],
+        "txt_pan_exits": [
+          0,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+          "SCRIPT_BLOCK_DISALLOWED:THAI"
+        ],
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "scripts": [
+          "CYRILLIC",
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN",
+          "THAI"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "km": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          0,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          11,
+          11
+        ],
+        "txt_pan_exits": [
+          11,
+          11
+        ],
+        "pdf_r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "SCRIPT_BLOCK_DISALLOWED:KHMER",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "scripts": [
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "KHMER",
+          "LATIN",
+          "OTHER_NON_LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "my": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          0,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          11,
+          11
+        ],
+        "txt_pan_exits": [
+          11,
+          11
+        ],
+        "pdf_r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "SCRIPT_BLOCK_DISALLOWED:MYANMAR",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": [
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN",
+          "MYANMAR",
+          "OTHER_NON_LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "mn": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          0,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          11,
+          11
+        ],
+        "txt_pan_exits": [
+          0,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "txt_pan_codes": [],
+        "scripts": [
+          "CYRILLIC",
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "es": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          0,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          11,
+          0
+        ],
+        "txt_pan_exits": [
+          11,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": [
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN",
+          "OTHER_NON_LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "pt": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          0,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          11,
+          0
+        ],
+        "txt_pan_exits": [
+          11,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": [
+          "HAN",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN",
+          "OTHER_NON_LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      },
+      "ko": {
+        "files": 2,
+        "track_group": "primary_14",
+        "r001_exits": [
+          11,
+          0
+        ],
+        "r002_router_exits": [
+          11,
+          11
+        ],
+        "txt_strict_exits": [
+          11,
+          11
+        ],
+        "txt_pan_exits": [
+          0,
+          0
+        ],
+        "pdf_r001_flags": [
+          "PDF_HIGH_RISK_TOKEN:/JS",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+        ],
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "scripts": [
+          "HAN",
+          "HANGUL",
+          "HIRAGANA",
+          "KATAKANA",
+          "LATIN"
+        ],
+        "producers": [
+          "Adobe PDF Library 15.0",
+          "unknown"
+        ]
+      }
+    },
+    "records": [
+      {
+        "sha256": "15829e33b972192427df786b2a0a6e85195bf8058721a19f1ab596e588d839c3",
+        "lang_code": "ja",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 5016688,
+        "producer": "unknown",
+        "r001_exit": 11,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_AA",
+          "PDF_HYBRID_TR3_INVISIBLE_TEXT",
+          "PDF_DECODE_CAP_EXCEEDED",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": {
+          "LATIN": 583,
+          "HAN": 10746,
+          "KATAKANA": 6003,
+          "HIRAGANA": 10283,
+          "OTHER_NON_LATIN": 115
+        }
+      },
+      {
+        "sha256": "1eb3c926a4f5e40c1d113321e248bec11bcbc8ccd6b697354c0a7e31ef6c02a0",
+        "lang_code": "ja",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 4198979,
+        "producer": "unknown",
+        "r001_exit": 11,
+        "r001_flags": [
+          "PDF_HIGH_RISK_TOKEN:/JS",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": {
+          "LATIN": 633,
+          "HAN": 12267,
+          "KATAKANA": 5145,
+          "HIRAGANA": 16904,
+          "OTHER_NON_LATIN": 147
+        }
+      },
+      {
+        "sha256": "2e770ff0207abdc8deb48549a4a4671008b143dee14659d8497bed90e0a976ef",
+        "lang_code": "en",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 3959850,
+        "producer": "unknown",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 65061
+        }
+      },
+      {
+        "sha256": "cbe5bc7d9d6948f9ef7329ab866fba251d209404e399a0b16555633bf159e0a2",
+        "lang_code": "en",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 693188,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "KATAKANA": 591,
+          "HAN": 491,
+          "LATIN": 5469,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "a8e86adc6ad738e5570e0884e2879793b5a1925c8132d55cfbb6c9d1532d003d",
+        "lang_code": "zh",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 4031490,
+        "producer": "unknown",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 712,
+          "HAN": 17709
+        }
+      },
+      {
+        "sha256": "6acb161a86bf17b4167cf6463e508075f47b615627b1e3d8e2c19232f3a79fd9",
+        "lang_code": "zh",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 799531,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 11,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_AA"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "KATAKANA": 591,
+          "HAN": 1361,
+          "LATIN": 2326,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "9341783099024611502eebf02026d3988513c7034ad21ccc3bc8a5d7e1eba2d5",
+        "lang_code": "vi",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 5011897,
+        "producer": "unknown",
+        "r001_exit": 11,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_AA",
+          "PDF_HYBRID_TR3_INVISIBLE_TEXT",
+          "PDF_DECODE_CAP_EXCEEDED",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "scripts": {
+          "LATIN": 60043,
+          "KATAKANA": 1,
+          "OTHER_NON_LATIN": 6
+        }
+      },
+      {
+        "sha256": "6a6c5ce14000ec86d2d0e4d3ad7b49410a680bc06e7dc59343143b90a3fa28a9",
+        "lang_code": "vi",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 668997,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "scripts": {
+          "KATAKANA": 595,
+          "HAN": 490,
+          "LATIN": 5175,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "dbb4f50515b3ee44896e3c51e952315d7a13fa091418cddd3689329ee68de29b",
+        "lang_code": "tl",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 3962637,
+        "producer": "unknown",
+        "r001_exit": 11,
+        "r001_flags": [
+          "PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 77553
+        }
+      },
+      {
+        "sha256": "21022020b9046b6f92d8d7763bee6e000e7f82fa3ddb047e4bfe7d482e907bb7",
+        "lang_code": "tl",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 693900,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "KATAKANA": 595,
+          "HAN": 490,
+          "LATIN": 6014,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "19a8b37e478ae27386e49a34e9c037792458453488c5ad7d51e9d664085986bd",
+        "lang_code": "ne",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 3019680,
+        "producer": "unknown",
+        "r001_exit": 11,
+        "r001_flags": [
+          "PDF_HIDDEN_STREAM_AA",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "scripts": {
+          "LATIN": 6506,
+          "DEVANAGARI": 45396,
+          "OTHER_NON_LATIN": 1434
+        }
+      },
+      {
+        "sha256": "3646591a481d8197d290aa0a2814a23685658e6d6abe44bcacb0bc0d3b77c089",
+        "lang_code": "ne",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 351910,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:DEVANAGARI"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "scripts": {
+          "KATAKANA": 595,
+          "HAN": 490,
+          "DEVANAGARI": 3054,
+          "LATIN": 2326,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "0a110391e5df7413f5589a4bab46f0843a0498f25b43795c936f151c2518873f",
+        "lang_code": "id",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 3958500,
+        "producer": "unknown",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 70522
+        }
+      },
+      {
+        "sha256": "ca44b6ca363cc3550397601bb9666b1f027b18a3fb9669e303518c2786b8d48c",
+        "lang_code": "id",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 689997,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "KATAKANA": 597,
+          "HAN": 490,
+          "LATIN": 5875,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "7abb7c87bc8d269d1b9aa3f9d3d22d2b03cf3797e387349613bb491d6d18cacf",
+        "lang_code": "th",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 3031783,
+        "producer": "unknown",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+          "SCRIPT_BLOCK_DISALLOWED:THAI"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "scripts": {
+          "LATIN": 572,
+          "THAI": 69140,
+          "CYRILLIC": 2454
+        }
+      },
+      {
+        "sha256": "0ff17688d0a5bcbce845169215c9af8b6adac334f4183784ec092d0a67de223f",
+        "lang_code": "th",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 368712,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC",
+          "SCRIPT_BLOCK_DISALLOWED:THAI"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "scripts": {
+          "KATAKANA": 593,
+          "HAN": 490,
+          "THAI": 3775,
+          "CYRILLIC": 94,
+          "LATIN": 2326,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "489898444a876aa88bdff62288097ace3530d9f8407bb275ff7399c7d51782d4",
+        "lang_code": "km",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 3002314,
+        "producer": "unknown",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "SCRIPT_BLOCK_DISALLOWED:KHMER",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "LANG_LATIN_NON_EN_JA_SUSPECTED",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+          "UNKNOWN_LANGUAGE_VARIETY"
+        ],
+        "scripts": {
+          "LATIN": 3004,
+          "KHMER": 68905,
+          "OTHER_NON_LATIN": 290
+        }
+      },
+      {
+        "sha256": "c2cf54541d01a1b4a125cb6f87598c72408562545bd4b32b280e04cbcee5d009",
+        "lang_code": "km",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 309996,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:KHMER",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": {
+          "KATAKANA": 595,
+          "HAN": 490,
+          "KHMER": 4789,
+          "OTHER_NON_LATIN": 16,
+          "LATIN": 2476,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "afb99ad00ed4ffb79f9034edfc6353795489336e078751f1579ad9bc4906b5f1",
+        "lang_code": "my",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 2982248,
+        "producer": "unknown",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "SCRIPT_BLOCK_DISALLOWED:MYANMAR",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": {
+          "LATIN": 746,
+          "MYANMAR": 78563,
+          "OTHER_NON_LATIN": 9
+        }
+      },
+      {
+        "sha256": "9660bf2f589fd8e97130c3c041b8a8fa10da098bef171cc4cc9f9d9456d695b3",
+        "lang_code": "my",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 316325,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "SCRIPT_BLOCK_DISALLOWED:MYANMAR",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "ENC_ZAWGYI_NONCANONICAL_ORDER",
+          "ENC_ZAWGYI_SUSPECTED",
+          "ENC_ZAWGYI_VISUAL_ORDER",
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": {
+          "KATAKANA": 594,
+          "HAN": 490,
+          "MYANMAR": 6428,
+          "OTHER_NON_LATIN": 81,
+          "LATIN": 2395,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "f891e6fa7ff0c95db407a5e15f85b4e33e969046bf61d23da31060f5b1126a43",
+        "lang_code": "mn",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 3023933,
+        "producer": "unknown",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "LATIN": 508,
+          "CYRILLIC": 71374
+        }
+      },
+      {
+        "sha256": "6ff47dbf9d6af9ab695271c41fa172a24712468ed23f8b215488adcfaeea4ffd",
+        "lang_code": "mn",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 285017,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:CYRILLIC"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "KATAKANA": 595,
+          "HAN": 490,
+          "CYRILLIC": 3383,
+          "LATIN": 2326,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "da9e58aa9f2c62c6e06e410e782d963eb2fe9b50e2194f0564e08f33af0ed5d5",
+        "lang_code": "es",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 2079169,
+        "producer": "unknown",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_OPENACTION_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": {
+          "LATIN": 78580,
+          "OTHER_NON_LATIN": 4
+        }
+      },
+      {
+        "sha256": "0edb5da2589e27cb8a574ba8c46eb524239db2899046fd453be73230d21a20dc",
+        "lang_code": "es",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 305922,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "KATAKANA": 595,
+          "HAN": 492,
+          "LATIN": 6297,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "66f500b69e806a0f79cdf12b41b372fc1888431cca9b6fff429d19d0335216f6",
+        "lang_code": "pt",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 2080127,
+        "producer": "unknown",
+        "r001_exit": 0,
+        "r001_flags": [
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "txt_pan_exit": 11,
+        "txt_pan_codes": [
+          "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+        ],
+        "scripts": {
+          "LATIN": 73474,
+          "OTHER_NON_LATIN": 4
+        }
+      },
+      {
+        "sha256": "feb5cb7837d58a3e84af3e349eb7cdf4d66ea90b874c880a01b418d90d269512",
+        "lang_code": "pt",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 309786,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 0,
+        "txt_strict_codes": [],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [],
+        "scripts": {
+          "KATAKANA": 600,
+          "HAN": 490,
+          "LATIN": 6163,
+          "HIRAGANA": 44
+        }
+      },
+      {
+        "sha256": "6310930caf0d181e2028ada0983d4e7832619fe21bb361ac66ccc123ea437844",
+        "lang_code": "ko",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 4811252,
+        "producer": "unknown",
+        "r001_exit": 11,
+        "r001_flags": [
+          "PDF_HIGH_RISK_TOKEN:/JS",
+          "PDF_SURFACE_URI_INFO"
+        ],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "scripts": {
+          "LATIN": 664,
+          "HANGUL": 25076
+        }
+      },
+      {
+        "sha256": "faae12296832c58958875289554abee5ef472309679eee2d69bae84da77dc549",
+        "lang_code": "ko",
+        "track_group": "primary_14",
+        "origin_type": "japan_origin_14lang",
+        "source_domain": "www.mhlw.go.jp",
+        "size_bytes": 672045,
+        "producer": "Adobe PDF Library 15.0",
+        "r001_exit": 0,
+        "r001_flags": [],
+        "r002_router_exit": 11,
+        "txt_strict_exit": 11,
+        "txt_strict_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+          "SCRIPT_BLOCK_DISALLOWED:HANGUL"
+        ],
+        "txt_pan_exit": 0,
+        "txt_pan_codes": [
+          "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+        ],
+        "scripts": {
+          "KATAKANA": 591,
+          "HAN": 492,
+          "HANGUL": 1045,
+          "LATIN": 2326,
+          "HIRAGANA": 44
+        }
+      }
+    ]
+  },
+  "native_vs_japan_origin_diff": {
+    "en": {
+      "pan_r001_exits": [
+        10,
+        10
+      ],
+      "jp_r001_exits": [
+        0,
+        0
+      ],
+      "pan_txt_strict_exits": [
+        0,
+        0
+      ],
+      "jp_txt_strict_exits": [
+        0,
+        0
+      ],
+      "pan_txt_pan_exits": [
+        0,
+        0
+      ],
+      "jp_txt_pan_exits": [
+        0,
+        0
+      ],
+      "pan_r001_flags": [
+        "PDF_HIDDEN_STREAM_URI",
+        "PDF_SURFACE_ACROFORM_INFO",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "jp_r001_flags": [
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "pan_txt_pan_codes": [],
+      "jp_txt_pan_codes": []
+    },
+    "es": {
+      "pan_r001_exits": [
+        10
+      ],
+      "jp_r001_exits": [
+        0,
+        0
+      ],
+      "pan_txt_strict_exits": [
+        0
+      ],
+      "jp_txt_strict_exits": [
+        11,
+        0
+      ],
+      "pan_txt_pan_exits": [
+        0
+      ],
+      "jp_txt_pan_exits": [
+        11,
+        0
+      ],
+      "pan_r001_flags": [
+        "PDF_HIDDEN_STREAM_URI",
+        "PDF_SURFACE_ACROFORM_INFO",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "jp_r001_flags": [
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "pan_txt_pan_codes": [],
+      "jp_txt_pan_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ]
+    },
+    "ja": {
+      "pan_r001_exits": [
+        12
+      ],
+      "jp_r001_exits": [
+        11,
+        11
+      ],
+      "pan_txt_strict_exits": [
+        0
+      ],
+      "jp_txt_strict_exits": [
+        11,
+        11
+      ],
+      "pan_txt_pan_exits": [
+        0
+      ],
+      "jp_txt_pan_exits": [
+        11,
+        11
+      ],
+      "pan_r001_flags": [
+        "PDF_ENCRYPTED"
+      ],
+      "jp_r001_flags": [
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HIGH_RISK_TOKEN:/JS",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "pan_txt_pan_codes": [],
+      "jp_txt_pan_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ]
+    },
+    "ko": {
+      "pan_r001_exits": [
+        10
+      ],
+      "jp_r001_exits": [
+        11,
+        0
+      ],
+      "pan_txt_strict_exits": [
+        11
+      ],
+      "jp_txt_strict_exits": [
+        11,
+        11
+      ],
+      "pan_txt_pan_exits": [
+        0
+      ],
+      "jp_txt_pan_exits": [
+        0,
+        0
+      ],
+      "pan_r001_flags": [
+        "PDF_HIDDEN_STREAM_URI",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "jp_r001_flags": [
+        "PDF_HIGH_RISK_TOKEN:/JS",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "pan_txt_pan_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+      ],
+      "jp_txt_pan_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO"
+      ]
+    },
+    "ne": {
+      "pan_r001_exits": [
+        11
+      ],
+      "jp_r001_exits": [
+        11,
+        0
+      ],
+      "pan_txt_strict_exits": [
+        0
+      ],
+      "jp_txt_strict_exits": [
+        11,
+        11
+      ],
+      "pan_txt_pan_exits": [
+        0
+      ],
+      "jp_txt_pan_exits": [
+        11,
+        0
+      ],
+      "pan_r001_flags": [
+        "PDF_HIDDEN_STREAM_URI",
+        "PDF_OUT_OF_BOUNDS_TEXT",
+        "PDF_SURFACE_ACROFORM_INFO",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "jp_r001_flags": [
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_SURFACE_OPENACTION_INFO",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "pan_txt_pan_codes": [],
+      "jp_txt_pan_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ]
+    },
+    "pt": {
+      "pan_r001_exits": [
+        0,
+        0
+      ],
+      "jp_r001_exits": [
+        0,
+        0
+      ],
+      "pan_txt_strict_exits": [
+        11,
+        11
+      ],
+      "jp_txt_strict_exits": [
+        11,
+        0
+      ],
+      "pan_txt_pan_exits": [
+        11,
+        11
+      ],
+      "jp_txt_pan_exits": [
+        11,
+        0
+      ],
+      "pan_r001_flags": [],
+      "jp_r001_flags": [
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "pan_txt_pan_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ],
+      "jp_txt_pan_codes": [
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN"
+      ]
+    },
+    "tl": {
+      "pan_r001_exits": [
+        10
+      ],
+      "jp_r001_exits": [
+        11,
+        0
+      ],
+      "pan_txt_strict_exits": [
+        0
+      ],
+      "jp_txt_strict_exits": [
+        0,
+        0
+      ],
+      "pan_txt_pan_exits": [
+        0
+      ],
+      "jp_txt_pan_exits": [
+        0,
+        0
+      ],
+      "pan_r001_flags": [
+        "PDF_HIDDEN_STREAM_URI",
+        "PDF_SURFACE_OPENACTION_INFO"
+      ],
+      "jp_r001_flags": [
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "pan_txt_pan_codes": [],
+      "jp_txt_pan_codes": []
+    },
+    "vi": {
+      "pan_r001_exits": [
+        12
+      ],
+      "jp_r001_exits": [
+        11,
+        0
+      ],
+      "pan_txt_strict_exits": [
+        11
+      ],
+      "jp_txt_strict_exits": [
+        11,
+        11
+      ],
+      "pan_txt_pan_exits": [
+        0
+      ],
+      "jp_txt_pan_exits": [
+        11,
+        0
+      ],
+      "pan_r001_flags": [
+        "PDF_STREAM_TRUNCATED"
+      ],
+      "jp_r001_flags": [
+        "PDF_DECODE_CAP_EXCEEDED",
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_HYBRID_TR3_INVISIBLE_TEXT",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "pan_txt_pan_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "jp_txt_pan_codes": [
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ]
+    },
+    "zh": {
+      "pan_r001_exits": [
+        11,
+        11
+      ],
+      "jp_r001_exits": [
+        0,
+        11
+      ],
+      "pan_txt_strict_exits": [
+        0,
+        11
+      ],
+      "jp_txt_strict_exits": [
+        0,
+        0
+      ],
+      "pan_txt_pan_exits": [
+        0,
+        11
+      ],
+      "jp_txt_pan_exits": [
+        0,
+        0
+      ],
+      "pan_r001_flags": [
+        "PDF_CAMOUFLAGE_SAME_COLOR_TEXT",
+        "PDF_HIDDEN_STREAM_URI",
+        "PDF_OUT_OF_BOUNDS_TEXT"
+      ],
+      "jp_r001_flags": [
+        "PDF_HIDDEN_STREAM_AA",
+        "PDF_SURFACE_URI_INFO"
+      ],
+      "pan_txt_pan_codes": [
+        "ENC_UTF8_TOKEN_INFLATION_RISK_INFO",
+        "ENC_ZAWGYI_REPURPOSED_CODEPOINT",
+        "ENC_ZAWGYI_SUSPECTED",
+        "LANG_LATIN_NON_EN_JA_SUSPECTED",
+        "MULTIPLE_CLASSIFICATIONS_SUPPORTED",
+        "SCRIPT_BLOCK_DISALLOWED:OTHER_NON_LATIN",
+        "SCRIPT_MIXED_HOMOGLYPH_CONFUSABLE",
+        "UNKNOWN_LANGUAGE_VARIETY"
+      ],
+      "jp_txt_pan_codes": []
+    }
+  }
+}

@@ -4,7 +4,7 @@
 - **Repository**: `Yamrail/yr-blind-quarantine-bandog` (Private — Human Gate for `git push` and `--visibility public`)
 - **Code Base Commit (`CODE_BASE_SHA`)**: `8fa82466bc9152519a9b6078a0a390527e222e9e`
 - **License**: `GNU AGPL-3.0-only` (Issue #7 closed; 7 open Issues `#1`–`#6`, `#8`)
-- **External Corpus Location**: `G:\マイドライブ\BanDog_Corpus_Archive` (Outside Git / Git 管理外)
+- **External Corpus Location**: `<EXTERNAL_CORPUS_ARCHIVE>` (Outside Git / Git 管理外)
 
 ## 1. Jxiv 3-Document Trio Deliverables (Verified in `paper/`)
 
