@@ -372,7 +372,7 @@ The SHA-256 values of the 36 frozen files (including the finalized code baseline
 | File | SHA-256 |
 | :-- | :-- |
 | `LICENSE` | `1aa87fff0d0a5174f43259c320b7082de75698c6628bd5cdaa9c9fff533e126f` |
-| `README.md` | `3fededddfda3f811a9510d0edc5086ceb22357d3e08b16adb75163330ddf4985` |
+| `README.md` | `acaf019fc83b6022ee778ba5b665552760e6080c563308877b21ab86483359c8` |
 | `schemas/verdict_schema.json` | `5a1f8ed705540c8b480d07cc5e730ccad189b7c026a0ba20422da68b78f83500` |
 | `src/yr_bandog/__init__.py` | `06b1418b15faeae50f496d5f59d6259f4d4d7fb4dcadbd1e0d3928bb7d9d2b43` |
 | `src/yr_bandog/cli.py` | `0e2baf38e913e378a9c8f13272679797ad1e6fb28f9677ce1fc707f7928bab8d` |

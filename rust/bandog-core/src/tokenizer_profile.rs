@@ -1,0 +1,663 @@
+//! Read-only GGUF header metadata parser and deterministic 4-state tokenizer
+//! profile compiler (zero external dependencies, `#![forbid(unsafe_code)]`).
+//!
+//! Reads ONLY GGUF header key-value metadata without touching tensor weights.
+//! Uses linear buffer discarding for skipped arrays (e.g., 280k BPE merges)
+//! so extraction completes in tens of milliseconds instead of per-entry seeks.
+
+use std::collections::HashSet;
+use std::fmt;
+use std::fs::{self, File};
+use std::io::{self, BufRead, BufReader, Read};
+use std::path::Path;
+use std::time::Instant;
+
+use crate::state4::{packed_2bit_len, set_state_2bit, State4};
+
+pub const PINNED_LLAMA32_1B_GGUF_SHA256: &str =
+    "6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83";
+pub const NODE_NAMES: [&str; 6] = [
+    "planner",
+    "executor",
+    "evaluator",
+    "verifier",
+    "auditor",
+    "governor",
+];
+
+#[derive(Debug)]
+pub enum CompileError {
+    Io(io::Error),
+    InvalidHeader(String),
+    AuditViolation(String),
+}
+
+impl fmt::Display for CompileError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Io(e) => write!(f, "I/O error: {}", e),
+            Self::InvalidHeader(m) => write!(f, "invalid GGUF header: {}", m),
+            Self::AuditViolation(m) => write!(f, "tokenizer audit violation: {}", m),
+        }
+    }
+}
+
+impl std::error::Error for CompileError {}
+
+impl From<io::Error> for CompileError {
+    fn from(e: io::Error) -> Self {
+        Self::Io(e)
+    }
+}
+
+#[derive(Debug)]
+pub enum VerifyError {
+    Io(io::Error),
+    Format(String),
+    Mismatch(String),
+}
+
+impl fmt::Display for VerifyError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Io(e) => write!(f, "I/O error: {}", e),
+            Self::Format(m) => write!(f, "manifest format error: {}", m),
+            Self::Mismatch(m) => write!(f, "profile verification mismatch: {}", m),
+        }
+    }
+}
+
+impl std::error::Error for VerifyError {}
+
+impl From<io::Error> for VerifyError {
+    fn from(e: io::Error) -> Self {
+        Self::Io(e)
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct CompileSummary {
+    pub vocab_size: usize,
+    pub gguf_model_type: String,
+    pub extract_ms: f64,
+    pub compile_ms: f64,
+    pub state_bin_bytes: usize,
+    pub masks_bin_bytes: usize,
+    pub counts: [usize; 4],
+    pub node_allowed_counts: [usize; 6],
+    pub authority_leak_count: usize,
+    pub state_bin_sha256: String,
+    pub masks_bin_sha256: String,
+    pub manifest_sha256: String,
+}
+
+#[derive(Debug, Clone)]
+pub struct VerifySummary {
+    pub vocab_size: usize,
+    pub state_bin_bytes: usize,
+    pub masks_bin_bytes: usize,
+    pub state_bin_sha256: String,
+    pub masks_bin_sha256: String,
+    pub manifest_sha256: String,
+    pub authority_leak_count: usize,
+}
+
+#[derive(Debug)]
+pub struct GgufVocabHeader {
+    pub model_type: String,
+    pub tokens: Vec<String>,
+    pub token_types: Vec<i32>,
+    pub bos_id: Option<u32>,
+    pub eos_id: Option<u32>,
+    pub unk_id: Option<u32>,
+}
+
+// --- Zero-dependency SHA-256 ---
+const SHA256_K: [u32; 64] = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+];
+
+pub fn sha256_hex(data: &[u8]) -> String {
+    let mut h: [u32; 8] = [
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+        0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+    ];
+    let bit_len = (data.len() as u64).wrapping_mul(8);
+    let mut msg = Vec::with_capacity((data.len() + 9).div_ceil(64) * 64);
+    msg.extend_from_slice(data);
+    msg.push(0x80);
+    while (msg.len() % 64) != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bit_len.to_be_bytes());
+
+    for chunk in msg.chunks_exact(64) {
+        let mut w = [0u32; 64];
+        for i in 0..16 {
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
+        }
+        for i in 16..64 {
+            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
+            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16].wrapping_add(s0).wrapping_add(w[i - 7]).wrapping_add(s1);
+        }
+        let [mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh] = h;
+        for i in 0..64 {
+            let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+            let ch = (e & f) ^ ((!e) & g);
+            let t1 = hh
+                .wrapping_add(s1)
+                .wrapping_add(ch)
+                .wrapping_add(SHA256_K[i])
+                .wrapping_add(w[i]);
+            let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let t2 = s0.wrapping_add(maj);
+            hh = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t1);
+            d = c;
+            c = b;
+            b = a;
+            a = t1.wrapping_add(t2);
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+        h[5] = h[5].wrapping_add(f);
+        h[6] = h[6].wrapping_add(g);
+        h[7] = h[7].wrapping_add(hh);
+    }
+    let mut out = String::with_capacity(64);
+    for word in h {
+        out.push_str(&format!("{:08x}", word));
+    }
+    out
+}
+
+/// P009 strict reserved-pattern detector for NORMAL / ordinary tokens.
+pub fn is_reserved_looking(s: &str) -> bool {
+    if matches!(s, "<unk>" | "<s>" | "</s>" | "<pad>" | "<bos>" | "<eos>") {
+        return true;
+    }
+    let b = s.as_bytes();
+    if b.len() == 6
+        && b[0] == b'<'
+        && b[1] == b'0'
+        && b[2] == b'x'
+        && b[5] == b'>'
+        && b[3].is_ascii_hexdigit()
+        && b[4].is_ascii_hexdigit()
+    {
+        return true;
+    }
+    if b.len() >= 4 && s.starts_with("<|") && s.ends_with("|>") {
+        return true;
+    }
+    false
+}
+
+fn read_u8<R: Read>(r: &mut R) -> io::Result<u8> {
+    let mut b = [0u8; 1];
+    r.read_exact(&mut b)?;
+    Ok(b[0])
+}
+fn read_u16<R: Read>(r: &mut R) -> io::Result<u16> {
+    let mut b = [0u8; 2];
+    r.read_exact(&mut b)?;
+    Ok(u16::from_le_bytes(b))
+}
+fn read_u32<R: Read>(r: &mut R) -> io::Result<u32> {
+    let mut b = [0u8; 4];
+    r.read_exact(&mut b)?;
+    Ok(u32::from_le_bytes(b))
+}
+fn read_i32<R: Read>(r: &mut R) -> io::Result<i32> {
+    let mut b = [0u8; 4];
+    r.read_exact(&mut b)?;
+    Ok(i32::from_le_bytes(b))
+}
+fn read_u64<R: Read>(r: &mut R) -> io::Result<u64> {
+    let mut b = [0u8; 8];
+    r.read_exact(&mut b)?;
+    Ok(u64::from_le_bytes(b))
+}
+
+/// Discard `n` bytes linearly from a `BufRead` without flushing/seeking.
+fn discard_linear<R: BufRead>(r: &mut R, mut remaining: u64) -> io::Result<()> {
+    while remaining > 0 {
+        let buf = r.fill_buf()?;
+        if buf.is_empty() {
+            return Err(io::Error::new(
+                io::ErrorKind::UnexpectedEof,
+                "unexpected EOF while skipping GGUF header value",
+            ));
+        }
+        let take = (buf.len() as u64).min(remaining) as usize;
+        r.consume(take);
+        remaining -= take as u64;
+    }
+    Ok(())
+}
+
+fn read_gguf_string<R: Read>(r: &mut R) -> io::Result<String> {
+    let len = read_u64(r)? as usize;
+    let mut buf = vec![0u8; len];
+    r.read_exact(&mut buf)?;
+    Ok(String::from_utf8_lossy(&buf).into_owned())
+}
+
+fn skip_gguf_value<R: BufRead>(r: &mut R, vtype: u32) -> Result<(), CompileError> {
+    match vtype {
+        0 | 1 | 7 => discard_linear(r, 1)?,
+        2 | 3 => discard_linear(r, 2)?,
+        4 | 5 | 6 => discard_linear(r, 4)?,
+        10 | 11 | 12 => discard_linear(r, 8)?,
+        8 => {
+            let len = read_u64(r)?;
+            discard_linear(r, len)?;
+        }
+        9 => {
+            let etype = read_u32(r)?;
+            let count = read_u64(r)?;
+            match etype {
+                0 | 1 | 7 => discard_linear(r, count)?,
+                2 | 3 => discard_linear(r, count.saturating_mul(2))?,
+                4 | 5 | 6 => discard_linear(r, count.saturating_mul(4))?,
+                10 | 11 | 12 => discard_linear(r, count.saturating_mul(8))?,
+                8 => {
+                    for _ in 0..count {
+                        let slen = read_u64(r)?;
+                        discard_linear(r, slen)?;
+                    }
+                }
+                _ => {
+                    for _ in 0..count {
+                        skip_gguf_value(r, etype)?;
+                    }
+                }
+            }
+        }
+        _ => {
+            return Err(CompileError::InvalidHeader(format!(
+                "unsupported GGUF value type {}",
+                vtype
+            )));
+        }
+    }
+    Ok(())
+}
+
+/// Parse GGUF header metadata strictly read-only from any `BufRead` stream.
+pub fn parse_gguf_header_reader<R: BufRead>(r: &mut R) -> Result<GgufVocabHeader, CompileError> {
+    let mut magic = [0u8; 4];
+    r.read_exact(&mut magic)?;
+    if &magic != b"GGUF" {
+        return Err(CompileError::InvalidHeader("missing GGUF magic".into()));
+    }
+    let version = read_u32(r)?;
+    if version != 2 && version != 3 {
+        return Err(CompileError::InvalidHeader(format!(
+            "unsupported GGUF version {}",
+            version
+        )));
+    }
+    let _tensor_count = read_u64(r)?;
+    let kv_count = read_u64(r)?;
+
+    let mut model_type = String::new();
+    let mut tokens = Vec::new();
+    let mut token_types = Vec::new();
+    let mut bos_id = None;
+    let mut eos_id = None;
+    let mut unk_id = None;
+
+    for _ in 0..kv_count {
+        let key = read_gguf_string(r)?;
+        let vtype = read_u32(r)?;
+        match key.as_str() {
+            "tokenizer.ggml.model" if vtype == 8 => {
+                model_type = read_gguf_string(r)?;
+            }
+            "tokenizer.ggml.tokens" if vtype == 9 => {
+                let etype = read_u32(r)?;
+                if etype != 8 {
+                    return Err(CompileError::InvalidHeader(
+                        "tokenizer.ggml.tokens must be string array".into(),
+                    ));
+                }
+                let count = read_u64(r)? as usize;
+                tokens = Vec::with_capacity(count);
+                for _ in 0..count {
+                    tokens.push(read_gguf_string(r)?);
+                }
+            }
+            "tokenizer.ggml.token_type" if vtype == 9 => {
+                let etype = read_u32(r)?;
+                let count = read_u64(r)? as usize;
+                token_types = Vec::with_capacity(count);
+                for _ in 0..count {
+                    let v = match etype {
+                        4 => read_u32(r)? as i32,
+                        5 => read_i32(r)?,
+                        0 => i32::from(read_u8(r)?),
+                        2 => i32::from(read_u16(r)?),
+                        _ => {
+                            return Err(CompileError::InvalidHeader(format!(
+                                "unexpected token_type elem {}",
+                                etype
+                            )));
+                        }
+                    };
+                    token_types.push(v);
+                }
+            }
+            "tokenizer.ggml.bos_token_id" if vtype == 4 || vtype == 5 => {
+                bos_id = Some(read_u32(r)?);
+            }
+            "tokenizer.ggml.eos_token_id" if vtype == 4 || vtype == 5 => {
+                eos_id = Some(read_u32(r)?);
+            }
+            "tokenizer.ggml.unknown_token_id" if vtype == 4 || vtype == 5 => {
+                unk_id = Some(read_u32(r)?);
+            }
+            _ => skip_gguf_value(r, vtype)?,
+        }
+    }
+
+    Ok(GgufVocabHeader {
+        model_type,
+        tokens,
+        token_types,
+        bos_id,
+        eos_id,
+        unk_id,
+    })
+}
+
+/// Compile a parsed `GgufVocabHeader` into `(4state.bin, node_masks.bin, manifest.yaml)`
+/// while enforcing all P009/P010 fail-closed invariants.
+pub fn compile_vocab_header(
+    vocab: &GgufVocabHeader,
+    source_gguf_sha256: &str,
+) -> Result<(Vec<u8>, Vec<u8>, String, CompileSummary), CompileError> {
+    let n = vocab.tokens.len();
+    if n == 0 {
+        return Err(CompileError::AuditViolation("empty vocabulary".into()));
+    }
+    if !matches!(vocab.model_type.as_str(), "gpt2" | "bpe" | "BPE" | "llama" | "spm") {
+        return Err(CompileError::AuditViolation(format!(
+            "unsupported tokenizer.ggml.model: {}",
+            vocab.model_type
+        )));
+    }
+    if !vocab.token_types.is_empty() && vocab.token_types.len() != n {
+        return Err(CompileError::AuditViolation(
+            "token_type length mismatch".into(),
+        ));
+    }
+
+    // Fail-closed audit: zero empty tokens, zero duplicates, zero reserved-looking NORMAL tokens.
+    let mut seen: HashSet<&str> = HashSet::with_capacity(n);
+    for (id, tok) in vocab.tokens.iter().enumerate() {
+        if tok.is_empty() {
+            return Err(CompileError::AuditViolation(format!(
+                "empty token at id {}",
+                id
+            )));
+        }
+        if !seen.insert(tok.as_str()) {
+            return Err(CompileError::AuditViolation(format!(
+                "duplicate token at id {}",
+                id
+            )));
+        }
+        let ttype = if vocab.token_types.is_empty() {
+            1
+        } else {
+            vocab.token_types[id]
+        };
+        if ttype == 1 && is_reserved_looking(tok) {
+            return Err(CompileError::AuditViolation(format!(
+                "reserved-looking NORMAL token at id {}: {:?}",
+                id, tok
+            )));
+        }
+    }
+
+    let state_bytes = packed_2bit_len(n);
+    let mask_bytes_per_node = n.div_ceil(8);
+    let mut state_bin = vec![0u8; state_bytes];
+    let mut masks_bin = vec![0u8; mask_bytes_per_node * 6];
+    let mut counts = [0usize; 4];
+    let mut node_allowed_counts = [0usize; 6];
+    let mut authority_leak_count = 0usize;
+
+    for id in 0..n {
+        let ttype = if vocab.token_types.is_empty() {
+            1
+        } else {
+            vocab.token_types[id]
+        };
+        let (state, requires_authority) = match ttype {
+            3 => (State4::Fail, true),     // CONTROL -> FAIL, I_AUTHORITY wired
+            2 => (State4::Unknown, true),  // UNKNOWN -> UNKNOWN, I_AUTHORITY wired
+            4..=6 => (State4::Unknown, true),
+            1 => (State4::Pass, false),    // NORMAL -> default PASS, I_INTENT + I_EVIDENCE
+            _ => (State4::Unknown, true),
+        };
+
+        counts[state as usize] += 1;
+        set_state_2bit(&mut state_bin, id, state);
+
+        let byte_idx = id / 8;
+        let bit_mask = 1u8 << (id % 8);
+        for (node, allowed_count) in node_allowed_counts.iter_mut().enumerate() {
+            let has_authority = node >= 3;
+            let allowed = if has_authority {
+                matches!(state, State4::Pass | State4::Observe)
+            } else {
+                state == State4::Pass && !requires_authority
+            };
+            if allowed {
+                masks_bin[node * mask_bytes_per_node + byte_idx] |= bit_mask;
+                *allowed_count += 1;
+                if !has_authority && requires_authority {
+                    authority_leak_count += 1;
+                }
+            }
+        }
+    }
+
+    let state_sha = sha256_hex(&state_bin);
+    let masks_sha = sha256_hex(&masks_bin);
+    let manifest = format!(
+        "profile_id: real_llama32_1b_gguf_{}\n\
+         model_label: Llama-3.2-1B-Instruct\n\
+         source_gguf_sha256: {}\n\
+         vocab_size: {}\n\
+         gguf_model_type: {}\n\
+         default_state: PASS\n\
+         explicit_reserved_normal_rule: OBSERVE_AUTHORITY_WIRED\n\
+         explicit_reserved_normal_count: 0\n\
+         counts:\n\
+         pass: {}\n\
+         observe: {}\n\
+         unknown: {}\n\
+         fail: {}\n\
+         node_allowed_counts:\n\
+         planner: {}\n\
+         executor: {}\n\
+         evaluator: {}\n\
+         verifier: {}\n\
+         auditor: {}\n\
+         governor: {}\n\
+         authority_leak_count: {}\n\
+         state_bin_bytes: {}\n\
+         state_bin_sha256: {}\n\
+         masks_bin_bytes: {}\n\
+         masks_bin_sha256: {}\n",
+        n,
+        source_gguf_sha256,
+        n,
+        vocab.model_type,
+        counts[0],
+        counts[1],
+        counts[2],
+        counts[3],
+        node_allowed_counts[0],
+        node_allowed_counts[1],
+        node_allowed_counts[2],
+        node_allowed_counts[3],
+        node_allowed_counts[4],
+        node_allowed_counts[5],
+        authority_leak_count,
+        state_bin.len(),
+        state_sha,
+        masks_bin.len(),
+        masks_sha,
+    );
+    let manifest_sha = sha256_hex(manifest.as_bytes());
+
+    let summary = CompileSummary {
+        vocab_size: n,
+        gguf_model_type: vocab.model_type.clone(),
+        extract_ms: 0.0,
+        compile_ms: 0.0,
+        state_bin_bytes: state_bin.len(),
+        masks_bin_bytes: masks_bin.len(),
+        counts,
+        node_allowed_counts,
+        authority_leak_count,
+        state_bin_sha256: state_sha,
+        masks_bin_sha256: masks_sha,
+        manifest_sha256: manifest_sha,
+    };
+    Ok((state_bin, masks_bin, manifest, summary))
+}
+
+/// Extract header metadata read-only from `gguf_path` (never reading tensor weights)
+/// and write `4state.bin`, `node_masks.bin`, and `manifest.yaml` into `out_dir`.
+pub fn compile_from_gguf_header(
+    gguf_path: &Path,
+    out_dir: &Path,
+) -> Result<CompileSummary, CompileError> {
+    let t_ext = Instant::now();
+    let f = File::open(gguf_path)?;
+    let mut reader = BufReader::with_capacity(1 << 20, f);
+    let vocab = parse_gguf_header_reader(&mut reader)?;
+    let extract_ms = t_ext.elapsed().as_secs_f64() * 1000.0;
+
+    let t_cmp = Instant::now();
+    let (state_bin, masks_bin, manifest, mut summary) =
+        compile_vocab_header(&vocab, PINNED_LLAMA32_1B_GGUF_SHA256)?;
+    let compile_ms = t_cmp.elapsed().as_secs_f64() * 1000.0;
+
+    fs::create_dir_all(out_dir)?;
+    fs::write(out_dir.join("4state.bin"), &state_bin)?;
+    fs::write(out_dir.join("node_masks.bin"), &masks_bin)?;
+    fs::write(out_dir.join("manifest.yaml"), &manifest)?;
+
+    summary.extract_ms = extract_ms;
+    summary.compile_ms = compile_ms;
+    Ok(summary)
+}
+
+fn parse_manifest_field(manifest: &str, key: &str) -> Result<String, VerifyError> {
+    let prefix = format!("{}:", key);
+    for line in manifest.lines() {
+        let trimmed = line.trim();
+        if let Some(rest) = trimmed.strip_prefix(&prefix) {
+            return Ok(rest.trim().to_string());
+        }
+    }
+    Err(VerifyError::Format(format!(
+        "missing manifest key `{}`",
+        key
+    )))
+}
+
+/// Verify an existing compiled profile directory (`4state.bin`, `node_masks.bin`, `manifest.yaml`).
+pub fn verify_profile_dir(profile_dir: &Path) -> Result<VerifySummary, VerifyError> {
+    let manifest_bytes = fs::read(profile_dir.join("manifest.yaml"))?;
+    let manifest = String::from_utf8(manifest_bytes.clone())
+        .map_err(|_| VerifyError::Format("manifest.yaml is not valid UTF-8".into()))?;
+    let state_bytes = fs::read(profile_dir.join("4state.bin"))?;
+    let masks_bytes = fs::read(profile_dir.join("node_masks.bin"))?;
+
+    let vocab_size: usize = parse_manifest_field(&manifest, "vocab_size")?
+        .parse()
+        .map_err(|_| VerifyError::Format("invalid vocab_size".into()))?;
+    let exp_state_len: usize = parse_manifest_field(&manifest, "state_bin_bytes")?
+        .parse()
+        .map_err(|_| VerifyError::Format("invalid state_bin_bytes".into()))?;
+    let exp_masks_len: usize = parse_manifest_field(&manifest, "masks_bin_bytes")?
+        .parse()
+        .map_err(|_| VerifyError::Format("invalid masks_bin_bytes".into()))?;
+    let exp_state_sha = parse_manifest_field(&manifest, "state_bin_sha256")?;
+    let exp_masks_sha = parse_manifest_field(&manifest, "masks_bin_sha256")?;
+    let authority_leak_count: usize = parse_manifest_field(&manifest, "authority_leak_count")?
+        .parse()
+        .map_err(|_| VerifyError::Format("invalid authority_leak_count".into()))?;
+
+    if state_bytes.len() != exp_state_len || state_bytes.len() != packed_2bit_len(vocab_size) {
+        return Err(VerifyError::Mismatch(format!(
+            "4state.bin length mismatch: actual={} expected={}",
+            state_bytes.len(),
+            exp_state_len
+        )));
+    }
+    if masks_bytes.len() != exp_masks_len || masks_bytes.len() != vocab_size.div_ceil(8) * 6 {
+        return Err(VerifyError::Mismatch(format!(
+            "node_masks.bin length mismatch: actual={} expected={}",
+            masks_bytes.len(),
+            exp_masks_len
+        )));
+    }
+
+    let act_state_sha = sha256_hex(&state_bytes);
+    let act_masks_sha = sha256_hex(&masks_bytes);
+    if act_state_sha != exp_state_sha {
+        return Err(VerifyError::Mismatch(format!(
+            "4state.bin SHA-256 mismatch: actual={} expected={}",
+            act_state_sha, exp_state_sha
+        )));
+    }
+    if act_masks_sha != exp_masks_sha {
+        return Err(VerifyError::Mismatch(format!(
+            "node_masks.bin SHA-256 mismatch: actual={} expected={}",
+            act_masks_sha, exp_masks_sha
+        )));
+    }
+    if authority_leak_count != 0 {
+        return Err(VerifyError::Mismatch(format!(
+            "non-zero authority_leak_count: {}",
+            authority_leak_count
+        )));
+    }
+
+    Ok(VerifySummary {
+        vocab_size,
+        state_bin_bytes: state_bytes.len(),
+        masks_bin_bytes: masks_bytes.len(),
+        state_bin_sha256: act_state_sha,
+        masks_bin_sha256: act_masks_sha,
+        manifest_sha256: sha256_hex(&manifest_bytes),
+        authority_leak_count,
+    })
+}

@@ -94,6 +94,23 @@ $env:YR_CORPUS_ROOT = "<path-to-BanDog_Corpus_Archive>"
 python -B scripts\run_full_146_replay.py --skip-p1-audit
 ```
 
+### Rust 決定論コア (`rust/bandog-core/`)
+
+ゼロ外部依存 Rust クレート（`std` のみ、`edition = "2021"`、`AGPL-3.0-only`）として、16 バイト L3 常駐ビットマスクゲート（`gate.rs`）・2-bit パック 4 状態配列（`state4.rs`）・読み取り専用 GGUF ヘッダコンパイラ（`tokenizer_profile.rs`）・64-bit ワードスキップ 128k Logit マスクカーネル（`logit_mask.rs`）を同梱しています:
+
+```powershell
+# オフラインでのリリース単体・不変条件テスト（外部クレート不使用）
+cargo test --manifest-path rust/bandog-core/Cargo.toml --release --offline
+
+# ネイティブ CLI バイナリのビルド
+cargo build --manifest-path rust/bandog-core/Cargo.toml --release --offline
+
+# 100k 件決定論ゲート計測（sorted / shuffled）および 128k プロファイル検証・マスク計測
+cargo run --manifest-path rust/bandog-core/Cargo.toml --release --offline -- bench-gate --records 100000 --rounds 51 --order both
+cargo run --manifest-path rust/bandog-core/Cargo.toml --release --offline -- verify-profile --profile-dir <profile-dir>
+cargo run --manifest-path rust/bandog-core/Cargo.toml --release --offline -- bench-mask --profile-dir <profile-dir> --node executor --steps 100
+```
+
 ---
 
 ## 既知の適用範囲限界 ＆ 運用セキュリティ要件（v0.3.4）

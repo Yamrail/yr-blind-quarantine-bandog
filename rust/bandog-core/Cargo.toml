@@ -1,0 +1,14 @@
+[package]
+name = "bandog-core"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "Zero-dependency deterministic bitmask gate, 4-state tokenizer profile compiler, and 128k logit-mask kernel for BanDog."
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

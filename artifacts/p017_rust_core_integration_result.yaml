@@ -1,0 +1,129 @@
+spec_id: YAMRAIL-ANTIGRAVITY-RUST-CORE-PUBLIC-INTEGRATION-P017
+version: "0.1.0"
+date: "2026-12-17"
+target_repo: "https://github.com/Yamrail/yr-blind-quarantine-bandog"
+base_commit: "c485af7921bb5df4137f3823db5adfec931cad6e"
+license: "AGPL-3.0-only"
+final_judgment: HUMAN_REVIEW_REQUIRED
+verdict: READY_FOR_HUMAN_APPROVAL
+
+crate_files:
+  - path: "rust/bandog-core/Cargo.toml"
+    dependencies_count: 0
+    edition: "2021"
+  - path: "rust/bandog-core/src/lib.rs"
+    unsafe_policy: "#[forbid(unsafe_code)] on gate, state4, tokenizer_profile, logit_mask; isolated private gate_hw module for x86_64 popcnt trampoline"
+  - path: "rust/bandog-core/src/gate_hw.rs"
+    role: "Audited x86_64 #[target_feature(enable = \"popcnt\")] trampoline under runtime CPUID guard"
+  - path: "rust/bandog-core/src/gate.rs"
+    public_symbols:
+      - "pub struct CompactRecord (size = 16 bytes; 100k records = 1.6 MB L3-resident)"
+      - "pub fn eval_bitmask_and_eq(&[CompactRecord], &[u64; 256], &mut [u8]) -> usize"
+      - "pub fn eval_bitmask_sw_only(&[CompactRecord], &[u64; 256], &mut [u8]) -> usize"
+      - "pub fn eval_bitmask_runtime_dispatch(&[CompactRecord], &[u64; 256], &mut [u8]) -> usize"
+      - "pub fn eval_current_if(&[CompactRecord], &[u64; 256], &mut [u8]) -> usize"
+  - path: "rust/bandog-core/src/state4.rs"
+    public_symbols:
+      - "pub enum State4 { Pass = 0, Observe = 1, Unknown = 2, Fail = 3 }"
+      - "pub fn set_state_2bit(buf: &mut [u8], token_id: usize, state: State4)"
+      - "pub fn get_state_2bit(buf: &[u8], token_id: usize) -> State4"
+      - "pub fn merge_token_state(default_state: State4, explicit_rules: &[State4]) -> State4"
+  - path: "rust/bandog-core/src/tokenizer_profile.rs"
+    public_symbols:
+      - "pub fn compile_from_gguf_header(gguf_path: &Path, out_dir: &Path) -> Result<CompileSummary, CompileError>"
+      - "pub fn verify_profile_dir(profile_dir: &Path) -> Result<VerifySummary, VerifyError>"
+  - path: "rust/bandog-core/src/logit_mask.rs"
+    public_symbols:
+      - "pub fn apply_logit_mask_word_skip_branchless(logits: &mut [f32], node_mask_words: &[u64])"
+      - "pub fn apply_logit_mask_if(logits: &mut [f32], node_mask_words: &[u64])"
+      - "pub fn apply_logit_mask_branchless(logits: &mut [f32], node_mask_words: &[u64])"
+  - path: "rust/bandog-core/src/main.rs"
+    unsafe_policy: "#![forbid(unsafe_code)]"
+    subcommands: ["verify-profile", "compile-gguf", "bench-gate", "bench-mask"]
+  - path: "rust/bandog-core/tests/containment_invariants.rs"
+    unsafe_policy: "#![forbid(unsafe_code)]"
+
+verification_gates:
+  VG-01_RUST_TEST:
+    status: PASS
+    command: "cargo test --manifest-path rust/bandog-core/Cargo.toml --release --offline"
+    tests_passed: 6
+    tests_failed: 0
+    warnings: 0
+
+  VG-02_PROFILE_BIT_EXACT:
+    status: PASS
+    vocab_size: 128256
+    gguf_model_type: "gpt2"
+    extract_ms: 30.287
+    compile_ms: 11.403
+    extract_speedup_note: "Linear BufRead discard reduced 280k merge-skip extraction from 32,696ms (P010) to 30.287ms (<50ms target)."
+    four_state_bin_bytes: 32064
+    four_state_bin_sha256: "fdb3802d56c88db4e2a24ce20b400d8d0f702336d1cae77f4c565276b2f24c02"
+    node_masks_bin_bytes: 96192
+    node_masks_bin_sha256: "1ebf62194dc2f476a63633d83caf6e58dc18b1c0e2ec18ce2fd0797f9cca6eca"
+    manifest_yaml_sha256: "e603c5e77adf4578fb36b3eeb846880ac8d811a56ec6dd9f5851cbbb9b3442a5"
+    bit_exact_match_with_p010_and_hf: true
+    verify_profile_dir_status: PASS
+    authority_leak_count: 0
+
+  VG-03_DISASM_BRANCHLESS_CHECK:
+    status: PASS
+    tool: "MSVC dumpbin /DISASM on release bandog-core.exe"
+    eval_bitmask_and_eq:
+      total_instructions: 27
+      total_jumps: 2
+      data_dependent_inner_branches: 0
+      setcc_insns: 2
+      note: "Only empty-slice guard (je) + loop backedge (jne); zero data-dependent branches."
+    eval_bitmask_sw_only:
+      total_instructions: 58
+      total_jumps: 3
+      data_dependent_inner_branches: 0
+      popcnt_insns: 0
+      setcc_insns: 2
+    eval_current_if:
+      total_instructions: 63
+      total_jumps: 10
+      setcc_insns: 0
+
+  VG-04_BENCH_SANITY:
+    status: PASS
+    gate_100k_51_rounds:
+      mismatches: 0
+      pass_count: 32733
+      sorted:
+        CURRENT_IF:               { median_us: 423.400, p99_us: 519.800, ns_per_rec: 4.234, m_rec_s: 236.183 }
+        BITMASK_SW_ONLY:          { median_us: 246.900, p99_us: 256.800, ns_per_rec: 2.469, m_rec_s: 405.022 }
+        BITMASK_RUNTIME_DISPATCH: { median_us: 164.500, p99_us: 217.000, ns_per_rec: 1.645, m_rec_s: 607.903 }
+        BITMASK_AND_EQ:           { median_us: 97.000,  p99_us: 101.700, ns_per_rec: 0.970, m_rec_s: 1030.928 }
+      shuffled:
+        CURRENT_IF:               { median_us: 938.300, p99_us: 1189.200, ns_per_rec: 9.383, m_rec_s: 106.576 }
+        BITMASK_SW_ONLY:          { median_us: 259.800, p99_us: 413.700,  ns_per_rec: 2.598, m_rec_s: 384.911 }
+        BITMASK_RUNTIME_DISPATCH: { median_us: 327.200, p99_us: 529.600,  ns_per_rec: 3.272, m_rec_s: 305.623 }
+        BITMASK_AND_EQ:           { median_us: 96.500,  p99_us: 101.100,  ns_per_rec: 0.965, m_rec_s: 1036.269 }
+      shuffled_speedup_and_eq_vs_if: 9.72
+      and_eq_order_invariance_ratio: 0.995
+    logit_mask_128k_executor_100steps_x_101batches:
+      vocab_size: 128256
+      mismatches: 0
+      forbidden_leaks: 0
+      allowed_mods: 0
+      WORD_SKIP_BRANCHLESS: { median_us: 1.923,   p99_us: 2.484,   ns_per_token: 0.015, overhead_pct_vs_cpu_60_4ms: 0.0032, overhead_pct_vs_igpu_92_0ms: 0.0021 }
+      IF:                   { median_us: 51.905,  p99_us: 96.335,  ns_per_token: 0.405 }
+      BRANCHLESS:           { median_us: 102.332, p99_us: 133.909, ns_per_token: 0.798 }
+      word_skip_speedup_vs_if: 26.99
+      word_skip_speedup_vs_branchless: 53.21
+
+  VG-05_PYTHON_AND_BILINGUAL_REGRESSION:
+    status: PASS
+    python_unit_tests: "Ran 91 tests in 124.025s — OK (6/6 SLM smoke + 39-file E2E replay, 20 probes, 0 leaks)"
+    bilingual_invariants: "PASS 27 / FAIL 0 (frozen-sha-JA/EN 36/36 files match after README.md SHA sync)"
+
+  VG-06_REPO_HYGIENE:
+    status: PASS
+    tracked_binaries_or_weights: 0
+    target_dir_ignored: true
+    local_path_or_secret_leaks: 0
+    public_push_performed: false
+    awaiting_human_approval_for: ["git commit + push origin main", "HF mirror sync YamRail/bandog-slm-containment-bench/repo_snapshot/"]

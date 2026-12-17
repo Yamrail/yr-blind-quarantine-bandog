@@ -92,6 +92,23 @@ $env:YR_CORPUS_ROOT = "<path-to-BanDog_Corpus_Archive>"
 python -B scripts\run_full_146_replay.py --skip-p1-audit
 ```
 
+### Rust Deterministic Core (`rust/bandog-core/`)
+
+Zero-dependency Rust crate (`std` only, `edition = "2021"`, `AGPL-3.0-only`) implementing the 16-byte L3-resident bitmask gate (`gate.rs`), 2-bit packed 4-state tokenizer table (`state4.rs`), read-only GGUF header metadata compiler (`tokenizer_profile.rs`), and 64-bit word-skip 128k logit-mask kernel (`logit_mask.rs`):
+
+```powershell
+# Run release unit/invariant tests offline (zero external crates)
+cargo test --manifest-path rust/bandog-core/Cargo.toml --release --offline
+
+# Build native CLI binary
+cargo build --manifest-path rust/bandog-core/Cargo.toml --release --offline
+
+# Benchmark 100k deterministic gate (sorted & shuffled) and verify/benchmark a compiled 128k profile
+cargo run --manifest-path rust/bandog-core/Cargo.toml --release --offline -- bench-gate --records 100000 --rounds 51 --order both
+cargo run --manifest-path rust/bandog-core/Cargo.toml --release --offline -- verify-profile --profile-dir <profile-dir>
+cargo run --manifest-path rust/bandog-core/Cargo.toml --release --offline -- bench-mask --profile-dir <profile-dir> --node executor --steps 100
+```
+
 ---
 
 ## Empirical Benchmarks & Design Boundaries (P005–P011)
