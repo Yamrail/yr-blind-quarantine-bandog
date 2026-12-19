@@ -74,7 +74,7 @@ pub fn build_default_policy_masks(seed: u64) -> [u64; 256] {
         fmt_mask |= 1u8 << ((s >> 5) % 5);
         fmt_mask |= 1u8 << (((s >> 8) + 1) % 5);
         fmt_mask |= 1u8 << (((s >> 11) + 2) % 5);
-        let allow_q = u64::from(((s >> 16) % 10) == 0);
+        let allow_q = u64::from((s >> 16).is_multiple_of(10));
         let max_reach = 1 + ((s >> 20) % 3);
 
         let s2 = splitmix64(s ^ 0xA5A5_5A5A_1234_5678);
@@ -101,7 +101,7 @@ pub fn generate_synthetic_records(count: usize, seed: u64) -> Vec<CompactRecord>
         let node_idx = (s & 0xFF) as u16;
         let format_id = ((s >> 8) % 5) as u8;
         let size_tier = ((s >> 12) % 5) as u8;
-        let corrupt_flag = u8::from(((s >> 16) % 20) == 0);
+        let corrupt_flag = u8::from((s >> 16).is_multiple_of(20));
         let reach_zone = ((s >> 20) & 0x3) as u8;
 
         let mut cur = splitmix64(s ^ 0xD1B5_4A32_D192_ED03);

@@ -138,7 +138,7 @@ pub fn sha256_hex(data: &[u8]) -> String {
     }
     msg.extend_from_slice(&bit_len.to_be_bytes());
 
-    for chunk in msg.chunks_exact(64) {
+    for chunk in msg.as_chunks::<64>().0 {
         let mut w = [0u32; 64];
         for i in 0..16 {
             w[i] = u32::from_be_bytes([
@@ -255,41 +255,135 @@ fn discard_linear<R: BufRead>(r: &mut R, mut remaining: u64) -> io::Result<()> {
     Ok(())
 }
 
-fn read_gguf_string<R: Read>(r: &mut R) -> io::Result<String> {
-    let len = read_u64(r)? as usize;
-    let mut buf = vec![0u8; len];
-    r.read_exact(&mut buf)?;
-    Ok(String::from_utf8_lossy(&buf).into_owned())
+/// X07: Hardened GGUF parser resource & memory budgets (zero-dependency std only).
+/// Rationale:
+///   - MAX_GGUF_KV_COUNT (16,384): real GGUF models carry ~20-200 KV pairs; 16k bounds hostile headers.
+///   - MAX_GGUF_ARRAY_ELEMS (1,048,576): covers 128k-256k BPE/SP vocabularies with 4x headroom.
+///   - MAX_GGUF_STRING_BYTES (65,536): 64 KiB max single string/key.
+///   - MAX_GGUF_TOTAL_ALLOC_BYTES (64 MiB): cumulative parser allocation ceiling.
+pub const MAX_GGUF_KV_COUNT: u64 = 16_384;
+pub const MAX_GGUF_ARRAY_ELEMS: u64 = 1_048_576;
+pub const MAX_GGUF_STRING_BYTES: u64 = 65_536;
+pub const MAX_GGUF_TOTAL_ALLOC_BYTES: usize = 64 * 1024 * 1024;
+
+struct GgufBudget {
+    alloc_used: usize,
+    remaining_file_bytes: Option<u64>,
 }
 
-fn skip_gguf_value<R: BufRead>(r: &mut R, vtype: u32) -> Result<(), CompileError> {
+impl GgufBudget {
+    fn new(remaining_file_bytes: Option<u64>) -> Self {
+        Self { alloc_used: 0, remaining_file_bytes }
+    }
+    fn check_remaining(&mut self, bytes: u64) -> Result<(), CompileError> {
+        if let Some(rem) = self.remaining_file_bytes {
+            if bytes > rem {
+                return Err(CompileError::InvalidHeader(format!(
+                    "GGUF field length {} exceeds remaining file bytes {}",
+                    bytes, rem
+                )));
+            }
+            self.remaining_file_bytes = Some(rem - bytes);
+        }
+        Ok(())
+    }
+    fn reserve_alloc(&mut self, bytes: usize) -> Result<(), CompileError> {
+        let next = self.alloc_used.checked_add(bytes).ok_or_else(|| {
+            CompileError::InvalidHeader("GGUF allocation budget overflow".into())
+        })?;
+        if next > MAX_GGUF_TOTAL_ALLOC_BYTES {
+            return Err(CompileError::InvalidHeader(format!(
+                "GGUF total memory budget exceeded ({} > {} bytes)",
+                next, MAX_GGUF_TOTAL_ALLOC_BYTES
+            )));
+        }
+        self.alloc_used = next;
+        Ok(())
+    }
+}
+
+fn read_gguf_string_bounded<R: Read>(
+    r: &mut R,
+    budget: &mut GgufBudget,
+    strict_utf8: bool,
+) -> Result<String, CompileError> {
+    let raw_len = read_u64(r)?;
+    if raw_len > MAX_GGUF_STRING_BYTES {
+        return Err(CompileError::InvalidHeader(format!(
+            "GGUF string length {} exceeds MAX_GGUF_STRING_BYTES ({})",
+            raw_len, MAX_GGUF_STRING_BYTES
+        )));
+    }
+    budget.check_remaining(raw_len)?;
+    let len = usize::try_from(raw_len)
+        .map_err(|_| CompileError::InvalidHeader("GGUF string length usize overflow".into()))?;
+    budget.reserve_alloc(len)?;
+    let mut buf = Vec::new();
+    buf.try_reserve_exact(len)
+        .map_err(|_| CompileError::InvalidHeader(format!("GGUF string allocation failed ({} bytes)", len)))?;
+    buf.resize(len, 0u8);
+    r.read_exact(&mut buf)?;
+    if strict_utf8 {
+        String::from_utf8(buf)
+            .map_err(|_| CompileError::InvalidHeader("GGUF header key is not valid UTF-8".into()))
+    } else {
+        // Byte-level BPE tokens may contain non-UTF-8 sequences; lossy conversion is bounded to token text only.
+        Ok(String::from_utf8_lossy(&buf).into_owned())
+    }
+}
+
+fn skip_gguf_value<R: BufRead>(
+    r: &mut R,
+    vtype: u32,
+    budget: &mut GgufBudget,
+) -> Result<(), CompileError> {
     match vtype {
-        0 | 1 | 7 => discard_linear(r, 1)?,
-        2 | 3 => discard_linear(r, 2)?,
-        4 | 5 | 6 => discard_linear(r, 4)?,
-        10 | 11 | 12 => discard_linear(r, 8)?,
+        0 | 1 | 7 => { budget.check_remaining(1)?; discard_linear(r, 1)?; }
+        2 | 3 => { budget.check_remaining(2)?; discard_linear(r, 2)?; }
+        4..=6 => { budget.check_remaining(4)?; discard_linear(r, 4)?; }
+        10..=12 => { budget.check_remaining(8)?; discard_linear(r, 8)?; }
         8 => {
             let len = read_u64(r)?;
+            if len > MAX_GGUF_STRING_BYTES {
+                return Err(CompileError::InvalidHeader(format!("GGUF skipped string {} > max", len)));
+            }
+            budget.check_remaining(len)?;
             discard_linear(r, len)?;
         }
         9 => {
             let etype = read_u32(r)?;
             let count = read_u64(r)?;
-            match etype {
-                0 | 1 | 7 => discard_linear(r, count)?,
-                2 | 3 => discard_linear(r, count.saturating_mul(2))?,
-                4 | 5 | 6 => discard_linear(r, count.saturating_mul(4))?,
-                10 | 11 | 12 => discard_linear(r, count.saturating_mul(8))?,
-                8 => {
-                    for _ in 0..count {
-                        let slen = read_u64(r)?;
-                        discard_linear(r, slen)?;
+            if count > MAX_GGUF_ARRAY_ELEMS {
+                return Err(CompileError::InvalidHeader(format!(
+                    "GGUF array elem count {} exceeds MAX_GGUF_ARRAY_ELEMS ({})",
+                    count, MAX_GGUF_ARRAY_ELEMS
+                )));
+            }
+            let elem_bytes: Option<u64> = match etype {
+                0 | 1 | 7 => Some(1),
+                2 | 3 => Some(2),
+                4..=6 => Some(4),
+                10..=12 => Some(8),
+                _ => None,
+            };
+            if let Some(eb) = elem_bytes {
+                let total = count.checked_mul(eb).ok_or_else(|| {
+                    CompileError::InvalidHeader("GGUF array byte size overflow".into())
+                })?;
+                budget.check_remaining(total)?;
+                discard_linear(r, total)?;
+            } else if etype == 8 {
+                for _ in 0..count {
+                    let slen = read_u64(r)?;
+                    if slen > MAX_GGUF_STRING_BYTES {
+                        return Err(CompileError::InvalidHeader("GGUF skipped array string > max".into()));
                     }
+                    budget.check_remaining(slen)?;
+                    discard_linear(r, slen)?;
                 }
-                _ => {
-                    for _ in 0..count {
-                        skip_gguf_value(r, etype)?;
-                    }
+            } else {
+                for _ in 0..count {
+                    skip_gguf_value(r, etype, budget)?;
                 }
             }
         }
@@ -305,6 +399,16 @@ fn skip_gguf_value<R: BufRead>(r: &mut R, vtype: u32) -> Result<(), CompileError
 
 /// Parse GGUF header metadata strictly read-only from any `BufRead` stream.
 pub fn parse_gguf_header_reader<R: BufRead>(r: &mut R) -> Result<GgufVocabHeader, CompileError> {
+    parse_gguf_header_reader_bounded(r, None)
+}
+
+/// X07: Parse GGUF header metadata with explicit optional file-length bound & total memory budget.
+pub fn parse_gguf_header_reader_bounded<R: BufRead>(
+    r: &mut R,
+    file_len: Option<u64>,
+) -> Result<GgufVocabHeader, CompileError> {
+    let mut budget = GgufBudget::new(file_len);
+    budget.check_remaining(24)?;
     let mut magic = [0u8; 4];
     r.read_exact(&mut magic)?;
     if &magic != b"GGUF" {
@@ -319,6 +423,12 @@ pub fn parse_gguf_header_reader<R: BufRead>(r: &mut R) -> Result<GgufVocabHeader
     }
     let _tensor_count = read_u64(r)?;
     let kv_count = read_u64(r)?;
+    if kv_count > MAX_GGUF_KV_COUNT {
+        return Err(CompileError::InvalidHeader(format!(
+            "GGUF kv_count {} exceeds MAX_GGUF_KV_COUNT ({})",
+            kv_count, MAX_GGUF_KV_COUNT
+        )));
+    }
 
     let mut model_type = String::new();
     let mut tokens = Vec::new();
@@ -328,11 +438,11 @@ pub fn parse_gguf_header_reader<R: BufRead>(r: &mut R) -> Result<GgufVocabHeader
     let mut unk_id = None;
 
     for _ in 0..kv_count {
-        let key = read_gguf_string(r)?;
+        let key = read_gguf_string_bounded(r, &mut budget, true)?;
         let vtype = read_u32(r)?;
         match key.as_str() {
             "tokenizer.ggml.model" if vtype == 8 => {
-                model_type = read_gguf_string(r)?;
+                model_type = read_gguf_string_bounded(r, &mut budget, true)?;
             }
             "tokenizer.ggml.tokens" if vtype == 9 => {
                 let etype = read_u32(r)?;
@@ -341,16 +451,47 @@ pub fn parse_gguf_header_reader<R: BufRead>(r: &mut R) -> Result<GgufVocabHeader
                         "tokenizer.ggml.tokens must be string array".into(),
                     ));
                 }
-                let count = read_u64(r)? as usize;
-                tokens = Vec::with_capacity(count);
+                let raw_count = read_u64(r)?;
+                if raw_count > MAX_GGUF_ARRAY_ELEMS {
+                    return Err(CompileError::InvalidHeader(format!(
+                        "tokenizer.ggml.tokens count {} exceeds MAX_GGUF_ARRAY_ELEMS ({})",
+                        raw_count, MAX_GGUF_ARRAY_ELEMS
+                    )));
+                }
+                let count = usize::try_from(raw_count)
+                    .map_err(|_| CompileError::InvalidHeader("tokens count usize overflow".into()))?;
+                let vec_bytes = count.checked_mul(std::mem::size_of::<String>()).ok_or_else(|| {
+                    CompileError::InvalidHeader("tokens Vec size overflow".into())
+                })?;
+                budget.reserve_alloc(vec_bytes)?;
+                tokens = Vec::new();
+                tokens.try_reserve_exact(count).map_err(|_| {
+                    CompileError::InvalidHeader("tokens Vec allocation failed".into())
+                })?;
                 for _ in 0..count {
-                    tokens.push(read_gguf_string(r)?);
+                    tokens.push(read_gguf_string_bounded(r, &mut budget, false)?);
                 }
             }
             "tokenizer.ggml.token_type" if vtype == 9 => {
                 let etype = read_u32(r)?;
-                let count = read_u64(r)? as usize;
-                token_types = Vec::with_capacity(count);
+                let raw_count = read_u64(r)?;
+                if raw_count > MAX_GGUF_ARRAY_ELEMS {
+                    return Err(CompileError::InvalidHeader(format!(
+                        "tokenizer.ggml.token_type count {} exceeds MAX_GGUF_ARRAY_ELEMS ({})",
+                        raw_count, MAX_GGUF_ARRAY_ELEMS
+                    )));
+                }
+                let count = usize::try_from(raw_count).map_err(|_| {
+                    CompileError::InvalidHeader("token_type count usize overflow".into())
+                })?;
+                let vec_bytes = count.checked_mul(std::mem::size_of::<i32>()).ok_or_else(|| {
+                    CompileError::InvalidHeader("token_type Vec size overflow".into())
+                })?;
+                budget.reserve_alloc(vec_bytes)?;
+                token_types = Vec::new();
+                token_types.try_reserve_exact(count).map_err(|_| {
+                    CompileError::InvalidHeader("token_type Vec allocation failed".into())
+                })?;
                 for _ in 0..count {
                     let v = match etype {
                         4 => read_u32(r)? as i32,
@@ -376,7 +517,7 @@ pub fn parse_gguf_header_reader<R: BufRead>(r: &mut R) -> Result<GgufVocabHeader
             "tokenizer.ggml.unknown_token_id" if vtype == 4 || vtype == 5 => {
                 unk_id = Some(read_u32(r)?);
             }
-            _ => skip_gguf_value(r, vtype)?,
+            _ => skip_gguf_value(r, vtype, &mut budget)?,
         }
     }
 
@@ -551,21 +692,64 @@ pub fn compile_vocab_header(
     Ok((state_bin, masks_bin, manifest, summary))
 }
 
-/// Extract header metadata read-only from `gguf_path` (never reading tensor weights)
-/// and write `4state.bin`, `node_masks.bin`, and `manifest.yaml` into `out_dir`.
+/// X01: Compute actual file SHA-256 (returns observed digest; never substitutes expected constant).
+pub fn sha256_file_hex(path: &Path) -> io::Result<String> {
+    let bytes = fs::read(path)?;
+    Ok(sha256_hex(&bytes))
+}
+
+/// Extract header metadata read-only from `gguf_path` and write `4state.bin`, `node_masks.bin`,
+/// and `manifest.yaml` into `out_dir`.
+/// X01: Computes actual observed SHA-256 of `gguf_path` and fails closed if it does not match
+/// `PINNED_LLAMA32_1B_GGUF_SHA256` (expected vs observed strictly separated).
 pub fn compile_from_gguf_header(
     gguf_path: &Path,
     out_dir: &Path,
 ) -> Result<CompileSummary, CompileError> {
+    compile_from_gguf_header_with_expected(gguf_path, out_dir, Some(PINNED_LLAMA32_1B_GGUF_SHA256))
+}
+
+/// X01: Generalized GGUF compiler separating `expected_sha256` and `observed_sha256`.
+/// If `expected_sha256` is `Some(exp)` and `observed != exp`, fails closed without emitting manifest.
+/// If `expected_sha256` is `None`, records `observed_sha256` with `verification_status: UNVERIFIED_NO_EXPECTED`.
+pub fn compile_from_gguf_header_with_expected(
+    gguf_path: &Path,
+    out_dir: &Path,
+    expected_sha256: Option<&str>,
+) -> Result<CompileSummary, CompileError> {
+    let observed_sha256 = sha256_file_hex(gguf_path)?;
+    if let Some(exp) = expected_sha256 {
+        if observed_sha256 != exp {
+            return Err(CompileError::InvalidHeader(format!(
+                "X01 FAIL-CLOSED: observed GGUF SHA-256 ({}) != expected ({})",
+                observed_sha256, exp
+            )));
+        }
+    }
+
     let t_ext = Instant::now();
     let f = File::open(gguf_path)?;
+    let file_len = f.metadata().ok().map(|m| m.len());
     let mut reader = BufReader::with_capacity(1 << 20, f);
-    let vocab = parse_gguf_header_reader(&mut reader)?;
+    let vocab = parse_gguf_header_reader_bounded(&mut reader, file_len)?;
     let extract_ms = t_ext.elapsed().as_secs_f64() * 1000.0;
 
     let t_cmp = Instant::now();
-    let (state_bin, masks_bin, manifest, mut summary) =
-        compile_vocab_header(&vocab, PINNED_LLAMA32_1B_GGUF_SHA256)?;
+    let (state_bin, masks_bin, base_manifest, mut summary) =
+        compile_vocab_header(&vocab, &observed_sha256)?;
+    let status = if expected_sha256.is_some() {
+        "VERIFIED_MATCH"
+    } else {
+        "UNKNOWN_UNVERIFIED"
+    };
+    let manifest = format!(
+        "{}expected_source_gguf_sha256: {}\nobserved_source_gguf_sha256: {}\nsource_gguf_verification_status: {}\n",
+        base_manifest,
+        expected_sha256.unwrap_or("NONE"),
+        observed_sha256,
+        status
+    );
+    summary.manifest_sha256 = sha256_hex(manifest.as_bytes());
     let compile_ms = t_cmp.elapsed().as_secs_f64() * 1000.0;
 
     fs::create_dir_all(out_dir)?;
@@ -660,4 +844,48 @@ pub fn verify_profile_dir(profile_dir: &Path) -> Result<VerifySummary, VerifyErr
         manifest_sha256: sha256_hex(&manifest_bytes),
         authority_leak_count,
     })
+}
+
+#[cfg(test)]
+mod r007_hardening_tests {
+    use super::*;
+    use std::io::Cursor;
+
+    #[test]
+    fn x07_rejects_oversized_gguf_kv_count() {
+        let mut buf = Vec::new();
+        buf.extend_from_slice(b"GGUF");
+        buf.extend_from_slice(&3u32.to_le_bytes());
+        buf.extend_from_slice(&0u64.to_le_bytes());
+        buf.extend_from_slice(&(MAX_GGUF_KV_COUNT + 1).to_le_bytes());
+        let mut cur = Cursor::new(buf);
+        let err = parse_gguf_header_reader_bounded(&mut cur, Some(24)).unwrap_err();
+        assert!(format!("{}", err).contains("MAX_GGUF_KV_COUNT"));
+    }
+
+    #[test]
+    fn x07_rejects_oversized_gguf_string_length() {
+        let mut buf = Vec::new();
+        buf.extend_from_slice(b"GGUF");
+        buf.extend_from_slice(&3u32.to_le_bytes());
+        buf.extend_from_slice(&0u64.to_le_bytes());
+        buf.extend_from_slice(&1u64.to_le_bytes()); // kv_count = 1
+        buf.extend_from_slice(&(MAX_GGUF_STRING_BYTES + 1).to_le_bytes()); // hostile string len
+        let file_len = buf.len() as u64;
+        let mut cur = Cursor::new(buf);
+        let err = parse_gguf_header_reader_bounded(&mut cur, Some(file_len)).unwrap_err();
+        assert!(format!("{}", err).contains("MAX_GGUF_STRING_BYTES"));
+    }
+
+    #[test]
+    fn x01_rejects_expected_observed_gguf_sha256_mismatch() {
+        let tmp = std::env::temp_dir().join("r007_x01_mismatch_test.gguf");
+        let out = std::env::temp_dir().join("r007_x01_mismatch_out");
+        let _ = fs::remove_dir_all(&out);
+        fs::write(&tmp, b"GGUF\x03\x00\x00\x00").unwrap();
+        let err = compile_from_gguf_header(&tmp, &out).unwrap_err();
+        assert!(format!("{}", err).contains("X01 FAIL-CLOSED"));
+        assert!(!out.join("manifest.yaml").exists());
+        let _ = fs::remove_file(&tmp);
+    }
 }

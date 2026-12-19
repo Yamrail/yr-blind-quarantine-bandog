@@ -1,6 +1,7 @@
 # YamRail Blind Quarantine Daemon & BanDog Stage 2
 
 > **Governance Status**: `verdict: HOLD` | `authority_effect: NONE` | `canonical_effect: NONE` | `human_gate: HUMAN_ONLY` | `atg_theorem_claim: NOT_APPLICABLE` | Open blockers (Ingridge OS / CIEP plane): `BLOCKER-01..04` (`OPEN`).
+> **Rust Core Safety Boundary (`rust/bandog-core/`)**: All security-boundary modules (`state4`, `tokenizer_profile`, `logit_mask`, `main`) enforce `#![forbid(unsafe_code)]`; hardware `popcnt` acceleration is isolated exclusively to `rust/bandog-core/src/gate_hw.rs` (2 blocks guarded by `#[cfg(target_arch = "x86_64")]` + runtime `is_x86_feature_detected!("popcnt")`, zero pointer arithmetic/FFI). R007 hardening enforces `X01` expected/observed GGUF SHA-256 fail-closed verification, `X04` strict bounded CLI parsing (exit `2` on `0`/invalid), and `X07` 64 MiB total GGUF parser memory budget. *(日本語参考: `gate_hw.rs` の x86_64 `popcnt` 2 箇所のみ `unsafe` を局所隔離し、他全モジュールは `#![forbid(unsafe_code)]` を強制。)*
 
 Non-executing, strictly blind-logging, 4-box atomic file quarantine daemon with an idle-aware local SLM (`BanDog Stage 2`) backed by `llama.cpp` Vulkan iGPU offloading and safe CPU fallback.
 

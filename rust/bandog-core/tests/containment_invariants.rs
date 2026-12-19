@@ -149,11 +149,11 @@ fn test_logit_mask_three_impl_parity_tail_and_nan_preservation() {
     // Short mask_words must fail closed.
     let mut short = vec![1.5f32; 70];
     apply_logit_mask_word_skip_branchless(&mut short, &[u64::MAX]);
-    for i in 0..64 {
-        assert_eq!(short[i].to_bits(), 1.5f32.to_bits());
+    for &v in &short[..64] {
+        assert_eq!(v.to_bits(), 1.5f32.to_bits());
     }
-    for i in 64..70 {
-        assert_eq!(short[i].to_bits(), f32::NEG_INFINITY.to_bits());
+    for &v in &short[64..70] {
+        assert_eq!(v.to_bits(), f32::NEG_INFINITY.to_bits());
     }
 }
 

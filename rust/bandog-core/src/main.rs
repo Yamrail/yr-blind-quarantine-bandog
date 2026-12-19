@@ -24,6 +24,36 @@ fn arg_val<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
     args.windows(2).find(|w| w[0] == flag).map(|w| w[1].as_str())
 }
 
+/// X04: Strict bounded numeric CLI argument parser.
+/// Distinguishes unset (returns default) vs invalid (missing value, 0, negative, non-numeric,
+/// or out-of-range), rejecting invalid inputs with an explicit error and non-zero exit code.
+fn parse_bounded_usize(
+    args: &[String],
+    flag: &str,
+    default: usize,
+    min: usize,
+    max: usize,
+) -> Result<usize, String> {
+    for (i, tok) in args.iter().enumerate() {
+        if tok == flag {
+            let raw = args
+                .get(i + 1)
+                .ok_or_else(|| format!("INVALID_ARG: `{}` requires a value ({}..={})", flag, min, max))?;
+            let val: usize = raw
+                .parse()
+                .map_err(|_| format!("INVALID_ARG: `{}` value `{}` is not a valid unsigned integer", flag, raw))?;
+            if val < min || val > max {
+                return Err(format!(
+                    "INVALID_ARG: `{}` value {} out of allowed bounds ({}..={})",
+                    flag, val, min, max
+                ));
+            }
+            return Ok(val);
+        }
+    }
+    Ok(default)
+}
+
 fn usage() {
     eprintln!(
         "bandog-core CLI\n\
@@ -255,13 +285,25 @@ fn main() {
             }
         }
         "bench-gate" => {
-            let records_n: usize = arg_val(&args, "--records")
-                .and_then(|s| s.parse().ok())
-                .unwrap_or(100_000);
-            let rounds: usize = arg_val(&args, "--rounds")
-                .and_then(|s| s.parse().ok())
-                .unwrap_or(51);
+            let records_n = match parse_bounded_usize(&args, "--records", 100_000, 1, 10_000_000) {
+                Ok(v) => v,
+                Err(e) => {
+                    eprintln!("{}", e);
+                    process::exit(2);
+                }
+            };
+            let rounds = match parse_bounded_usize(&args, "--rounds", 51, 1, 10_000) {
+                Ok(v) => v,
+                Err(e) => {
+                    eprintln!("{}", e);
+                    process::exit(2);
+                }
+            };
             let order = arg_val(&args, "--order").unwrap_or("both");
+            if !matches!(order, "sorted" | "shuffled" | "both") {
+                eprintln!("INVALID_ARG: `--order` must be sorted|shuffled|both (got `{}`)", order);
+                process::exit(2);
+            }
 
             let masks = build_default_policy_masks(0x5941_4D52_4149_4C01);
             let base = generate_synthetic_records(records_n, 0x5941_4D52_4149_4C17);
@@ -288,9 +330,13 @@ fn main() {
                 process::exit(2);
             });
             let node = arg_val(&args, "--node").unwrap_or("executor");
-            let steps: usize = arg_val(&args, "--steps")
-                .and_then(|s| s.parse().ok())
-                .unwrap_or(100);
+            let steps = match parse_bounded_usize(&args, "--steps", 100, 1, 1_000_000) {
+                Ok(v) => v,
+                Err(e) => {
+                    eprintln!("{}", e);
+                    process::exit(2);
+                }
+            };
             cmd_bench_mask(Path::new(dir), node, steps);
         }
         _ => {
