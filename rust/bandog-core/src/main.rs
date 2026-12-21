@@ -147,6 +147,10 @@ fn cmd_bench_mask(profile_dir: &Path, node_name: &str, steps: usize) {
     let mask_words = mask_bytes_to_u64_words(node_bytes);
 
     let vocab = summary.vocab_size;
+    if vocab == 0 {
+        eprintln!("bench-mask failed: vocab_size must be > 0");
+        process::exit(1);
+    }
     let base_logits: Vec<f32> = (0..vocab)
         .map(|i| ((i as f32) * 0.00137).sin() * 10.0)
         .collect();
@@ -200,7 +204,7 @@ fn cmd_bench_mask(profile_dir: &Path, node_name: &str, steps: usize) {
             let t0 = Instant::now();
             for _ in 0..steps {
                 func(black_box(&mut buf), black_box(&mask_words));
-                black_box(buf[0]);
+                black_box(buf.first().copied().unwrap_or(0.0));
             }
             let dt = t0.elapsed().as_nanos() as u64;
             step_ns.push(dt / (steps as u64));
@@ -311,7 +315,7 @@ fn main() {
 
             if order == "sorted" || order == "both" {
                 let mut sorted = base.clone();
-                sorted.sort_by_key(|r| (r.format_id, r.corrupt_flag, r.reach_zone, r.node_idx));
+                sorted.sort_by_key(|r| (r.format_id(), r.corrupt_flag(), r.reach_zone(), r.node_idx()));
                 total_mm += run_bench_gate_order("sorted", &sorted, &masks, rounds);
             }
             if order == "shuffled" || order == "both" {
