@@ -9,14 +9,14 @@
 #[repr(C)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct CompactRecord {
-    pub node_idx: u16,
-    pub format_id: u8,
-    pub size_tier: u8,
-    pub corrupt_flag: u8,
-    pub reach_zone: u8,
-    pub req_popcnt: u8,
-    pub _pad: u8,
-    pub req_mask_full: u64,
+    pub(crate) node_idx: u16,
+    pub(crate) format_id: u8,
+    pub(crate) size_tier: u8,
+    pub(crate) corrupt_flag: u8,
+    pub(crate) reach_zone: u8,
+    pub(crate) req_popcnt: u8,
+    pub(crate) _pad: u8,
+    pub(crate) req_mask_full: u64,
 }
 
 impl CompactRecord {
@@ -46,6 +46,21 @@ impl CompactRecord {
             req_mask_full,
         }
     }
+
+    #[inline(always)]
+    pub const fn node_idx(&self) -> u16 { self.node_idx }
+    #[inline(always)]
+    pub const fn format_id(&self) -> u8 { self.format_id }
+    #[inline(always)]
+    pub const fn size_tier(&self) -> u8 { self.size_tier }
+    #[inline(always)]
+    pub const fn corrupt_flag(&self) -> u8 { self.corrupt_flag }
+    #[inline(always)]
+    pub const fn reach_zone(&self) -> u8 { self.reach_zone }
+    #[inline(always)]
+    pub const fn req_popcnt(&self) -> u8 { self.req_popcnt }
+    #[inline(always)]
+    pub const fn req_mask_full(&self) -> u64 { self.req_mask_full }
 }
 
 #[inline(always)]

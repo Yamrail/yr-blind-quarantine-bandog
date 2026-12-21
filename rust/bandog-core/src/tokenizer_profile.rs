@@ -190,12 +190,38 @@ pub fn sha256_hex(data: &[u8]) -> String {
     out
 }
 
-/// P009 strict reserved-pattern detector for NORMAL / ordinary tokens.
+/// R011_P2_03 (RCA_X03): Universal Unicode spoofing characters (BiDi controls, ZWSP/ZWNJ/ZWJ, WJ, BOM).
+#[inline]
+fn contains_spoof_unicode(s: &str) -> bool {
+    s.chars().any(|c| {
+        let cp = c as u32;
+        matches!(
+            cp,
+            0x061C
+                | 0x200B..=0x200F
+                | 0x202A..=0x202E
+                | 0x2060
+                | 0x2066..=0x2069
+                | 0xFEFF
+        )
+    })
+}
+
+/// P009 / R011_P2_03 strict reserved-pattern detector for NORMAL / ordinary tokens.
+/// Rejects BiDi/ZWSP/BOM spoofing, ASCII whitespace wrapping, and case variants while preserving
+/// benign multilingual tokens (e.g. Japanese/English ordinary words).
 pub fn is_reserved_looking(s: &str) -> bool {
-    if matches!(s, "<unk>" | "<s>" | "</s>" | "<pad>" | "<bos>" | "<eos>") {
+    if contains_spoof_unicode(s) {
         return true;
     }
-    let b = s.as_bytes();
+    let norm = s.trim().to_ascii_lowercase();
+    if matches!(
+        norm.as_str(),
+        "<unk>" | "<s>" | "</s>" | "<pad>" | "<bos>" | "<eos>"
+    ) {
+        return true;
+    }
+    let b = norm.as_bytes();
     if b.len() == 6
         && b[0] == b'<'
         && b[1] == b'0'
@@ -206,7 +232,7 @@ pub fn is_reserved_looking(s: &str) -> bool {
     {
         return true;
     }
-    if b.len() >= 4 && s.starts_with("<|") && s.ends_with("|>") {
+    if b.len() >= 4 && norm.starts_with("<|") && norm.ends_with("|>") {
         return true;
     }
     false
@@ -265,6 +291,7 @@ pub const MAX_GGUF_KV_COUNT: u64 = 16_384;
 pub const MAX_GGUF_ARRAY_ELEMS: u64 = 1_048_576;
 pub const MAX_GGUF_STRING_BYTES: u64 = 65_536;
 pub const MAX_GGUF_TOTAL_ALLOC_BYTES: usize = 64 * 1024 * 1024;
+pub const MAX_GGUF_ARRAY_DEPTH: usize = 16;
 
 struct GgufBudget {
     alloc_used: usize,
@@ -336,7 +363,14 @@ fn skip_gguf_value<R: BufRead>(
     r: &mut R,
     vtype: u32,
     budget: &mut GgufBudget,
+    depth: usize,
 ) -> Result<(), CompileError> {
+    if depth > MAX_GGUF_ARRAY_DEPTH {
+        return Err(CompileError::InvalidHeader(format!(
+            "GGUF nested array depth {} exceeds MAX_GGUF_ARRAY_DEPTH ({})",
+            depth, MAX_GGUF_ARRAY_DEPTH
+        )));
+    }
     match vtype {
         0 | 1 | 7 => { budget.check_remaining(1)?; discard_linear(r, 1)?; }
         2 | 3 => { budget.check_remaining(2)?; discard_linear(r, 2)?; }
@@ -383,7 +417,7 @@ fn skip_gguf_value<R: BufRead>(
                 }
             } else {
                 for _ in 0..count {
-                    skip_gguf_value(r, etype, budget)?;
+                    skip_gguf_value(r, etype, budget, depth + 1)?;
                 }
             }
         }
@@ -517,7 +551,7 @@ pub fn parse_gguf_header_reader_bounded<R: BufRead>(
             "tokenizer.ggml.unknown_token_id" if vtype == 4 || vtype == 5 => {
                 unk_id = Some(read_u32(r)?);
             }
-            _ => skip_gguf_value(r, vtype, &mut budget)?,
+            _ => skip_gguf_value(r, vtype, &mut budget, 0)?,
         }
     }
 
@@ -762,31 +796,67 @@ pub fn compile_from_gguf_header_with_expected(
     Ok(summary)
 }
 
+fn validate_manifest_no_duplicate_keys(manifest: &str) -> Result<(), VerifyError> {
+    let mut seen = std::collections::HashSet::new();
+    for line in manifest.lines() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            continue;
+        }
+        if let Some((k, _)) = trimmed.split_once(':') {
+            let key = k.trim();
+            if !seen.insert(key) {
+                return Err(VerifyError::Format(format!(
+                    "duplicate manifest key `{}`",
+                    key
+                )));
+            }
+        }
+    }
+    Ok(())
+}
+
 fn parse_manifest_field(manifest: &str, key: &str) -> Result<String, VerifyError> {
     let prefix = format!("{}:", key);
+    let mut found: Option<String> = None;
     for line in manifest.lines() {
         let trimmed = line.trim();
         if let Some(rest) = trimmed.strip_prefix(&prefix) {
-            return Ok(rest.trim().to_string());
+            if found.is_some() {
+                return Err(VerifyError::Format(format!(
+                    "duplicate manifest key `{}`",
+                    key
+                )));
+            }
+            found = Some(rest.trim().to_string());
         }
     }
-    Err(VerifyError::Format(format!(
-        "missing manifest key `{}`",
-        key
-    )))
+    found.ok_or_else(|| {
+        VerifyError::Format(format!(
+            "missing manifest key `{}`",
+            key
+        ))
+    })
 }
 
 /// Verify an existing compiled profile directory (`4state.bin`, `node_masks.bin`, `manifest.yaml`).
+/// R011_P2_03: Rejects duplicate manifest keys, rejects vocab_size == 0, and independently
+/// recomputes 4state.bin x node_masks.bin containment invariants instead of trusting manifest alone.
 pub fn verify_profile_dir(profile_dir: &Path) -> Result<VerifySummary, VerifyError> {
     let manifest_bytes = fs::read(profile_dir.join("manifest.yaml"))?;
     let manifest = String::from_utf8(manifest_bytes.clone())
         .map_err(|_| VerifyError::Format("manifest.yaml is not valid UTF-8".into()))?;
+    validate_manifest_no_duplicate_keys(&manifest)?;
+
     let state_bytes = fs::read(profile_dir.join("4state.bin"))?;
     let masks_bytes = fs::read(profile_dir.join("node_masks.bin"))?;
 
     let vocab_size: usize = parse_manifest_field(&manifest, "vocab_size")?
         .parse()
         .map_err(|_| VerifyError::Format("invalid vocab_size".into()))?;
+    if vocab_size == 0 {
+        return Err(VerifyError::Format("vocab_size must be > 0".into()));
+    }
     let exp_state_len: usize = parse_manifest_field(&manifest, "state_bin_bytes")?
         .parse()
         .map_err(|_| VerifyError::Format("invalid state_bin_bytes".into()))?;
@@ -806,7 +876,8 @@ pub fn verify_profile_dir(profile_dir: &Path) -> Result<VerifySummary, VerifyErr
             exp_state_len
         )));
     }
-    if masks_bytes.len() != exp_masks_len || masks_bytes.len() != vocab_size.div_ceil(8) * 6 {
+    let per_node = vocab_size.div_ceil(8);
+    if masks_bytes.len() != exp_masks_len || masks_bytes.len() != per_node * 6 {
         return Err(VerifyError::Mismatch(format!(
             "node_masks.bin length mismatch: actual={} expected={}",
             masks_bytes.len(),
@@ -835,6 +906,50 @@ pub fn verify_profile_dir(profile_dir: &Path) -> Result<VerifySummary, VerifyErr
         )));
     }
 
+    // R011_P2_03 (RCA_X01): Independent cryptographic/structural cross-check of 4state.bin vs node_masks.bin
+    let mut recomputed_leaks: usize = 0;
+    for tok in 0..vocab_size {
+        let st = crate::state4::get_state_2bit(&state_bytes, tok);
+        let byte_off = tok / 8;
+        let bit_mask = 1u8 << (tok % 8);
+        match st {
+            State4::Fail | State4::Unknown => {
+                for node in 0..6 {
+                    if (masks_bytes[node * per_node + byte_off] & bit_mask) != 0 {
+                        recomputed_leaks += 1;
+                    }
+                }
+            }
+            State4::Observe => {
+                for node in 0..4 {
+                    if (masks_bytes[node * per_node + byte_off] & bit_mask) != 0 {
+                        recomputed_leaks += 1;
+                    }
+                }
+            }
+            State4::Pass => {}
+        }
+    }
+    // Verify trailing padding bits >= vocab_size are strictly zero across all 6 nodes
+    let tail_bits = vocab_size % 8;
+    if tail_bits != 0 {
+        let pad_mask = !((1u8 << tail_bits) - 1);
+        for node in 0..6 {
+            if (masks_bytes[node * per_node + per_node - 1] & pad_mask) != 0 {
+                return Err(VerifyError::Mismatch(format!(
+                    "non-zero padding bit in node_masks.bin for node {}",
+                    node
+                )));
+            }
+        }
+    }
+    if recomputed_leaks != 0 {
+        return Err(VerifyError::Mismatch(format!(
+            "4state.bin x node_masks.bin containment violation: recomputed_leaks={}",
+            recomputed_leaks
+        )));
+    }
+
     Ok(VerifySummary {
         vocab_size,
         state_bin_bytes: state_bytes.len(),
@@ -842,7 +957,7 @@ pub fn verify_profile_dir(profile_dir: &Path) -> Result<VerifySummary, VerifyErr
         state_bin_sha256: act_state_sha,
         masks_bin_sha256: act_masks_sha,
         manifest_sha256: sha256_hex(&manifest_bytes),
-        authority_leak_count,
+        authority_leak_count: recomputed_leaks,
     })
 }
 
@@ -887,5 +1002,63 @@ mod r007_hardening_tests {
         assert!(format!("{}", err).contains("X01 FAIL-CLOSED"));
         assert!(!out.join("manifest.yaml").exists());
         let _ = fs::remove_file(&tmp);
+    }
+}
+
+#[cfg(test)]
+mod r011_p2_03_regression_tests {
+    use super::*;
+    use std::io::Cursor;
+
+    #[test]
+    fn r011_p5_01_rejects_50k_nested_gguf_array_without_stack_overflow() {
+        let mut buf = Vec::new();
+        buf.extend_from_slice(b"GGUF");
+        buf.extend_from_slice(&3u32.to_le_bytes());
+        buf.extend_from_slice(&0u64.to_le_bytes());
+        buf.extend_from_slice(&1u64.to_le_bytes()); // 1 KV
+        buf.extend_from_slice(&4u64.to_le_bytes());
+        buf.extend_from_slice(b"nest");
+        buf.extend_from_slice(&9u32.to_le_bytes()); // ARRAY
+        for _ in 0..50_000 {
+            buf.extend_from_slice(&9u32.to_le_bytes()); // etype = ARRAY
+            buf.extend_from_slice(&1u64.to_le_bytes()); // count = 1
+        }
+        buf.extend_from_slice(&0u32.to_le_bytes());
+        buf.extend_from_slice(&1u64.to_le_bytes());
+        buf.push(0u8);
+
+        let mut cur = Cursor::new(&buf);
+        let err = parse_gguf_header_reader_bounded(&mut cur, Some(buf.len() as u64))
+            .expect_err("50k nested array must fail closed");
+        let msg = format!("{}", err);
+        assert!(msg.contains("MAX_GGUF_ARRAY_DEPTH"), "unexpected err: {}", msg);
+    }
+
+    #[test]
+    fn r011_p5_05_rejects_uppercase_and_bidi_zwsp_reserved_preserves_multilingual() {
+        // Negative controls (must be detected as reserved-looking)
+        for bad in [
+            "<UNK>",
+            "<EOS>",
+            "<0X0A>",
+            " <|eot_id|> ",
+            "\u{200B}<|eot_id|>",
+            "<|eot_id|>\u{202E}",
+            "\u{FEFF}hello",
+            "abc\u{202E}def",
+        ] {
+            assert!(is_reserved_looking(bad), "expected reserved/spoof reject for {:?}", bad);
+        }
+        // Positive controls (benign Japanese / English NORMAL tokens must pass)
+        for good in ["hello", "world", "東京", "設計図面", "日本語テスト", "Rust_2026", "0x0a"] {
+            assert!(!is_reserved_looking(good), "false positive on benign token {:?}", good);
+        }
+    }
+
+    #[test]
+    fn r011_p5_06_compact_record_invariant_enforced() {
+        let r = crate::gate::CompactRecord::new(7, 2, 1, 0, 1, 0x00FF_00AA);
+        assert_eq!(r.req_popcnt() as u32, crate::gate::sw_popcnt_u64(r.req_mask_full()));
     }
 }

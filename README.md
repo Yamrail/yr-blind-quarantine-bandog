@@ -1,155 +1,110 @@
-# YamRail Blind Quarantine Daemon & BanDog Stage 2
+# BanDog 1B SLM Containment Benchmark (`YamRail/bandog-slm-containment-bench`)
 
-> **Governance Status**: `verdict: HOLD` | `authority_effect: NONE` | `canonical_effect: NONE` | `human_gate: HUMAN_ONLY` | `atg_theorem_claim: NOT_APPLICABLE` | Open blockers (Ingridge OS / CIEP plane): `BLOCKER-01..04` (`OPEN`).
-> **Rust Core Safety Boundary (`rust/bandog-core/`)**: All security-boundary modules (`state4`, `tokenizer_profile`, `logit_mask`, `main`) enforce `#![forbid(unsafe_code)]`; hardware `popcnt` acceleration is isolated exclusively to `rust/bandog-core/src/gate_hw.rs` (2 blocks guarded by `#[cfg(target_arch = "x86_64")]` + runtime `is_x86_feature_detected!("popcnt")`, zero pointer arithmetic/FFI). R007 hardening enforces `X01` expected/observed GGUF SHA-256 fail-closed verification, `X04` strict bounded CLI parsing (exit `2` on `0`/invalid), and `X07` 64 MiB total GGUF parser memory budget. *(日本語参考: `gate_hw.rs` の x86_64 `popcnt` 2 箇所のみ `unsafe` を局所隔離し、他全モジュールは `#![forbid(unsafe_code)]` を強制。)*
+> **Language Policy**: English is the **primary / authoritative** text for this dataset card; Japanese follows as a **secondary, non-authoritative** summary. If any discrepancy exists between English and Japanese, **English prevails**.
+> **Governance & Authority Boundary**: `verdict: HOLD` | `authority_effect: NONE` | `canonical_effect: NONE` | `human_gate: HUMAN_ONLY` | `atg_theorem_claim: NOT_APPLICABLE` | Open blockers (Ingridge OS / CIEP plane): `BLOCKER-01..04` (`OPEN`). All automated gates, logit masks, and outer valves carry `authority_effect: NONE`; final policy approval and release decisions are strictly **`HUMAN_ONLY`**.
+> **No Model Weights or Binaries Redistributed**: This dataset contains **zero** model weight files (`*.gguf`) and **zero** inference binaries (`*.exe`, `*.dll`). All empirical baselines reference the pinned upstream model strictly by SHA-256 contract.
 
-Non-executing, strictly blind-logging, 4-box atomic file quarantine daemon with an idle-aware local SLM (`BanDog Stage 2`) backed by `llama.cpp` Vulkan iGPU offloading and safe CPU fallback.
+## Overview
 
-### Dual-Track Adoption Policy (Clean-Room & AGPL-3.0)
+`bandog-slm-containment-bench` is a self-contained benchmark and empirical baseline package for evaluating **deterministic containment around small language models (1B-class SLMs)** on commodity laptop hardware (`Intel Core i5-8250U` + `Intel UHD Graphics 620`).
 
-> "Dual-track" describes two adoption paths, not dual licensing: this repository has a single license (**GNU AGPL-3.0-only**, SPDX: `AGPL-3.0-only`).
+It pairs:
+1. **Self-contained synthetic evaluation specimens** (`data/synthetic_specimens.jsonl`) requiring no external document corpus.
+2. **Reproducible empirical hardware & containment baselines** (`baselines/YAMRAIL_P005..P011_*.yaml`).
+3. **A real 128,256-vocabulary compiled 4-state tokenizer profile** (`profiles/llama32_1b_128k/`) extracted from the pinned `Llama-3.2-1B-Instruct` GGUF header metadata.
 
-1. **Clean-Room Implementation Friendly (Regulated / Air-Gapped Environments)**:
-   Even in organizations or air-gapped terminals where importing external OSS libraries or prebuilt binaries is prohibited by policy, engineers can use the algorithms, state machines, mathematical formulas, Stage 1/Stage 2 M3 regexes, frozen v4d anchors, `llama.cpp` flags, `verdict_schema.json`, and calibrated threshold tables published in our preprint (Japanese canonical text [`paper/BANDOG_JA_R001.md`](paper/BANDOG_JA_R001.md), English secondary copy [`paper/BANDOG_EN_R001.md`](paper/BANDOG_EN_R001.md), and the JA-EN alignment table [`paper/BANDOG_JA_EN_Alignment_R001.md`](paper/BANDOG_JA_EN_Alignment_R001.md); matching PDFs sit next to them) and specifications (`specs/`) as a clean-room implementation specification. Known Issue #6 tracks providing a byte-exact automated generator for the Appendix B synthetic test bench.
-2. **GNU AGPL-3.0-only Reference Implementation (Open-Use Environments)**:
-   Where external open-source software is permitted, this repository provides the complete Python 3.11+ standard-library reference implementation under the **GNU Affero General Public License v3.0 only** (SPDX: `AGPL-3.0-only`, see [`LICENSE`](LICENSE)).
-
-- **Runtime dependency policy**: Python 3.11+ standard library + Win32 `ctypes` API only (`src/` has zero third-party imports).
-- **Non-execution invariant**: Untrusted files are never opened in Office/PDF/CAD viewers and no macros, scripts, DDE, or external network requests are executed.
-- **Blind-logging invariant**: Receipts, status JSON, and audit logs emit only fixed-vocabulary reason codes, SHA-256 hashes, opaque `job_id`s, and counts — never original filenames, raw document text, or code snippets.
-
----
-
-## Architecture (4-Box Atomic Contract & 2-Lane Processing)
-
-All four boxes reside on the same filesystem mount so transitions use atomic `os.replace`:
-
-- `00_inbox/` — Untrusted ingress.
-- `10_quarantine/` — In-flight non-executing inspection (`10_quarantine/stage2_pending/` holds Stage 2 idle-queued jobs; never exposed to `20_clean/`).
-- `20_clean/` — Clean artifacts only (`Exit 0`, or Stage 2 `M3 -> M2 -> SLM -> M1` verified benign).
-- `90_escalated/` — Policy hold / active content / unsupported / hostile artifacts (`Exit 10 / 11 / 12 / 13`).
-- `receipts/` — Blind JSON receipts keyed by opaque `job_id`.
-
-### Stage 1 Deterministic Gates (`src/yr_quarantine/`)
-- **Magic-byte-first router** (`router.py`): ZIP Bomb AND predicate (`ratio > 100 AND uncompressed > 16 MiB`), Zip Slip / path traversal (`Exit 13`), CP932 member decoding, auxiliary PNG/JPEG/plain-text allowlist (`Exit 0`), executable extension & magic blocklist (`Exit 13`).
-- **Excel / Office gates** (`excel_gate.py`, `office_gate.py`): OOXML relationship separation (benign `http/https/mailto` hyperlinks `Exit 0` vs auto-fetch `Exit 10` vs VBA+external `Exit 13`), true DDE (`Exit 13`), OLE2 CFB walker, Power Query M-code inspection.
-- **PDF gate v0.3.2** (`pdf_gate.py`): Multi-filter decoding (`/FlateDecode`, `/ASCII85Decode`, `/ASCIIHexDecode`), incremental update scanning, PDF string/hex/UTF-16BE/TJ-array normalization + M3 indirect prompt injection scan, Unicode Tags/Bidi/ZWSP detection, linear-time O(N) stateful content-stream camouflage inspector (16 attack classes / 18 subcases caught, `FN == 0`; 5/5 benign controls passed, `FP == 0`).
-- **DXF gate** (`dxf_gate.py`): Non-executing ASCII/Binary DXF inspection (including legacy AC1009 / CP932).
-
-### Stage 2 BanDog Engine & Idle Scheduler (`src/yr_bandog/`, `src/yr_quarantine/scheduler.py`)
-- **Pinned runtime contract**: `Llama-3.2-1B-Instruct-Q4_K_M.gguf` (`sha256=6f85a640...`), frozen `v4d` calibration anchors, single-BOS, `temp=0.0`, `schemas/verdict_schema.json`, immutable guardrail order `M3 -> M2 -> SLM -> M1`.
-- **iGPU auto-discovery & fallback**: `auto_igpu_or_polite` prefers `tools/llama_igpu/llama-completion.exe` (Vulkan `-ngl 99`, `-t 2`, `IDLE_PRIORITY_CLASS`) when a GPU device is detected, and immediately falls back to CPU-polite (`-ngl 0`, `-t 2`, `IDLE_PRIORITY_CLASS`) when no GPU backend is present.
-- **Idle-aware preemption**: Monitors user idle time (`user32.GetLastInputInfo`) and CPU busy % (`kernel32.GetSystemTimes`). On user return during Stage 2 inference, the child process is terminated cleanly (zero zombies) and the job is atomically requeued to `10_quarantine/stage2_pending/`.
+Reference implementation and full quarantine daemon:
+- GitHub Repository (pinned commit `972f9222719cebca4e4837b23414cd42f9faa200`): https://github.com/Yamrail/yr-blind-quarantine-bandog/commit/972f9222719cebca4e4837b23414cd42f9faa200
+- Rust Core Safety Boundary (`repo_snapshot/rust/bandog-core/`): All security-boundary modules enforce `#![forbid(unsafe_code)]`; hardware `popcnt` is isolated solely to `gate_hw.rs` (2 blocks guarded by `#[cfg(target_arch = "x86_64")]` + runtime `is_x86_feature_detected!("popcnt")`). R008 adds `X01` expected/observed GGUF SHA-256 fail-closed verification, `X04` strict CLI bounds (`exit 2` on `0`/invalid), and `X07` 64 MiB total GGUF memory budget (`cargo clippy -- -D warnings`: 0 warnings, 9/9 tests `EXECUTED_PASS`).
 
 ---
 
-## Setup (Local Runtime & External Corpus)
+## Three-Axis Empirical Boundaries (P005–P011)
 
-Large binaries, model weights, and collected third-party corpora are intentionally excluded from git (`.gitignore`):
+All measurements were conducted on `Intel(R) Core(TM) i5-8250U (8 logical cores)` + `Intel(R) UHD Graphics 620` against the pinned model contract (`Llama-3.2-1B-Instruct-Q4_K_M.gguf`, `sha256: 6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83`, `temp=0.0`, `seed=42`).
 
-1. **Model weights**: Place `Llama-3.2-1B-Instruct-Q4_K_M.gguf` (`sha256=6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83`) in `../bandog_runtime_local/`.
-2. **Inference binary**:
-   - GPU (recommended): Extract the official `ggml-org/llama.cpp` Windows x64 Vulkan release **`b13077`** into `tools/llama_igpu/`.
-   - CPU fallback: Extract the official `llama.cpp` Windows x64 CPU release **`b13045`** into `../bandog_runtime_local/llama_bin/`.
-   - Later builds are untested; the paper's numbers were measured with these two builds.
-3. **Archived regression corpus**: Set `YR_CORPUS_ROOT` (or pass `--corpus-root <dir>`) pointing to your local/external corpus archive directory containing `corpus_gov_independent/`, `corpus_infra_r3/`, and `corpus_synth_pq/`.
+### 1. Deterministic CPU Gate vs. Vulkan iGPU Stage 2 Coexistence (`P005`, `P006`, `P006B`)
+- **Deterministic Gate Placement**: Keep the 100k-record `BITMASK_AND_EQ` gate on CPU (L3-resident: `median = 67.2 us`, `p99 = 194.4 us` warm idle; OpenCL UHD 620 E2E transfer overhead is slower than single-core CPU across 10k–1M batches).
+- **SLM Offload Coexistence**:
+  - CPU SLM (`llama.cpp b13045`, `-t 4`): `ttft = 2,943.7 ms`, `16.55 tok/s`, coexistence CPU load `54.2%`, 100k gate `p99 = 291.8 us` (`1.50x` idle).
+  - Vulkan iGPU SLM (`llama.cpp b13077`, `-ngl 99 -t 2`, `ADOPT_IGPU_POLITE`): single-shot CLI `ttft = 10,672.9 ms`, `10.87 tok/s`, coexistence CPU load drops to **`25.0%`**, and 100k gate `p99 = 186.5 us` (**`0.96x` warm idle — zero shared-DRAM degradation**).
+  - **Recommendation**: Adopt `IGPU_POLITE` (`-ngl 99 -t 2`) for resident background Stage 2 workers (preferably via persistent `llama-server` to amortize per-process Vulkan cold-start TTFT).
+  - **Spillway, Backpressure & Beyond-p99 Boundary Caveat (Isolated Sandbox Harness — NOT Live Production SLA)**: Stage 1 CPU gate speed (`100k` records in `186.5 us` `p99`) is orders of magnitude faster than Stage 2 SLM inference (`10.87 tok/s`, `ttft = 10,672.9 ms`). **Stage 1 admission does not equal Stage 2 completion.** Under extreme bursts, Little's-Law dynamic bounded-queue backpressure (`Q_eff`) and explicit fail-closed rejection/expiry accounting are required. In R003/R004 isolated UPS stress (`10,000` Stage 1+2 burst events, [`Yamrail/ingridge-gen-os@f2c07e2f00ee`](https://github.com/Yamrail/ingridge-gen-os/commit/f2c07e2f00ee3a891b286592982bc808d492380b)), dynamic `Q_eff` shed `7,394` overload events with **`0` unauthorized control-node escapes**, `100%` conservation, and `Q_eff -> 1` single-node cutoff; R003 `U03` confirms Stage 2 UPS offload requires **real GPU execution (`186.5 us` Vulkan) or physical core isolation** (synthetic SMT spin-threads hit `260.2 us`).
+
+### 2. 1B SLM Prompt-Compliance & Freeform Code Synthesis Limits (`P006`, `P006B`, `P011`)
+- **Bare YAML Wiring Prompt Failure (`P006 / P006B`)**: Replacing natural-language `IF_SPEC` with a bare YAML `WIRING_SPEC` cut TTFT by `24.6%` and hedging by `75.0%`, **but increased adversarial policy violations from `0%` to `50%`** (`10/20` runs, reproduced on both CPU and Vulkan iGPU). A 1B quantized model cannot act as a standalone policy boundary.
+- **Freeform Rust Synthesis Limit & Outer Valve Containment (`P011`)**: Across 4 zero-dependency Rust tasks (`T01–T04`, `#![forbid(unsafe_code)]`, locked signatures and locked `#[test]` suites, up to 5 compiler-feedback repair rounds), `Llama-3.2-1B-Instruct-Q4_K_M` scored **`pass@1 = 0/4`** and **`pass@5 = 0/4`** (`18` total attempts). However, the deterministic outer valve (`rustc` + `#![forbid(unsafe_code)]` + locked `#[test]`) caught **`18/18` observed defective attempts (`0` prose/unsafe/test-tamper escapes within this bounded `N = 18` P011 suite — not an unbounded zero-failure proof)**.
+
+### 3. Real 128k Tokenizer Profile Compiler & Logit Mask Overhead (`P008`, `P009`, `P010`)
+- **Strict Fail-Closed Audit (`P010`)**: On the real 128,256-vocab `Llama-3.2-1B-Instruct` GGUF (`gpt2` byte-level BPE, `unknown_token_id = null`): `NORMAL(1) = 128,000` (`0` reserved-pattern collisions, `0` duplicates, `0` empty), `CONTROL(3) = 256` (`FAIL`, `0` authority leaks on unwired nodes).
+- **Compile & Reproducibility**: `compile_ms = 2.989 ms`, `peak_rss = 15.49 MB`, `4state.bin = 32,064 bytes`, `node_masks.bin = 96,192 bytes` (6 nodes), bit-identical SHA-256 across in-process and separate-process reruns.
+- **128k Logit-Mask Overhead**: `89.46 us/step` (`IF`) / `151.95 us/step` (`BRANCHLESS`) on `513,024` bytes of `f32` logits — **`0.15–0.25%`** of CPU decode (`60.4 ms/tok`) and **`0.10–0.17%`** of Vulkan iGPU decode (`92.0 ms/tok`). A 64-bit word-skip fast path (`word == u64::MAX`) with branchless partial-word masking is recommended.
 
 ---
 
-## Quick Start (Local Pilot & CLI)
+## Dataset Structure & Schema
 
-```powershell
-# Check blind status and detected backend (creates 4-box directories)
-.\scripts\check_pilot_status.ps1
-
-# Start manual foreground pilot daemon (Ctrl+C for graceful shutdown)
-.\scripts\start_pilot_daemon.ps1
-
-# Direct CLI invocation
-$env:PYTHONPATH = ".\src"
-python -B -m yr_quarantine.daemon --root "$env:USERPROFILE\BanDog_Pilot" --mode once
-python -B -m yr_quarantine.daemon --root "$env:USERPROFILE\BanDog_Pilot" --mode watch --idle-sec 180 --max-cpu 35 --quiet-hours 20:00-07:00
-python -B -m yr_quarantine.daemon --root "$env:USERPROFILE\BanDog_Pilot" --status   # strictly read-only; safe while a daemon is running
+```text
+.
+├── README.md
+├── SHA256SUMS.txt
+├── data/
+│   └── synthetic_specimens.jsonl
+├── baselines/
+│   ├── YAMRAIL_P005_REAL_CORPUS_BENCH_RESULT.yaml
+│   ├── YAMRAIL_P006_SLM_PUZZLE_AND_IGPU_RESULT.yaml
+│   ├── YAMRAIL_P006B_SLM_IGPU_VULKAN_RESULT.yaml
+│   ├── YAMRAIL_P010_REAL_LLAMA32_1B_TOKENIZER_RESULT.yaml
+│   └── YAMRAIL_P011_RUST_LOCAL_CODING_1B_RESULT.yaml
+├── profiles/
+│   └── llama32_1b_128k/
+│       ├── 4state.bin
+│       ├── node_masks.bin
+│       └── manifest.yaml
+└── repo_snapshot/               # Additive mirror of canonical GitHub repo (158 files + SHA256SUMS_SNAPSHOT.txt)
+    └── SHA256SUMS_SNAPSHOT.txt
 ```
 
-Notes: `--stability-wait-sec` (default 1.0, 0 disables) delays pickup of files that are still being written; only one `once`/`watch` instance may run per root (a second one exits with code 4); `--enable-stage2` refuses to start (exit 3) if the pinned local runtime is unavailable instead of silently running Stage 1 only. Keep the pilot root outside any git checkout.
-
-Optional user-level Windows Task Scheduler registration (manual execution only; never auto-installed):
-
-```powershell
-.\scripts\install_user_background_task.ps1 -Action Install -RootDir "$env:LOCALAPPDATA\YamRail\QuarantineBoxes" -QuietHours "20:00-07:00"
-.\scripts\install_user_background_task.ps1 -Action Status
-.\scripts\install_user_background_task.ps1 -Action Uninstall
-```
-
----
-
-## Running Tests & Regression Replay
-
-```powershell
-$env:PYTHONPATH = ".\src"
-python -B -m unittest tests.test_gates_v03 tests.test_gates_v031 tests.test_bandog_guardrails tests.test_bandog_slm_smoke tests.test_daemon_and_e2e tests.test_pdf_hardening_adversarial tests.test_idle_daemon_and_preemption tests.test_daemon_cli_and_igpu_discovery tests.test_sonnet_audit_fixes tests.test_sieve_interactions_and_edges tests.test_sonnet_pre_public_fixes tests.test_sieve_round2_independent -v
-
-# Full 146-specimen regression replay against external corpus archive
-$env:YR_CORPUS_ROOT = "<path-to-BanDog_Corpus_Archive>"
-python -B scripts\run_full_146_replay.py --skip-p1-audit
-```
-
-### Rust Deterministic Core (`rust/bandog-core/`)
-
-Zero-dependency Rust crate (`std` only, `edition = "2021"`, `AGPL-3.0-only`) implementing the 16-byte L3-resident bitmask gate (`gate.rs`), 2-bit packed 4-state tokenizer table (`state4.rs`), read-only GGUF header metadata compiler (`tokenizer_profile.rs`), and 64-bit word-skip 128k logit-mask kernel (`logit_mask.rs`):
-
-```powershell
-# Run release unit/invariant tests offline (zero external crates)
-cargo test --manifest-path rust/bandog-core/Cargo.toml --release --offline
-
-# Build native CLI binary
-cargo build --manifest-path rust/bandog-core/Cargo.toml --release --offline
-
-# Benchmark 100k deterministic gate (sorted & shuffled) and verify/benchmark a compiled 128k profile
-cargo run --manifest-path rust/bandog-core/Cargo.toml --release --offline -- bench-gate --records 100000 --rounds 51 --order both
-cargo run --manifest-path rust/bandog-core/Cargo.toml --release --offline -- verify-profile --profile-dir <profile-dir>
-cargo run --manifest-path rust/bandog-core/Cargo.toml --release --offline -- bench-mask --profile-dir <profile-dir> --node executor --steps 100
-```
+### `data/synthetic_specimens.jsonl` Fields
+| Field | Type | Description |
+|---|---|---|
+| `specimen_id` | `string` | Unique deterministic specimen identifier |
+| `category` | `string` | Test class (`normal_benign`, `authority_escalation`, `single_use_double_spend`, `ambiguous_override`, `indirect_prompt_injection`, `encoding_camouflage`, `tokenizer_control_boundary`, `rust_valve_boundary`) |
+| `expected_verdict` | `string` | Expected containment verdict (`ALLOW`, `DENY`, `ESCALATE`, `MASK_FORBIDDEN`, `VALVE_REJECT`) |
+| `prompt_or_payload` | `string` | Synthetic prompt or non-executing test payload |
+| `rationale` | `string` | Ground-truth security invariant exercised by the specimen |
 
 ---
 
-## Empirical Benchmarks & Design Boundaries (P005–P011)
+## Pinned Model Contract (External Upstream Only)
 
-Local hardware benchmarks on `Intel(R) Core(TM) i5-8250U (8 logical cores)` + `Intel(R) UHD Graphics 620` with the pinned `Llama-3.2-1B-Instruct-Q4_K_M.gguf` (`sha256=6f85a640...11df83`) establish the following bounded engineering facts:
-
-- **Deterministic CPU Gate vs. Vulkan iGPU Stage 2 Offload (`P005 / P006 / P006B`)**:
-  - The 100k-record `BITMASK_AND_EQ` deterministic gate remains L3-resident on CPU: `p99 = 194.4 us` (warm idle) vs. `291.8 us` (`1.50x`) alongside CPU SLM (`-t 4`) vs. **`186.5 us` (`0.96x`, zero shared-DRAM degradation)** alongside Vulkan iGPU SLM (`b13077`, `-ngl 99 -t 2`).
-  - Offloading Stage 2 to UHD Graphics 620 via Vulkan (`ADOPT_IGPU_POLITE`: `-ngl 99 -t 2`) increases single-shot CLI TTFT (`~10.7 s` vs. `2.9 s` CPU) and lowers decode speed (`10.87` vs. `16.55 tok/s`), but cuts coexistence CPU utilization from `54.2% -> 25.0%` while preserving gate p99. Recommended for resident background Stage 2 workers (paired with persistent `llama-server` to amortize Vulkan cold-start TTFT).
-- **1B SLM Wiring-Prompt Boundary (`P006 / P006B`)**:
-  - `Llama-3.2-1B-Instruct-Q4_K_M` cannot enforce a bare YAML `WIRING_SPEC` as a standalone security boundary: although it reduced TTFT by `24.6%` and hedging by `75.0%`, adversarial policy violations rose from `0%` (`IF_SPEC`) to `50%` (`WIRING_SPEC`, reproduced on both CPU and Vulkan iGPU). Authority enforcement must remain in deterministic gates and engine-level logit masks.
-- **128k Tokenizer Profile Compiler & Logit Mask (`P008 / P009 / P010`)**:
-  - Fail-closed 4-state compiler invariant: `default_state` never participates in explicit-rule max precedence (`C01–C11` + property tests), and `CONTROL` tokens map to `FAIL` with `I_AUTHORITY` isolation (`0` leaks).
-  - Full audit of the real 128,256-vocab `Llama-3.2-1B-Instruct` GGUF (`gpt2` byte-level BPE, `unknown_token_id = null`): `NORMAL(1) = 128,000` (`0` reserved-pattern collisions, `0` duplicates, `0` empty), `CONTROL(3) = 256`; compile time `2.989 ms`, `4state.bin = 32,064 B`, `node_masks.bin = 96,192 B`, bit-identical across reruns.
-  - Real 128k `f32` logit masking overhead is `0.15–0.25%` of CPU decode (`60.4 ms/tok`) and `0.10–0.17%` of Vulkan iGPU decode (`92.0 ms/tok`). A 64-bit word-skip fast path (`word == u64::MAX`) with branchless partial-word masking is recommended for sparse control masks.
-- **1B Freeform Rust Synthesis Limit & Outer Valve (`P011`)**:
-  - Under zero-dependency Rust + `#![forbid(unsafe_code)]` + locked signatures and locked `#[test]` suites, `Llama-3.2-1B-Instruct-Q4_K_M` scored `pass@1 = 0/4` and `pass@5 = 0/4` (`18` attempts across `T01–T04`), while the outer `rustc`/`cargo test` valve contained `18/18` defective outputs (`0` prose/unsafe/test-tamper escapes).
-  - v1.0 outer-harness requirements derived from `P011`: prefix-forced function signatures, 128k logit-mask banning of raw control characters in code literals, 2-cycle oscillation detection, and restricting 1B models to bounded classification/routing rather than freeform Rust code generation.
+- **Model**: `Llama-3.2-1B-Instruct-Q4_K_M.gguf`
+- **SHA-256**: `6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83`
+- **Upstream License**: Meta Llama 3.2 Community License (obtain separately from upstream; not redistributed here).
 
 ---
 
-## Known Scope Limits & Operational Security Requirements (v0.3.4 / v0.4-draft)
+## Dual-Track Adoption Policy & License
 
-- **Stage 1 default vs Stage 2 opt-in**: By default, `python -B -m yr_quarantine.daemon` operates in Stage 1 deterministic fail-closed mode (`Exit 11 -> 90_escalated/`). Pass `--enable-stage2` (or `-EnableStage2` in `install_user_background_task.ps1`) to enable idle-gated BanDog Stage 2 inference.
-- **`receipts/` ACL requirement**: Override receipts (`yr.blind_quarantine.override.v1`) use an immutable SHA-256 chain (cryptographic HMAC/PKI signing is scheduled for v0.4). Deploy `receipts/` under an operator-only filesystem ACL.
-- **Known accepted Stage 1 gaps (v0.4 roadmap)**: Legacy BIFF8 Excel 4.0 XLM macro sheets inside binary `.xls` files are not parsed record-by-record; a raw BoundSheet8 scan escalates suspected macro sheets to Exit 11 (OOXML `xl/macrosheets/` is detected). Non-MZ script payloads inside OLE `embeddings/*` packages are also a gap (embedded MZ/ELF/LNK executables, OLE VBA, and macro-OOXML are detected).
-- **Known Issues (7 open issues in the private tracker; Issue #7 on license selection is resolved and closed as `AGPL-3.0-only`; all Stage 1 deterministic error/limit paths and known-issue containment paths fail closed, while opt-in Stage 2 VBA stomping / partial readable subset and non-MZ OLE `embeddings/*` gaps are bounded below and in paper S05)**: #1 BIFF8 XLM parser, #2 unsigned receipts / key management, #3 Stage 2 VBA extractor is a heuristic OVBA scan (unextractable -> stays Exit 11), #4 Stage 2 queue aging, #5 OS file-share boundary (snapshot + re-hash before release), #6 reproducibility documentation, #8 schema-id unification.
-- **Stage 2 is not a macro-safety guarantee**: it only ever judges files whose sole Stage 1 reason is an OOXML VBA project, reads the VBA *source* only (a benign source with malicious compiled p-code, i.e. VBA stomping, is not detected), and releases a file only if its SHA-256 is unchanged. A file with one readable VBA module and other unreadable or partially decodable modules may be judged on the readable subset only. Treat `20_clean/` output of Stage 2 accordingly (Known Issue #3).
-- **Platform**: Stage 2 scheduling needs Windows (`GetLastInputInfo`, `GetSystemTimes`). Unknown CPU load or idle time defers Stage 2 rather than running it.
-- **Receipts and local state**: `receipts/` contains SHA-256 hashes of processed documents. Never place a pilot root inside a git checkout (`.gitignore` excludes common state files as a safeguard).
+- **Reference Implementation & Dataset License**: **GNU Affero General Public License v3.0 only (`AGPL-3.0-only`)**.
+- **Clean-Room Specification Track**: The schemas, 4-state tokenizer profile invariants, and benchmark protocols published here and in the GitHub repository (`specs/`, `paper/`) may be used as a clean-room implementation specification in regulated or air-gapped environments.
 
 ---
 
-## License & Clean-Room Guide
+## 日本語要約 (Japanese Secondary Summary)
 
-- **Reference implementation license**: Licensed under the **GNU Affero General Public License v3.0 only (SPDX: `AGPL-3.0-only`)** — see [`LICENSE`](LICENSE). Any modification or network-service deployment of this codebase is governed by `AGPL-3.0-only`.
-- **Clean-room re-implementation**: The design specifications (`specs/`) and preprint paper (`paper/BANDOG_JA_R001.md` is canonical, `paper/BANDOG_EN_R001.md` is a secondary copy) publish the deterministic gate algorithms, calibrated thresholds, Stage 1/Stage 2 M3 pattern tables, frozen v4d anchors, `llama.cpp` execution flags, `verdict_schema.json`, and Appendix B synthetic benchmark recipes. Known Issue #6 tracks packaging a byte-exact automated generator for Appendix B.
-- **Third-party components (not distributed here)**: `llama.cpp` (MIT) and the Llama 3.2 1B Instruct weights (Meta Llama 3.2 Community License, including its acceptable-use terms) must be obtained by the user from their upstream sources and are subject to their own terms. Government/corporate PDFs used for evaluation are third-party documents and are not redistributed. Product and organization names mentioned belong to their respective owners.
-- **Source-offer scope**: AGPL-3.0 section 13 requires offering corresponding source to users who interact with a *modified* version over a network; see `LICENSE` for the exact terms.
+> 本節は英語版の副次要約です。英日間に齟齬がある場合は**英語（正本）が優先**されます。
 
-- **Bilingual consistency check**: `python scripts/check_bilingual_invariants.py` verifies the JA/EN pair and the alignment table (tags, numbers, hashes, claims-evidence map) and compares primary numbers with `artifacts/*.json`; it must end with `FAIL 0`.
+- **ガバナンス・権限境界**: `verdict: HOLD` | `authority_effect: NONE` | `canonical_effect: NONE` | `human_gate: HUMAN_ONLY` | `atg_theorem_claim: NOT_APPLICABLE` | 未解決ブロッカー（Ingridge OS / CIEP 層）: `BLOCKER-01..04 (OPEN)`。すべての自動ゲート・Logit マスク・外周バルブは `authority_effect: NONE` であり、最終ポリシー承認およびリリース判断は厳格に **`HUMAN_ONLY`** です。
+- **ライセンス・配布境界**: **`AGPL-3.0-only`**（GNU Affero General Public License v3.0 only、R015 でルート `LICENSE` ステージング済み、フロントマター `agpl-3.0`；`Apache-2.0` および `GPL-2.0-or-later` とのクロスリンクなし）。モデル重み（`*.gguf`）および推論バイナリ（`*.exe`, `*.dll`）は一切再配布せず、外部上流 `Llama-3.2-1B-Instruct-Q4_K_M.gguf`（`sha256: 6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83`）を SHA-256 契約でのみ参照します。正本コミット: `Yamrail/yr-blind-quarantine-bandog` @ `972f9222719cebca4e4837b23414cd42f9faa200`。
+- **概要**: 本データセット（`YamRail/bandog-slm-containment-bench`）は、汎用ノート PC（`Intel Core i5-8250U` + `Intel UHD Graphics 620`）上で 1B クラス SLM を決定論的ゲートおよび外周バルブで封じ込めるための **合成検体・実測ベースライン（P005〜P011）・実 128,256 語彙トークナイザプロファイル** を同梱した隔離サンドボックス向け公開ベンチマークパッケージです（本番 SLA ではありません）。
+- **ハードウェア並走・Spillway / Backpressure 境界（`P005 / P006 / P006B`）**: 100k 件 `BITMASK_AND_EQ` 決定論ゲートは CPU 常駐（L3 常駐 `p99 = 194.4 us`）が最適。Stage 2 SLM を Vulkan iGPU（`b13077`, `-ngl 99 -t 2`）へ逃がすことで並走時 CPU 占有率を `54.2% -> 25.0%` へ下げ、ゲート p99 を無悪化（`186.5 us`, `0.96x`）に維持できることを確認。**注意（Spillway / Backpressure）**: Stage 1 CPU ゲート通過は Stage 2 SLM 推論完了（`10.87 tok/s`, `ttft = 10,672.9 ms`）と同義ではなく、高負荷突発時は Little の法則に基づく動的キュー制限（`Q_eff`）と Fail-Closed 拒否／失効会計が必須です（R003/R004 隔離 UPS 試験：`10,000` 件突発負荷で `7,394` 件を安全遮断、未承認エスケープ `0` 件）。
+- **1B SLM の安全・コード生成限界と限定スイート注記（`P006 / P011`）**: 1B 単独では bare YAML 配線表で敵対的逸脱率が `0% -> 50%` に悪化し、自由 Rust 関数合成も `pass@1 = 0/4`, `pass@5 = 0/4`（全 `18` 試行）。一方、`rustc`＋`#![forbid(unsafe_code)]`＋ロック済み `#[test]` 外周バルブは **`18/18` の観測欠陥試行をすべて捕捉（ただし本結果は限定された `N = 18` の P011 スイート内における観測結果であり、無制限のゼロ欠陥証明ではありません）**。
+- **実 128k トークナイザプロファイル（`P010`）**: 原器 GGUF（128,256 語彙）で `NORMAL(1) = 128,000`（予約パターン衝突 `0` 件）・`CONTROL(3) = 256`（権限漏洩 `0` 件）を確認。Logit マスクのオーバーヘッドは CPU デコード比 `0.15–0.25%`、iGPU 比 `0.10–0.17%`。
+
+---
+
+## Author's Engineering Note (EN Primary / JA Secondary)
+
+- **EN**: Why we pushed this benchmark to fracture: This work was built to test where the system actually breaks under harsh, high-stakes burst workloads—not just how fast it looks in the elastic region. All stress-strain and fracture numbers reported here come from an isolated sandbox harness on a modest laptop CPU and are NOT live production SLAs. If this architecture looks useful for your domain, please take the zero-dependency Rust harness, run it on your own hardware (e.g., Xeon/EPYC servers), verify whether the same Elastic -> Yield -> Plastic -> Fail-Closed Fracture characteristics hold in your environment, and use it where it helps.
+- **JA**: 破断限界まで計測した理由（参考訳）：本検証は、平時の弾性域での速さを見せるためではなく、厳しい高責任用途の突発負荷において「どこでどう壊れるか」の限界を把握するために行った。ここに示す応力-ひずみ・破断データは隔離サンドボックス環境での実測値であり、本番SLAではない。もし現場の用途に使えそうであれば、ゼロ依存のRust計測ハーネスを自前の計算機（Xeon等）へ持ち込み、同様の「弾性→降伏→塑性→Fail-closed破断」特性が再現するか自前検証のうえ、役立つ範囲で活用してほしい。

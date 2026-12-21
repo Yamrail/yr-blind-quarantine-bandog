@@ -88,7 +88,7 @@ fn test_gate_four_impl_exact_parity_sorted_and_shuffled() {
     let base = generate_synthetic_records(10_000, 0x5941_4D52_4149_4C17);
 
     let mut sorted = base.clone();
-    sorted.sort_by_key(|r| (r.format_id, r.corrupt_flag, r.reach_zone, r.node_idx));
+    sorted.sort_by_key(|r| (r.format_id(), r.corrupt_flag(), r.reach_zone(), r.node_idx()));
     let mut shuffled = base;
     shuffle_records(&mut shuffled, 0x5941_4D52_4149_4C05);
 
